@@ -33,8 +33,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Deprecated. Use `cost_credits`. The same amount in tenths of a credit.</summary>
         [Obsolete("")]
-        public int? CostCents { get => _explicitNullValueCostCents; set { _explicitNullValueCostCents = value; AdditionalData?.Remove("cost_cents"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cost_cents"); else _explicitNullProperties?.Remove("cost_cents"); } }
-        private int? _explicitNullValueCostCents = default!;
+        public double? CostCents { get => _explicitNullValueCostCents; set { _explicitNullValueCostCents = value; AdditionalData?.Remove("cost_cents"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cost_cents"); else _explicitNullProperties?.Remove("cost_cents"); } }
+        private double? _explicitNullValueCostCents = default!;
         /// <summary>Credits this request charged.</summary>
         public double? CostCredits { get => _explicitNullValueCostCredits; set { _explicitNullValueCostCredits = value; AdditionalData?.Remove("cost_credits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cost_credits"); else _explicitNullProperties?.Remove("cost_credits"); } }
         private double? _explicitNullValueCostCredits = default!;
@@ -79,7 +79,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(5)
             {
-                { "cost_cents", n => { CostCents = n.GetIntValue(); } },
+                { "cost_cents", n => { CostCents = n.GetDoubleValue(); } },
                 { "cost_credits", n => { CostCredits = n.GetDoubleValue(); } },
                 { "leads", n => { Leads = n.GetCollectionOfObjectValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.ReverseLookupBulkResultLeadsItemProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.ReverseLookupBulkResultLeadsItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "successful_lookups", n => { SuccessfulLookups = n.GetIntValue(); } },
@@ -93,7 +93,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteIntValue("cost_cents", CostCents);
+            writer.WriteDoubleValue("cost_cents", CostCents);
             writer.WriteDoubleValue("cost_credits", CostCredits);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.ReverseLookupBulkResultLeadsItemProperty>("leads", Leads);
             writer.WriteIntValue("successful_lookups", SuccessfulLookups);

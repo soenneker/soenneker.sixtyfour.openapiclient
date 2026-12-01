@@ -37113,13 +37113,7 @@
             "type": "integer"
           },
           "cost_cents": {
-            "title": "Cost Cents",
-            "type": [
-              "null",
-              "integer"
-            ],
-            "description": "Deprecated. Use \u0060cost_credits\u0060. The same amount in tenths of a credit.",
-            "deprecated": true
+            "$ref": "#/components/schemas/AgentSessionCostCents"
           },
           "cost_credits": {
             "title": "Cost Credits",
@@ -38214,13 +38208,7 @@
             "description": "Number of parsed input rows; omitted on idempotent replays."
           },
           "estimated_cost_cents": {
-            "title": "Estimated Cost Cents",
-            "type": [
-              "null",
-              "integer"
-            ],
-            "description": "Deprecated. Use \u0060estimated_cost_credits\u0060. The same amount in tenths of a credit.",
-            "deprecated": true
+            "$ref": "#/components/schemas/BulkIntelligenceStartedResponseEstimatedCostCents"
           },
           "estimated_cost_credits": {
             "title": "Estimated Cost Credits",
@@ -41255,10 +41243,7 @@
             "description": "Number of leads in the request."
           },
           "cost_cents": {
-            "title": "Cost Cents",
-            "type": "integer",
-            "description": "Deprecated. Use \u0060cost_credits\u0060. The same amount in tenths of a credit.",
-            "deprecated": true
+            "$ref": "#/components/schemas/FindEmailBulkResultCostCents"
           },
           "cost_credits": {
             "title": "Cost Credits",
@@ -41402,10 +41387,7 @@
         "type": "object",
         "properties": {
           "cost_cents": {
-            "title": "Cost Cents",
-            "type": "integer",
-            "description": "Deprecated. Use \u0060cost_credits\u0060. The same amount in tenths of a credit.",
-            "deprecated": true
+            "$ref": "#/components/schemas/FindEmailResultCostCents"
           },
           "cost_credits": {
             "title": "Cost Credits",
@@ -41547,10 +41529,7 @@
             "description": "Number of leads in the request."
           },
           "cost_cents": {
-            "title": "Cost Cents",
-            "type": "integer",
-            "description": "Deprecated. Use \u0060cost_credits\u0060. The same amount in tenths of a credit.",
-            "deprecated": true
+            "$ref": "#/components/schemas/FindPhoneBulkResultCostCents"
           },
           "cost_credits": {
             "title": "Cost Credits",
@@ -41621,10 +41600,7 @@
         "type": "object",
         "properties": {
           "cost_cents": {
-            "title": "Cost Cents",
-            "type": "integer",
-            "description": "Deprecated. Use \u0060cost_credits\u0060. The same amount in tenths of a credit.",
-            "deprecated": true
+            "$ref": "#/components/schemas/FindPhoneResultCostCents"
           },
           "cost_credits": {
             "title": "Cost Credits",
@@ -41978,13 +41954,7 @@
             ]
           },
           "cost_cents": {
-            "title": "Cost Cents",
-            "type": [
-              "null",
-              "integer"
-            ],
-            "description": "Deprecated. Use \u0060cost_credits\u0060. The same amount in tenths of a credit.",
-            "deprecated": true
+            "$ref": "#/components/schemas/AgentSessionCostCents"
           },
           "cost_credits": {
             "title": "Cost Credits",
@@ -42151,13 +42121,7 @@
             ]
           },
           "cost_cents": {
-            "title": "Cost Cents",
-            "type": [
-              "null",
-              "integer"
-            ],
-            "description": "Deprecated. Use \u0060cost_credits\u0060. The same amount in tenths of a credit.",
-            "deprecated": true
+            "$ref": "#/components/schemas/AgentSessionCostCents"
           },
           "cost_credits": {
             "title": "Cost Credits",
@@ -45152,10 +45116,7 @@
         "type": "object",
         "properties": {
           "cost_cents": {
-            "title": "Cost Cents",
-            "type": "integer",
-            "description": "Deprecated. Use \u0060cost_credits\u0060. The same amount in tenths of a credit.",
-            "deprecated": true
+            "$ref": "#/components/schemas/ReverseEmailResultCostCents"
           },
           "cost_credits": {
             "title": "Cost Credits",
@@ -45392,10 +45353,7 @@
             "description": "Number of leads in the request."
           },
           "cost_cents": {
-            "title": "Cost Cents",
-            "type": "integer",
-            "description": "Deprecated. Use \u0060cost_credits\u0060. The same amount in tenths of a credit.",
-            "deprecated": true
+            "$ref": "#/components/schemas/ReverseLookupBulkResultCostCents"
           },
           "cost_credits": {
             "title": "Cost Credits",
@@ -45493,10 +45451,7 @@
         "type": "object",
         "properties": {
           "cost_cents": {
-            "title": "Cost Cents",
-            "type": "integer",
-            "description": "Deprecated. Use \u0060cost_credits\u0060. The same amount in tenths of a credit.",
-            "deprecated": true
+            "$ref": "#/components/schemas/ReversePhoneResultCostCents"
           },
           "cost_credits": {
             "title": "Cost Credits",
@@ -50359,6 +50314,19 @@
           "description": "With activity access: arguments, result and reasoning, or a storage_ref for a large payload."
         }
       },
+      "AgentSessionCostCents": {
+        "title": "Cost Cents",
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Deprecated. Use \u0060cost_credits\u0060. The same amount in tenths of a credit.",
+        "deprecated": true
+      },
       "BatchInvestigationsItemsItem": {
         "anyOf": [
           {
@@ -50380,6 +50348,19 @@
             "type": "null"
           }
         ]
+      },
+      "BulkIntelligenceStartedResponseEstimatedCostCents": {
+        "title": "Estimated Cost Cents",
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Deprecated. Use \u0060estimated_cost_credits\u0060. The same amount in tenths of a credit.",
+        "deprecated": true
       },
       "CancelledJobError": {
         "title": "JobError",
@@ -50731,6 +50712,30 @@
         ],
         "description": "The value; \u0060null\u0060 counts records without one."
       },
+      "FindEmailBulkResultCostCents": {
+        "type": "number",
+        "title": "Cost Cents",
+        "description": "Deprecated. Use \u0060cost_credits\u0060. The same amount in tenths of a credit.",
+        "deprecated": true
+      },
+      "FindEmailResultCostCents": {
+        "type": "number",
+        "title": "Cost Cents",
+        "description": "Deprecated. Use \u0060cost_credits\u0060. The same amount in tenths of a credit.",
+        "deprecated": true
+      },
+      "FindPhoneBulkResultCostCents": {
+        "type": "number",
+        "title": "Cost Cents",
+        "description": "Deprecated. Use \u0060cost_credits\u0060. The same amount in tenths of a credit.",
+        "deprecated": true
+      },
+      "FindPhoneResultCostCents": {
+        "type": "number",
+        "title": "Cost Cents",
+        "description": "Deprecated. Use \u0060cost_credits\u0060. The same amount in tenths of a credit.",
+        "deprecated": true
+      },
       "InvestigationDetailShared": {
         "title": "SharedFrom",
         "required": [
@@ -50977,6 +50982,12 @@
           "description": "How the secret is sent; bearer when left out"
         }
       },
+      "ReverseEmailResultCostCents": {
+        "type": "number",
+        "title": "Cost Cents",
+        "description": "Deprecated. Use \u0060cost_credits\u0060. The same amount in tenths of a credit.",
+        "deprecated": true
+      },
       "ReverseEmailResultReverseLinkedinId": {
         "title": "Reverse Linkedin Id",
         "anyOf": [
@@ -51036,6 +51047,18 @@
           }
         ],
         "description": "Headquarters, as an address object or a string."
+      },
+      "ReverseLookupBulkResultCostCents": {
+        "type": "number",
+        "title": "Cost Cents",
+        "description": "Deprecated. Use \u0060cost_credits\u0060. The same amount in tenths of a credit.",
+        "deprecated": true
+      },
+      "ReversePhoneResultCostCents": {
+        "type": "number",
+        "title": "Cost Cents",
+        "description": "Deprecated. Use \u0060cost_credits\u0060. The same amount in tenths of a credit.",
+        "deprecated": true
       },
       "ReversePhoneResultReverseAge": {
         "title": "Reverse Age",
@@ -72333,6 +72356,32 @@
         }
       ],
       "description": "Overall confidence in the result, from 0 (nothing useful found) to 10 (every field filled and cross-checked)."
+    },
+    "InvestigationDetailCostCents": {
+      "title": "Cost Cents",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Deprecated. Use \u0060cost_credits\u0060. The same amount in tenths of a credit.",
+      "deprecated": true
+    },
+    "InvestigationSummaryCostCents": {
+      "title": "Cost Cents",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Deprecated. Use \u0060cost_credits\u0060. The same amount in tenths of a credit.",
+      "deprecated": true
     },
     "InvestigationSummaryShared": {
       "title": "SharedFrom",

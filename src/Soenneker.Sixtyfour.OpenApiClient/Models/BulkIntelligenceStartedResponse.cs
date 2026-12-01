@@ -39,8 +39,15 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         private bool? _explicitNullValueAlreadyStarted = default!;
         /// <summary>Deprecated. Use `estimated_cost_credits`. The same amount in tenths of a credit.</summary>
         [Obsolete("")]
-        public int? EstimatedCostCents { get => _explicitNullValueEstimatedCostCents; set { _explicitNullValueEstimatedCostCents = value; AdditionalData?.Remove("estimated_cost_cents"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("estimated_cost_cents"); else _explicitNullProperties?.Remove("estimated_cost_cents"); } }
-        private int? _explicitNullValueEstimatedCostCents = default!;
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.BulkIntelligenceStartedResponseEstimatedCostCents? EstimatedCostCents { get => _explicitNullValueEstimatedCostCents; set { _explicitNullValueEstimatedCostCents = value; AdditionalData?.Remove("estimated_cost_cents"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("estimated_cost_cents"); else _explicitNullProperties?.Remove("estimated_cost_cents"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.BulkIntelligenceStartedResponseEstimatedCostCents? _explicitNullValueEstimatedCostCents = default!;
+#nullable restore
+#else
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.BulkIntelligenceStartedResponseEstimatedCostCents EstimatedCostCents { get => _explicitNullValueEstimatedCostCents; set { _explicitNullValueEstimatedCostCents = value; AdditionalData?.Remove("estimated_cost_cents"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("estimated_cost_cents"); else _explicitNullProperties?.Remove("estimated_cost_cents"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.BulkIntelligenceStartedResponseEstimatedCostCents _explicitNullValueEstimatedCostCents = default!;
+#endif
         /// <summary>Estimated job cost in credits (rows × per-row tier price). A floor: options like find_people can bill more. Omitted on idempotent replays.</summary>
         public double? EstimatedCostCredits { get => _explicitNullValueEstimatedCostCredits; set { _explicitNullValueEstimatedCostCredits = value; AdditionalData?.Remove("estimated_cost_credits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("estimated_cost_credits"); else _explicitNullProperties?.Remove("estimated_cost_credits"); } }
         private double? _explicitNullValueEstimatedCostCredits = default!;
@@ -93,7 +100,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "already_started", n => { AlreadyStarted = n.GetBoolValue(); } },
-                { "estimated_cost_cents", n => { EstimatedCostCents = n.GetIntValue(); } },
+                { "estimated_cost_cents", n => { EstimatedCostCents = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.BulkIntelligenceStartedResponseEstimatedCostCents>(global::Soenneker.Sixtyfour.OpenApiClient.Models.BulkIntelligenceStartedResponseEstimatedCostCents.CreateFromDiscriminatorValue); } },
                 { "estimated_cost_credits", n => { EstimatedCostCredits = n.GetDoubleValue(); } },
                 { "row_count", n => { RowCount = n.GetIntValue(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
@@ -108,7 +115,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("already_started", AlreadyStarted);
-            writer.WriteIntValue("estimated_cost_cents", EstimatedCostCents);
+            writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.BulkIntelligenceStartedResponseEstimatedCostCents>("estimated_cost_cents", EstimatedCostCents);
             writer.WriteDoubleValue("estimated_cost_credits", EstimatedCostCredits);
             writer.WriteIntValue("row_count", RowCount);
             writer.WriteStringValue("status", Status);

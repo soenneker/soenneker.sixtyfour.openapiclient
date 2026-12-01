@@ -73,8 +73,15 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
 #endif
         /// <summary>Deprecated. Use `cost_credits`. The same amount in tenths of a credit.</summary>
         [Obsolete("")]
-        public int? CostCents { get => _explicitNullValueCostCents; set { _explicitNullValueCostCents = value; AdditionalData?.Remove("cost_cents"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cost_cents"); else _explicitNullProperties?.Remove("cost_cents"); } }
-        private int? _explicitNullValueCostCents = default!;
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.AgentSessionCostCents? CostCents { get => _explicitNullValueCostCents; set { _explicitNullValueCostCents = value; AdditionalData?.Remove("cost_cents"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cost_cents"); else _explicitNullProperties?.Remove("cost_cents"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.AgentSessionCostCents? _explicitNullValueCostCents = default!;
+#nullable restore
+#else
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.AgentSessionCostCents CostCents { get => _explicitNullValueCostCents; set { _explicitNullValueCostCents = value; AdditionalData?.Remove("cost_cents"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cost_cents"); else _explicitNullProperties?.Remove("cost_cents"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.AgentSessionCostCents _explicitNullValueCostCents = default!;
+#endif
         /// <summary>Spend across every run of this investigation, in credits; `null` until the charges are recorded, shortly after a run ends.</summary>
         public double? CostCredits { get => _explicitNullValueCostCredits; set { _explicitNullValueCostCredits = value; AdditionalData?.Remove("cost_credits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cost_credits"); else _explicitNullProperties?.Remove("cost_credits"); } }
         private double? _explicitNullValueCostCredits = default!;
@@ -202,7 +209,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             {
                 { "active_job_id", n => { ActiveJobId = n.GetStringValue(); } },
                 { "completed_at", n => { CompletedAt = n.GetStringValue(); } },
-                { "cost_cents", n => { CostCents = n.GetIntValue(); } },
+                { "cost_cents", n => { CostCents = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.AgentSessionCostCents>(global::Soenneker.Sixtyfour.OpenApiClient.Models.AgentSessionCostCents.CreateFromDiscriminatorValue); } },
                 { "cost_credits", n => { CostCredits = n.GetDoubleValue(); } },
                 { "created_at", n => { CreatedAt = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
@@ -226,7 +233,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("active_job_id", ActiveJobId);
             writer.WriteStringValue("completed_at", CompletedAt);
-            writer.WriteIntValue("cost_cents", CostCents);
+            writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.AgentSessionCostCents>("cost_cents", CostCents);
             writer.WriteDoubleValue("cost_credits", CostCredits);
             writer.WriteStringValue("created_at", CreatedAt);
             writer.WriteStringValue("id", Id);
