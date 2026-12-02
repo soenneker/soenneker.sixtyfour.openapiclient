@@ -17,12 +17,24 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("input_file_id") is null) { _explicitNullValueInputFileId = default!; _explicitNullProperties?.Remove("input_file_id"); }
+            else if (parseNode.GetChildNode("input_file_id") is { } nullNodeInputFileId && nullNodeInputFileId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InputFileId = null;
             if (parseNode.GetChildNode("key_columns") is null) { _explicitNullValueKeyColumns = default!; _explicitNullProperties?.Remove("key_columns"); }
             else if (parseNode.GetChildNode("key_columns") is { } nullNodeKeyColumns && nullNodeKeyColumns.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) KeyColumns = null;
             if (parseNode.GetChildNode("rows") is null) { _explicitNullValueRows = default!; _explicitNullProperties?.Remove("rows"); }
             else if (parseNode.GetChildNode("rows") is { } nullNodeRows && nullNodeRows.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Rows = null;
         }
 
+        /// <summary>CSV uploaded through POST /v1/files, up to 100 MB and 100,000 rows. Use instead of rows. Identity columns must match the monitor; watched columns are optional.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? InputFileId { get => _explicitNullValueInputFileId; set { _explicitNullValueInputFileId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input_file_id"); else _explicitNullProperties?.Remove("input_file_id"); } }
+        private string? _explicitNullValueInputFileId = default!;
+#nullable restore
+#else
+        public string InputFileId { get => _explicitNullValueInputFileId; set { _explicitNullValueInputFileId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input_file_id"); else _explicitNullProperties?.Remove("input_file_id"); } }
+        private string _explicitNullValueInputFileId = default!;
+#endif
         /// <summary>Columns identifying each new row, as when creating the monitor. LinkedIn monitors require [&quot;linkedin_url&quot;].</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -33,7 +45,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public List<string> KeyColumns { get => _explicitNullValueKeyColumns; set { _explicitNullValueKeyColumns = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("key_columns"); else _explicitNullProperties?.Remove("key_columns"); } }
         private List<string> _explicitNullValueKeyColumns = default!;
 #endif
-        /// <summary>Rows to add, from 1 to 100 per request. Supplied watched values become starting values. LinkedIn rows contain only linkedin_url.</summary>
+        /// <summary>Rows to add, from 1 to 100 per request. Use instead of input_file_id. Supplied watched values become starting values. LinkedIn rows contain only linkedin_url.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Sixtyfour.OpenApiClient.Models.AddMonitorRowsRowsItemProperty>? Rows { get => _explicitNullValueRows; set { _explicitNullValueRows = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rows"); else _explicitNullProperties?.Remove("rows"); } }
@@ -61,6 +73,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "input_file_id", n => { InputFileId = n.GetStringValue(); } },
                 { "key_columns", n => { KeyColumns = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "rows", n => { Rows = n.GetCollectionOfObjectValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.AddMonitorRowsRowsItemProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.AddMonitorRowsRowsItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
             };
@@ -72,6 +85,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("input_file_id", InputFileId);
             writer.WriteCollectionOfPrimitiveValues<string>("key_columns", KeyColumns);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.AddMonitorRowsRowsItemProperty>("rows", Rows);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             

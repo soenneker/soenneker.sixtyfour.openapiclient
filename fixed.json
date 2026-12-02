@@ -13194,7 +13194,7 @@
           "Monitors V1"
         ],
         "summary": "Add Monitor Rows",
-        "description": "Adds up to 100 rows to an existing monitor. New rows inherit its fields, criteria and schedule. No check starts immediately. Missing starting values are established on the next check. Retries with the same Idempotency-Key return the same rows; a different body with that key is rejected. Existing rows and history stay unchanged.",
+        "description": "Add either \u0060rows\u0060 (1\u2013100) or \u0060input_file_id\u0060 (CSV: up to 100,000 rows and 100 MB), plus \u0060key_columns\u0060. CSV identity columns must match the monitor; watched columns are optional. Invalid or duplicate rows reject the batch. Adding rows is free, preserves settings and starts no check. Retry the same body and \u0060Idempotency-Key\u0060 for the same result. CSV returns a row count; inline input returns rows. See [examples, column rules and billing](https://docs.sixtyfour.ai/api-reference/monitors/monitors-endpoints#add-rows).",
         "operationId": "AddMonitorRowsV1MonitorsMonitorIdRowsPost",
         "parameters": [
           {
@@ -13210,7 +13210,7 @@
           {
             "name": "Idempotency-Key",
             "in": "header",
-            "description": "A stable key for this batch. Retrying the same body returns its existing rows; a different body is rejected.",
+            "description": "A stable key for this batch. Retrying the same body returns the same result without adding rows again; different rows are rejected.",
             "schema": {
               "title": "Idempotency-Key",
               "maxLength": 255,
@@ -13218,7 +13218,7 @@
                 "null",
                 "string"
               ],
-              "description": "A stable key for this batch. Retrying the same body returns its existing rows; a different body is rejected."
+              "description": "A stable key for this batch. Retrying the same body returns the same result without adding rows again; different rows are rejected."
             }
           }
         ],
@@ -13238,7 +13238,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/MonitorRowPage"
+                  "$ref": "#/components/schemas/ResponseAddMonitorRowsV1MonitorsMonitorIdRowsPost"
                 },
                 "example": {
                   "items": [
@@ -13377,7 +13377,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/MonitorRowPage"
+                  "$ref": "#/components/schemas/ResponseAddMonitorRowsV1MonitorsMonitorIdRowsPost"
                 },
                 "example": {
                   "items": [
@@ -36779,7 +36779,6 @@
         ],
         "title": "AddMonitorRows",
         "required": [
-          "rows",
           "key_columns"
         ],
         "type": "object",
@@ -36788,11 +36787,23 @@
             "title": "Rows",
             "maxItems": 100,
             "minItems": 1,
-            "type": "array",
+            "type": [
+              "null",
+              "array"
+            ],
             "items": {
               "$ref": "#/components/schemas/AddMonitorRowsRowsItemProperty"
             },
-            "description": "Rows to add, from 1 to 100 per request. Supplied watched values become starting values. LinkedIn rows contain only linkedin_url."
+            "description": "Rows to add, from 1 to 100 per request. Use instead of input_file_id. Supplied watched values become starting values. LinkedIn rows contain only linkedin_url."
+          },
+          "input_file_id": {
+            "title": "Input File Id",
+            "maxLength": 200,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "CSV uploaded through POST /v1/files, up to 100 MB and 100,000 rows. Use instead of rows. Identity columns must match the monitor; watched columns are optional."
           },
           "key_columns": {
             "title": "Key Columns",
@@ -43678,6 +43689,26 @@
           }
         }
       },
+      "MonitorRowsAdded": {
+        "title": "MonitorRowsAdded",
+        "required": [
+          "monitor_id",
+          "rows_added"
+        ],
+        "type": "object",
+        "properties": {
+          "monitor_id": {
+            "title": "Monitor Id",
+            "type": "string",
+            "description": "Monitor receiving the rows."
+          },
+          "rows_added": {
+            "title": "Rows Added",
+            "type": "integer",
+            "description": "Number of rows accepted in this batch. Retries return the same count."
+          }
+        }
+      },
       "MonitorRun": {
         "title": "MonitorRun",
         "required": [
@@ -44047,6 +44078,25 @@
               }
             ],
             "tier": "low"
+          },
+          {
+            "credential_policy": {},
+            "fields": {
+              "employer": "Current employer"
+            },
+            "people": [
+              {
+                "licenses": [
+                  {
+                    "number": "123456",
+                    "state": "TX",
+                    "type": "RN"
+                  }
+                ],
+                "name": "Jordan Rivera"
+              }
+            ],
+            "tier": "medium"
           }
         ],
         "title": "PeopleIntelligenceRequest",
@@ -44122,6 +44172,9 @@
               "$ref": "#/components/schemas/PeopleIntelligenceRequestPeopleItemProperty"
             },
             "description": "People to research, up to 100,000 records. Use instead of person or input_file_id."
+          },
+          "credential_policy": {
+            "$ref": "#/components/schemas/PeopleIntelligenceRequestCredentialPolicy"
           }
         },
         "additionalProperties": false
@@ -50945,6 +50998,43 @@
           }
         ]
       },
+      "PeopleIntelligenceRequestCredentialPolicy": {
+        "title": "CredentialPolicy",
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "fail_statuses": {
+            "title": "Fail Statuses",
+            "maxItems": 4,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CredentialPolicyFailStatusesItem"
+            },
+            "description": "License statuses that fail a person. Default: suspended, revoked and probation.",
+            "default": [
+              "suspended",
+              "revoked",
+              "probation"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "Pass/fail policy for each person\u0027s \u0060licenses\u0060: a list of objects with \u0060type\u0060, \u0060number\u0060, \u0060issuer\u0060 or \u0060state\u0060, and an optional \u0060name\u0060. Adds \u0060credential_verdict\u0060 and \u0060credential_licenses\u0060 to each result. Not available on the micro tier.",
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/CredentialPolicy"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Pass/fail policy for each person\u0027s \u0060licenses\u0060: a list of objects with \u0060type\u0060, \u0060number\u0060, \u0060issuer\u0060 or \u0060state\u0060, and an optional \u0060name\u0060. Adds \u0060credential_verdict\u0060 and \u0060credential_licenses\u0060 to each result. Not available on the micro tier."
+        }
+      },
       "PutConnectionRequestSignIn": {
         "title": "SignIn",
         "type": [
@@ -54976,6 +55066,17 @@
           },
           {
             "$ref": "#/components/schemas/FileUploadTicket"
+          }
+        ]
+      },
+      "ResponseAddMonitorRowsV1MonitorsMonitorIdRowsPost": {
+        "title": "Response Add Monitor Rows V1 Monitors  Monitor Id  Rows Post",
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MonitorRowPage"
+          },
+          {
+            "$ref": "#/components/schemas/MonitorRowsAdded"
           }
         ]
       },
@@ -68634,6 +68735,37 @@
           ]
         }
       },
+      "CredentialPolicyFailStatusesItem": {
+        "enum": [
+          "suspended",
+          "revoked",
+          "probation",
+          "expired"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "CredentialPolicyFailStatusesItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "suspended",
+              "name": "Suspended"
+            },
+            {
+              "value": "revoked",
+              "name": "Revoked"
+            },
+            {
+              "value": "probation",
+              "name": "Probation"
+            },
+            {
+              "value": "expired",
+              "name": "Expired"
+            }
+          ]
+        }
+      },
       "EnrichCompanyInfoTier": {
         "title": "Tier",
         "description": "Research depth and price. See [Credits \u0026 Pricing](/guides/credits-and-pricing). Default: \u0060low\u0060.",
@@ -71710,6 +71842,28 @@
     "CancelWorkflowBody": {
       "title": "CancelWorkflowBody",
       "type": "object"
+    },
+    "CredentialPolicy": {
+      "title": "CredentialPolicy",
+      "type": "object",
+      "properties": {
+        "fail_statuses": {
+          "title": "Fail Statuses",
+          "maxItems": 4,
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/CredentialPolicyFailStatusesItem"
+          },
+          "description": "License statuses that fail a person. Default: suspended, revoked and probation.",
+          "default": [
+            "suspended",
+            "revoked",
+            "probation"
+          ]
+        }
+      },
+      "additionalProperties": false
     },
     "DateOfBirth": {
       "title": "DateOfBirth",
