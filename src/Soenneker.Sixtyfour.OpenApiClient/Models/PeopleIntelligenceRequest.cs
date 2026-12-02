@@ -17,6 +17,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("credential_policy") is null) { _explicitNullValueCredentialPolicy = default!; _explicitNullProperties?.Remove("credential_policy"); }
+            else if (parseNode.GetChildNode("credential_policy") is { } nullNodeCredentialPolicy && nullNodeCredentialPolicy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CredentialPolicy = null;
             if (parseNode.GetChildNode("field_confidence") is null) { _explicitNullValueFieldConfidence = default!; _explicitNullProperties?.Remove("field_confidence"); }
             else if (parseNode.GetChildNode("field_confidence") is { } nullNodeFieldConfidence && nullNodeFieldConfidence.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FieldConfidence = null;
             if (parseNode.GetChildNode("fields") is null) { _explicitNullValueFields = default!; _explicitNullProperties?.Remove("fields"); }
@@ -37,6 +39,16 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             else if (parseNode.GetChildNode("webhook_url") is { } nullNodeWebhookUrl && nullNodeWebhookUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WebhookUrl = null;
         }
 
+        /// <summary>Pass/fail policy for each person&apos;s `licenses`: a list of objects with `type`, `number`, `issuer` or `state`, and an optional `name`. Adds `credential_verdict` and `credential_licenses` to each result. Not available on the micro tier.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestCredentialPolicy? CredentialPolicy { get => _explicitNullValueCredentialPolicy; set { _explicitNullValueCredentialPolicy = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("credential_policy"); else _explicitNullProperties?.Remove("credential_policy"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestCredentialPolicy? _explicitNullValueCredentialPolicy = default!;
+#nullable restore
+#else
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestCredentialPolicy CredentialPolicy { get => _explicitNullValueCredentialPolicy; set { _explicitNullValueCredentialPolicy = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("credential_policy"); else _explicitNullProperties?.Remove("credential_policy"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestCredentialPolicy _explicitNullValueCredentialPolicy = default!;
+#endif
         /// <summary>If true, returns each requested field&apos;s confidence (0-100), justification and source URLs, nested like the request. Default: false.</summary>
         public bool? FieldConfidence { get => _explicitNullValueFieldConfidence; set { _explicitNullValueFieldConfidence = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("field_confidence"); else _explicitNullProperties?.Remove("field_confidence"); } }
         private bool? _explicitNullValueFieldConfidence = default!;
@@ -129,8 +141,9 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
+                { "credential_policy", n => { CredentialPolicy = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestCredentialPolicy>(global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestCredentialPolicy.CreateFromDiscriminatorValue); } },
                 { "field_confidence", n => { FieldConfidence = n.GetBoolValue(); } },
                 { "fields", n => { Fields = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestFieldsProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestFieldsProperty.CreateFromDiscriminatorValue); } },
                 { "input_file_id", n => { InputFileId = n.GetStringValue(); } },
@@ -149,6 +162,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestCredentialPolicy>("credential_policy", CredentialPolicy);
             writer.WriteBoolValue("field_confidence", FieldConfidence);
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestFieldsProperty>("fields", Fields);
             writer.WriteStringValue("input_file_id", InputFileId);

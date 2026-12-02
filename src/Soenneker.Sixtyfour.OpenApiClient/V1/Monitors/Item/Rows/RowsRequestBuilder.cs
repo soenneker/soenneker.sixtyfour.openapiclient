@@ -90,9 +90,9 @@ namespace Soenneker.Sixtyfour.OpenApiClient.V1.Monitors.Item.Rows
             return await RequestAdapter.SendAsync<global::Soenneker.Sixtyfour.OpenApiClient.Models.MonitorRowPage>(requestInfo, global::Soenneker.Sixtyfour.OpenApiClient.Models.MonitorRowPage.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Adds up to 100 rows to an existing monitor. New rows inherit its fields, criteria and schedule. No check starts immediately. Missing starting values are established on the next check. Retries with the same Idempotency-Key return the same rows; a different body with that key is rejected. Existing rows and history stay unchanged.
+        /// Add either `rows` (1–100) or `input_file_id` (CSV: up to 100,000 rows and 100 MB), plus `key_columns`. CSV identity columns must match the monitor; watched columns are optional. Invalid or duplicate rows reject the batch. Adding rows is free, preserves settings and starts no check. Retry the same body and `Idempotency-Key` for the same result. CSV returns a row count; inline input returns rows. See [examples, column rules and billing](https://docs.sixtyfour.ai/api-reference/monitors/monitors-endpoints#add-rows).
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Sixtyfour.OpenApiClient.Models.MonitorRowPage"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Sixtyfour.OpenApiClient.Models.ResponseAddMonitorRowsV1MonitorsMonitorIdRowsPost"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -108,11 +108,11 @@ namespace Soenneker.Sixtyfour.OpenApiClient.V1.Monitors.Item.Rows
         /// <exception cref="global::Soenneker.Sixtyfour.OpenApiClient.Models.PublicJobError">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Sixtyfour.OpenApiClient.Models.MonitorRowPage?> PostAsync(global::Soenneker.Sixtyfour.OpenApiClient.Models.AddMonitorRows body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Sixtyfour.OpenApiClient.Models.ResponseAddMonitorRowsV1MonitorsMonitorIdRowsPost?> PostAsync(global::Soenneker.Sixtyfour.OpenApiClient.Models.AddMonitorRows body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Sixtyfour.OpenApiClient.Models.MonitorRowPage> PostAsync(global::Soenneker.Sixtyfour.OpenApiClient.Models.AddMonitorRows body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Sixtyfour.OpenApiClient.Models.ResponseAddMonitorRowsV1MonitorsMonitorIdRowsPost> PostAsync(global::Soenneker.Sixtyfour.OpenApiClient.Models.AddMonitorRows body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -132,7 +132,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.V1.Monitors.Item.Rows
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Soenneker.Sixtyfour.OpenApiClient.Models.MonitorRowPage>(requestInfo, global::Soenneker.Sixtyfour.OpenApiClient.Models.MonitorRowPage.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.Sixtyfour.OpenApiClient.Models.ResponseAddMonitorRowsV1MonitorsMonitorIdRowsPost>(requestInfo, global::Soenneker.Sixtyfour.OpenApiClient.Models.ResponseAddMonitorRowsV1MonitorsMonitorIdRowsPost.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Lists a monitor&apos;s rows with the current value of each watched field.
@@ -154,7 +154,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.V1.Monitors.Item.Rows
             return requestInfo;
         }
         /// <summary>
-        /// Adds up to 100 rows to an existing monitor. New rows inherit its fields, criteria and schedule. No check starts immediately. Missing starting values are established on the next check. Retries with the same Idempotency-Key return the same rows; a different body with that key is rejected. Existing rows and history stay unchanged.
+        /// Add either `rows` (1–100) or `input_file_id` (CSV: up to 100,000 rows and 100 MB), plus `key_columns`. CSV identity columns must match the monitor; watched columns are optional. Invalid or duplicate rows reject the batch. Adding rows is free, preserves settings and starts no check. Retry the same body and `Idempotency-Key` for the same result. CSV returns a row count; inline input returns rows. See [examples, column rules and billing](https://docs.sixtyfour.ai/api-reference/monitors/monitors-endpoints#add-rows).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
