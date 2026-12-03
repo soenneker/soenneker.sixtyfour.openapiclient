@@ -19,24 +19,38 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("charge_credits") is null) { _explicitNullValueChargeCredits = default!; _explicitNullProperties?.Remove("charge_credits"); }
             else if (parseNode.GetChildNode("charge_credits") is { } nullNodeChargeCredits && nullNodeChargeCredits.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ChargeCredits = null;
+            if (parseNode.GetChildNode("completed_at") is null) { _explicitNullValueCompletedAt = default!; _explicitNullProperties?.Remove("completed_at"); }
+            else if (parseNode.GetChildNode("completed_at") is { } nullNodeCompletedAt && nullNodeCompletedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CompletedAt = null;
+            if (parseNode.GetChildNode("contact_types") is null) { _explicitNullValueContactTypes = default!; _explicitNullProperties?.Remove("contact_types"); }
+            else if (parseNode.GetChildNode("contact_types") is { } nullNodeContactTypes && nullNodeContactTypes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ContactTypes = null;
             if (parseNode.GetChildNode("counts") is null) { _explicitNullValueCounts = default!; _explicitNullProperties?.Remove("counts"); }
             else if (parseNode.GetChildNode("counts") is { } nullNodeCounts && nullNodeCounts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Counts = null;
             if (parseNode.GetChildNode("created_at") is null) { _explicitNullValueCreatedAt = default!; _explicitNullProperties?.Remove("created_at"); }
             else if (parseNode.GetChildNode("created_at") is { } nullNodeCreatedAt && nullNodeCreatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreatedAt = null;
             if (parseNode.GetChildNode("error") is null) { _explicitNullValueError = default!; _explicitNullProperties?.Remove("error"); }
             else if (parseNode.GetChildNode("error") is { } nullNodeError && nullNodeError.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Error = null;
+            if (parseNode.GetChildNode("feedback") is null) { _explicitNullValueFeedback = default!; _explicitNullProperties?.Remove("feedback"); }
+            else if (parseNode.GetChildNode("feedback") is { } nullNodeFeedback && nullNodeFeedback.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Feedback = null;
+            if (parseNode.GetChildNode("investigation") is null) { _explicitNullValueInvestigation = default!; _explicitNullProperties?.Remove("investigation"); }
+            else if (parseNode.GetChildNode("investigation") is { } nullNodeInvestigation && nullNodeInvestigation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Investigation = null;
             if (parseNode.GetChildNode("job_id") is null) { _explicitNullValueJobId = default!; _explicitNullProperties?.Remove("job_id"); }
             else if (parseNode.GetChildNode("job_id") is { } nullNodeJobId && nullNodeJobId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) JobId = null;
             if (parseNode.GetChildNode("next_poll_after") is null) { _explicitNullValueNextPollAfter = default!; _explicitNullProperties?.Remove("next_poll_after"); }
             else if (parseNode.GetChildNode("next_poll_after") is { } nullNodeNextPollAfter && nullNodeNextPollAfter.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NextPollAfter = null;
             if (parseNode.GetChildNode("operation") is null) { _explicitNullValueOperation = default!; _explicitNullProperties?.Remove("operation"); }
             else if (parseNode.GetChildNode("operation") is { } nullNodeOperation && nullNodeOperation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Operation = null;
+            if (parseNode.GetChildNode("output_fields") is null) { _explicitNullValueOutputFields = default!; _explicitNullProperties?.Remove("output_fields"); }
+            else if (parseNode.GetChildNode("output_fields") is { } nullNodeOutputFields && nullNodeOutputFields.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OutputFields = null;
             if (parseNode.GetChildNode("progress") is null) { _explicitNullValueProgress = default!; _explicitNullProperties?.Remove("progress"); }
             else if (parseNode.GetChildNode("progress") is { } nullNodeProgress && nullNodeProgress.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Progress = null;
             if (parseNode.GetChildNode("result") is null) { _explicitNullValueResult = default!; _explicitNullProperties?.Remove("result"); }
             else if (parseNode.GetChildNode("result") is { } nullNodeResult && nullNodeResult.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Result = null;
+            if (parseNode.GetChildNode("run_id") is null) { _explicitNullValueRunId = default!; _explicitNullProperties?.Remove("run_id"); }
+            else if (parseNode.GetChildNode("run_id") is { } nullNodeRunId && nullNodeRunId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RunId = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
+            if (parseNode.GetChildNode("workspace_url") is null) { _explicitNullValueWorkspaceUrl = default!; _explicitNullProperties?.Remove("workspace_url"); }
+            else if (parseNode.GetChildNode("workspace_url") is { } nullNodeWorkspaceUrl && nullNodeWorkspaceUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WorkspaceUrl = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -44,6 +58,19 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <summary>Net credits captured at retrieval, including refunds. May change after the Job finishes; null when unavailable, unknown, or withheld by spend permissions.</summary>
         public double? ChargeCredits { get => _explicitNullValueChargeCredits; set { _explicitNullValueChargeCredits = value; AdditionalData?.Remove("charge_credits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("charge_credits"); else _explicitNullProperties?.Remove("charge_credits"); } }
         private double? _explicitNullValueChargeCredits = default!;
+        /// <summary>UTC time the Job completed, when available.</summary>
+        public DateTimeOffset? CompletedAt { get => _explicitNullValueCompletedAt; set { _explicitNullValueCompletedAt = value; AdditionalData?.Remove("completed_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("completed_at"); else _explicitNullProperties?.Remove("completed_at"); } }
+        private DateTimeOffset? _explicitNullValueCompletedAt = default!;
+        /// <summary>Contact lookups requested by this Job, in execution order.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchJobContactTypesItem?>? ContactTypes { get => _explicitNullValueContactTypes; set { _explicitNullValueContactTypes = value; AdditionalData?.Remove("contact_types"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("contact_types"); else _explicitNullProperties?.Remove("contact_types"); } }
+        private List<global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchJobContactTypesItem?>? _explicitNullValueContactTypes = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchJobContactTypesItem?> ContactTypes { get => _explicitNullValueContactTypes; set { _explicitNullValueContactTypes = value; AdditionalData?.Remove("contact_types"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("contact_types"); else _explicitNullProperties?.Remove("contact_types"); } }
+        private List<global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchJobContactTypesItem?> _explicitNullValueContactTypes = default!;
+#endif
         /// <summary>Input record counts, when available.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,6 +94,26 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public global::Soenneker.Sixtyfour.OpenApiClient.Models.CancelledJobError Error { get => _explicitNullValueError; set { _explicitNullValueError = value; AdditionalData?.Remove("error"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("error"); else _explicitNullProperties?.Remove("error"); } }
         private global::Soenneker.Sixtyfour.OpenApiClient.Models.CancelledJobError _explicitNullValueError = default!;
 #endif
+        /// <summary>Feedback instructions naming this public Job, accepted by POST /v1/feedback.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Feedback { get => _explicitNullValueFeedback; set { _explicitNullValueFeedback = value; AdditionalData?.Remove("feedback"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("feedback"); else _explicitNullProperties?.Remove("feedback"); } }
+        private string? _explicitNullValueFeedback = default!;
+#nullable restore
+#else
+        public string Feedback { get => _explicitNullValueFeedback; set { _explicitNullValueFeedback = value; AdditionalData?.Remove("feedback"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("feedback"); else _explicitNullProperties?.Remove("feedback"); } }
+        private string _explicitNullValueFeedback = default!;
+#endif
+        /// <summary>Atlas investigation this research run belongs to.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.CancelledJobInvestigation? Investigation { get => _explicitNullValueInvestigation; set { _explicitNullValueInvestigation = value; AdditionalData?.Remove("investigation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("investigation"); else _explicitNullProperties?.Remove("investigation"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.CancelledJobInvestigation? _explicitNullValueInvestigation = default!;
+#nullable restore
+#else
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.CancelledJobInvestigation Investigation { get => _explicitNullValueInvestigation; set { _explicitNullValueInvestigation = value; AdditionalData?.Remove("investigation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("investigation"); else _explicitNullProperties?.Remove("investigation"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.CancelledJobInvestigation _explicitNullValueInvestigation = default!;
+#endif
         /// <summary>Job identifier, normally prefixed with `job_`. Store it exactly as returned. GET /v1/jobs/{job_id} also accepts IDs returned by unversioned endpoints.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -83,6 +130,16 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <summary>Action performed by the Job.</summary>
         public global::Soenneker.Sixtyfour.OpenApiClient.Models.JobOperation? Operation { get => _explicitNullValueOperation; set { _explicitNullValueOperation = value; AdditionalData?.Remove("operation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("operation"); else _explicitNullProperties?.Remove("operation"); } }
         private global::Soenneker.Sixtyfour.OpenApiClient.Models.JobOperation? _explicitNullValueOperation = default!;
+        /// <summary>Fields belonging to standalone intelligence structured data, including echoed input fields.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? OutputFields { get => _explicitNullValueOutputFields; set { _explicitNullValueOutputFields = value; AdditionalData?.Remove("output_fields"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("output_fields"); else _explicitNullProperties?.Remove("output_fields"); } }
+        private List<string>? _explicitNullValueOutputFields = default!;
+#nullable restore
+#else
+        public List<string> OutputFields { get => _explicitNullValueOutputFields; set { _explicitNullValueOutputFields = value; AdditionalData?.Remove("output_fields"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("output_fields"); else _explicitNullProperties?.Remove("output_fields"); } }
+        private List<string> _explicitNullValueOutputFields = default!;
+#endif
         /// <summary>Operation-specific progress while queued or running; omitted when unavailable.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -103,9 +160,29 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchJobResult Result { get => _explicitNullValueResult; set { _explicitNullValueResult = value; AdditionalData?.Remove("result"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("result"); else _explicitNullProperties?.Remove("result"); } }
         private global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchJobResult _explicitNullValueResult = default!;
 #endif
+        /// <summary>Execution attempt identifier, when available.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RunId { get => _explicitNullValueRunId; set { _explicitNullValueRunId = value; AdditionalData?.Remove("run_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("run_id"); else _explicitNullProperties?.Remove("run_id"); } }
+        private string? _explicitNullValueRunId = default!;
+#nullable restore
+#else
+        public string RunId { get => _explicitNullValueRunId; set { _explicitNullValueRunId = value; AdditionalData?.Remove("run_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("run_id"); else _explicitNullProperties?.Remove("run_id"); } }
+        private string _explicitNullValueRunId = default!;
+#endif
         /// <summary>Current Job status. Stop polling on `succeeded`, `failed` or `canceled`.</summary>
         public global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchJobStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchJobStatus? _explicitNullValueStatus = default!;
+        /// <summary>Browser link to the run workspace, when available.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? WorkspaceUrl { get => _explicitNullValueWorkspaceUrl; set { _explicitNullValueWorkspaceUrl = value; AdditionalData?.Remove("workspace_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("workspace_url"); else _explicitNullProperties?.Remove("workspace_url"); } }
+        private string? _explicitNullValueWorkspaceUrl = default!;
+#nullable restore
+#else
+        public string WorkspaceUrl { get => _explicitNullValueWorkspaceUrl; set { _explicitNullValueWorkspaceUrl = value; AdditionalData?.Remove("workspace_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("workspace_url"); else _explicitNullProperties?.Remove("workspace_url"); } }
+        private string _explicitNullValueWorkspaceUrl = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchJob"/> and sets the default values.
         /// </summary>
@@ -129,18 +206,25 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(17)
             {
                 { "charge_credits", n => { ChargeCredits = n.GetDoubleValue(); } },
+                { "completed_at", n => { CompletedAt = n.GetDateTimeOffsetValue(); } },
+                { "contact_types", n => { ContactTypes = n.GetCollectionOfEnumValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchJobContactTypesItem>()?.AsList(); } },
                 { "counts", n => { Counts = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.CancelledJobCounts>(global::Soenneker.Sixtyfour.OpenApiClient.Models.CancelledJobCounts.CreateFromDiscriminatorValue); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "error", n => { Error = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.CancelledJobError>(global::Soenneker.Sixtyfour.OpenApiClient.Models.CancelledJobError.CreateFromDiscriminatorValue); } },
+                { "feedback", n => { Feedback = n.GetStringValue(); } },
+                { "investigation", n => { Investigation = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.CancelledJobInvestigation>(global::Soenneker.Sixtyfour.OpenApiClient.Models.CancelledJobInvestigation.CreateFromDiscriminatorValue); } },
                 { "job_id", n => { JobId = n.GetStringValue(); } },
                 { "next_poll_after", n => { NextPollAfter = n.GetIntValue(); } },
                 { "operation", n => { var parsed = n.GetEnumValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.JobOperation>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueOperation = default; _explicitNullProperties?.Remove("operation"); AdditionalData["operation"] = unknown; } else { Operation = parsed; AdditionalData.Remove("operation"); } } },
+                { "output_fields", n => { OutputFields = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "progress", n => { Progress = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchJobProgressProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchJobProgressProperty.CreateFromDiscriminatorValue); } },
                 { "result", n => { Result = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchJobResult>(global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchJobResult.CreateFromDiscriminatorValue); } },
+                { "run_id", n => { RunId = n.GetStringValue(); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchJobStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
+                { "workspace_url", n => { WorkspaceUrl = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -151,15 +235,22 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("charge_credits", ChargeCredits);
+            writer.WriteDateTimeOffsetValue("completed_at", CompletedAt);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchJobContactTypesItem>("contact_types", ContactTypes);
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.CancelledJobCounts>("counts", Counts);
             writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.CancelledJobError>("error", Error);
+            writer.WriteStringValue("feedback", Feedback);
+            writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.CancelledJobInvestigation>("investigation", Investigation);
             writer.WriteStringValue("job_id", JobId);
             writer.WriteIntValue("next_poll_after", NextPollAfter);
             writer.WriteEnumValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.JobOperation>("operation", Operation);
+            writer.WriteCollectionOfPrimitiveValues<string>("output_fields", OutputFields);
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchJobProgressProperty>("progress", Progress);
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchJobResult>("result", Result);
+            writer.WriteStringValue("run_id", RunId);
             writer.WriteEnumValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchJobStatus>("status", Status);
+            writer.WriteStringValue("workspace_url", WorkspaceUrl);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

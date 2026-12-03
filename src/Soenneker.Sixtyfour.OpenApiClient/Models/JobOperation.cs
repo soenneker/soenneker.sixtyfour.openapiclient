@@ -51,5 +51,9 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         #pragma warning disable CS1591
         VerifyAgeRun,
         #pragma warning restore CS1591
+        [EnumMember(Value = "people.linkedin-enrichment")]
+        #pragma warning disable CS1591
+        PeopleLinkedinEnrichment,
+        #pragma warning restore CS1591
     }
 }

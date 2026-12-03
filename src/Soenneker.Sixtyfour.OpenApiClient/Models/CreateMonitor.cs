@@ -17,6 +17,10 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("atlas") is null) { _explicitNullValueAtlas = default!; _explicitNullProperties?.Remove("atlas"); }
+            else if (parseNode.GetChildNode("atlas") is { } nullNodeAtlas && nullNodeAtlas.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Atlas = null;
+            if (parseNode.GetChildNode("atlas_preparation_id") is null) { _explicitNullValueAtlasPreparationId = default!; _explicitNullProperties?.Remove("atlas_preparation_id"); }
+            else if (parseNode.GetChildNode("atlas_preparation_id") is { } nullNodeAtlasPreparationId && nullNodeAtlasPreparationId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AtlasPreparationId = null;
             if (parseNode.GetChildNode("criteria") is null) { _explicitNullValueCriteria = default!; _explicitNullProperties?.Remove("criteria"); }
             else if (parseNode.GetChildNode("criteria") is { } nullNodeCriteria && nullNodeCriteria.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Criteria = null;
             if (parseNode.GetChildNode("fields") is null) { _explicitNullValueFields = default!; _explicitNullProperties?.Remove("fields"); }
@@ -51,6 +55,19 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             else if (parseNode.GetChildNode("webhook_url") is { } nullNodeWebhookUrl && nullNodeWebhookUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WebhookUrl = null;
         }
 
+        /// <summary>Create an Atlas monitor from an investigation_id or a query for a new investigation. No preparation call is needed. fields is optional; omit it for written updates.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.CreateMonitorAtlas? Atlas { get => _explicitNullValueAtlas; set { _explicitNullValueAtlas = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("atlas"); else _explicitNullProperties?.Remove("atlas"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.CreateMonitorAtlas? _explicitNullValueAtlas = default!;
+#nullable restore
+#else
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.CreateMonitorAtlas Atlas { get => _explicitNullValueAtlas; set { _explicitNullValueAtlas = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("atlas"); else _explicitNullProperties?.Remove("atlas"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.CreateMonitorAtlas _explicitNullValueAtlas = default!;
+#endif
+        /// <summary>Saved preparation from POST /v1/monitors/prepare-atlas. Use without rows or a file.</summary>
+        public Guid? AtlasPreparationId { get => _explicitNullValueAtlasPreparationId; set { _explicitNullValueAtlasPreparationId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("atlas_preparation_id"); else _explicitNullProperties?.Remove("atlas_preparation_id"); } }
+        private Guid? _explicitNullValueAtlasPreparationId = default!;
         /// <summary>Alert conditions, as an object of watched field key to a sentence. A change in that field is reported only when it meets the condition. Default: no conditions. LinkedIn monitors only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -61,7 +78,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public global::Soenneker.Sixtyfour.OpenApiClient.Models.CreateMonitorCriteriaProperty Criteria { get => _explicitNullValueCriteria; set { _explicitNullValueCriteria = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("criteria"); else _explicitNullProperties?.Remove("criteria"); } }
         private global::Soenneker.Sixtyfour.OpenApiClient.Models.CreateMonitorCriteriaProperty _explicitNullValueCriteria = default!;
 #endif
-        /// <summary>What to watch. For research monitors, an object of field name to a sentence describing what to find. For LinkedIn monitors, a list of keys from `GET /v1/monitors/linkedin-fields`.</summary>
+        /// <summary>What to watch. For research monitors, an object mapping field names to descriptions or typed field schemas. For LinkedIn monitors, a list of keys from `GET /v1/monitors/linkedin-fields`. Required unless using an Atlas source. With `atlas`, omit for written updates or provide fields for structured updates. With `atlas_preparation_id`, omit to use the saved preparation. Default: {}.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Fields { get => _explicitNullValueFields; set { _explicitNullValueFields = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fields"); else _explicitNullProperties?.Remove("fields"); } }
@@ -71,7 +88,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public List<string> Fields { get => _explicitNullValueFields; set { _explicitNullValueFields = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fields"); else _explicitNullProperties?.Remove("fields"); } }
         private List<string> _explicitNullValueFields = default!;
 #endif
-        /// <summary>When to run the first check. now starts it immediately when active; next_tick waits for the schedule. Sentinel checks all rows, including supplied values. Other research tiers initially enrich missing watched values; fully supplied rows wait for the schedule. next_run_times gives exact scheduled times.</summary>
+        /// <summary>When to run the first check. Existing Atlas investigations default to next_tick; new Atlas queries default to now. now starts it immediately when active; next_tick waits for the schedule. Sentinel checks all rows, including supplied values. Other research tiers initially enrich missing watched values; fully supplied rows wait for the schedule. next_run_times gives exact scheduled times.</summary>
         public global::Soenneker.Sixtyfour.OpenApiClient.Models.CreateMonitorFirstCheck? FirstCheck { get => _explicitNullValueFirstCheck; set { _explicitNullValueFirstCheck = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("first_check"); else _explicitNullProperties?.Remove("first_check"); } }
         private global::Soenneker.Sixtyfour.OpenApiClient.Models.CreateMonitorFirstCheck? _explicitNullValueFirstCheck = default!;
         /// <summary>How often to check, such as `1d` or `1w`. Default: `1d` for research monitors, `1w` for LinkedIn monitors.</summary>
@@ -97,7 +114,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <summary>If true, the monitor runs on its schedule. If false, it is saved paused. Default: true.</summary>
         public bool? IsActive { get => _explicitNullValueIsActive; set { _explicitNullValueIsActive = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_active"); else _explicitNullProperties?.Remove("is_active"); } }
         private bool? _explicitNullValueIsActive = default!;
-        /// <summary>Columns that identify a row, such as `domain` or `linkedin_url`. LinkedIn monitors need `[&quot;linkedin_url&quot;]`.</summary>
+        /// <summary>Columns that identify a row, such as `domain` or `linkedin_url`. Required for rows, files and workflow sources. LinkedIn monitors need `[&quot;linkedin_url&quot;]`. Omit for `atlas` or `atlas_preparation_id`; Atlas supplies the investigation identity. Default: [].</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? KeyColumns { get => _explicitNullValueKeyColumns; set { _explicitNullValueKeyColumns = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("key_columns"); else _explicitNullProperties?.Remove("key_columns"); } }
@@ -107,7 +124,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public List<string> KeyColumns { get => _explicitNullValueKeyColumns; set { _explicitNullValueKeyColumns = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("key_columns"); else _explicitNullProperties?.Remove("key_columns"); } }
         private List<string> _explicitNullValueKeyColumns = default!;
 #endif
-        /// <summary>Your own data to store on the monitor. Returned as sent.</summary>
+        /// <summary>Your own data to store on the monitor. The atlas_monitor key is reserved for server-managed Atlas configuration.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Sixtyfour.OpenApiClient.Models.CreateMonitorMetadataProperty? Metadata { get => _explicitNullValueMetadata; set { _explicitNullValueMetadata = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("metadata"); else _explicitNullProperties?.Remove("metadata"); } }
@@ -199,8 +216,10 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(16)
+            return new Dictionary<string, Action<IParseNode>>(18)
             {
+                { "atlas", n => { Atlas = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.CreateMonitorAtlas>(global::Soenneker.Sixtyfour.OpenApiClient.Models.CreateMonitorAtlas.CreateFromDiscriminatorValue); } },
+                { "atlas_preparation_id", n => { AtlasPreparationId = n.GetGuidValue(); } },
                 { "criteria", n => { Criteria = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.CreateMonitorCriteriaProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.CreateMonitorCriteriaProperty.CreateFromDiscriminatorValue); } },
                 { "fields", n => { Fields = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "first_check", n => { FirstCheck = n.GetEnumValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.CreateMonitorFirstCheck>(); } },
@@ -226,6 +245,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.CreateMonitorAtlas>("atlas", Atlas);
+            writer.WriteGuidValue("atlas_preparation_id", AtlasPreparationId);
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.CreateMonitorCriteriaProperty>("criteria", Criteria);
             writer.WriteCollectionOfPrimitiveValues<string>("fields", Fields);
             writer.WriteEnumValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.CreateMonitorFirstCheck>("first_check", FirstCheck);

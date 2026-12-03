@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Sixtyfour.OpenApiClient.Models
 {
     /// <summary>
-    /// Replaces the stored metadata. Omit to keep the current value.
+    /// Replaces your metadata while preserving server-managed Atlas configuration. Omit to keep the current value.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class UpdateMonitorMetadataProperty : IAdditionalDataHolder, IParsable

@@ -19,6 +19,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("find") is null) { _explicitNullValueFind = default!; _explicitNullProperties?.Remove("find"); }
             else if (parseNode.GetChildNode("find") is { } nullNodeFind && nullNodeFind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Find = null;
+            if (parseNode.GetChildNode("include_match_status") is null) { _explicitNullValueIncludeMatchStatus = default!; _explicitNullProperties?.Remove("include_match_status"); }
+            else if (parseNode.GetChildNode("include_match_status") is { } nullNodeIncludeMatchStatus && nullNodeIncludeMatchStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeMatchStatus = null;
             if (parseNode.GetChildNode("input_file_id") is null) { _explicitNullValueInputFileId = default!; _explicitNullProperties?.Remove("input_file_id"); }
             else if (parseNode.GetChildNode("input_file_id") is { } nullNodeInputFileId && nullNodeInputFileId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InputFileId = null;
             if (parseNode.GetChildNode("people") is null) { _explicitNullValuePeople = default!; _explicitNullProperties?.Remove("people"); }
@@ -43,6 +45,9 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public List<global::Soenneker.Sixtyfour.OpenApiClient.Models.ContactsRequestFindItem?> Find { get => _explicitNullValueFind; set { _explicitNullValueFind = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("find"); else _explicitNullProperties?.Remove("find"); } }
         private List<global::Soenneker.Sixtyfour.OpenApiClient.Models.ContactsRequestFindItem?> _explicitNullValueFind = default!;
 #endif
+        /// <summary>If true, retains whether all requested lookups matched on each Job item. If false, omits matched. Default: false. A completed lookup without a match is not a failed item.</summary>
+        public bool? IncludeMatchStatus { get => _explicitNullValueIncludeMatchStatus; set { _explicitNullValueIncludeMatchStatus = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_match_status"); else _explicitNullProperties?.Remove("include_match_status"); } }
+        private bool? _explicitNullValueIncludeMatchStatus = default!;
         /// <summary>Uploaded CSV, JSON or NDJSON file of people. Use instead of person or people.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -94,6 +99,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// </summary>
         public ContactsRequest()
         {
+            IncludeMatchStatus = false;
             VerifyEmails = true;
             WaitSeconds = 5;
         }
@@ -113,9 +119,10 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "find", n => { Find = n.GetCollectionOfEnumValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.ContactsRequestFindItem>()?.AsList(); } },
+                { "include_match_status", n => { IncludeMatchStatus = n.GetBoolValue(); } },
                 { "input_file_id", n => { InputFileId = n.GetStringValue(); } },
                 { "people", n => { People = n.GetCollectionOfObjectValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.ContactsRequestPeopleItemProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.ContactsRequestPeopleItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "person", n => { Person = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.ContactsRequestPersonProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.ContactsRequestPersonProperty.CreateFromDiscriminatorValue); } },
@@ -132,6 +139,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfEnumValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.ContactsRequestFindItem>("find", Find);
+            writer.WriteBoolValue("include_match_status", IncludeMatchStatus);
             writer.WriteStringValue("input_file_id", InputFileId);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.ContactsRequestPeopleItemProperty>("people", People);
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.ContactsRequestPersonProperty>("person", Person);

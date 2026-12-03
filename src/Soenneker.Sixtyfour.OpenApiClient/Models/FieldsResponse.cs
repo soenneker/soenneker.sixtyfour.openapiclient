@@ -17,6 +17,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("cache_ttl_seconds") is null) { _explicitNullValueCacheTtlSeconds = default!; _explicitNullProperties?.Remove("cache_ttl_seconds"); }
+            else if (parseNode.GetChildNode("cache_ttl_seconds") is { } nullNodeCacheTtlSeconds && nullNodeCacheTtlSeconds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CacheTtlSeconds = null;
             if (parseNode.GetChildNode("fields") is null) { _explicitNullValueFields = default!; _explicitNullProperties?.Remove("fields"); }
             else if (parseNode.GetChildNode("fields") is { } nullNodeFields && nullNodeFields.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Fields = null;
             if (parseNode.GetChildNode("limits") is null) { _explicitNullValueLimits = default!; _explicitNullProperties?.Remove("limits"); }
@@ -25,10 +27,15 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             else if (parseNode.GetChildNode("max_results") is { } nullNodeMaxResults && nullNodeMaxResults.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MaxResults = null;
             if (parseNode.GetChildNode("nested_paths") is null) { _explicitNullValueNestedPaths = default!; _explicitNullProperties?.Remove("nested_paths"); }
             else if (parseNode.GetChildNode("nested_paths") is { } nullNodeNestedPaths && nullNodeNestedPaths.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NestedPaths = null;
+            if (parseNode.GetChildNode("simple_query_operators") is null) { _explicitNullValueSimpleQueryOperators = default!; _explicitNullProperties?.Remove("simple_query_operators"); }
+            else if (parseNode.GetChildNode("simple_query_operators") is { } nullNodeSimpleQueryOperators && nullNodeSimpleQueryOperators.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SimpleQueryOperators = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Seconds this response may be cached.</summary>
+        public int? CacheTtlSeconds { get => _explicitNullValueCacheTtlSeconds; set { _explicitNullValueCacheTtlSeconds = value; AdditionalData?.Remove("cache_ttl_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cache_ttl_seconds"); else _explicitNullProperties?.Remove("cache_ttl_seconds"); } }
+        private int? _explicitNullValueCacheTtlSeconds = default!;
         /// <summary>Supported search fields and their query capabilities.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -62,6 +69,16 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public List<string> NestedPaths { get => _explicitNullValueNestedPaths; set { _explicitNullValueNestedPaths = value; AdditionalData?.Remove("nested_paths"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("nested_paths"); else _explicitNullProperties?.Remove("nested_paths"); } }
         private List<string> _explicitNullValueNestedPaths = default!;
 #endif
+        /// <summary>Mongo-style operators accepted by simple_filters.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? SimpleQueryOperators { get => _explicitNullValueSimpleQueryOperators; set { _explicitNullValueSimpleQueryOperators = value; AdditionalData?.Remove("simple_query_operators"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("simple_query_operators"); else _explicitNullProperties?.Remove("simple_query_operators"); } }
+        private List<string>? _explicitNullValueSimpleQueryOperators = default!;
+#nullable restore
+#else
+        public List<string> SimpleQueryOperators { get => _explicitNullValueSimpleQueryOperators; set { _explicitNullValueSimpleQueryOperators = value; AdditionalData?.Remove("simple_query_operators"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("simple_query_operators"); else _explicitNullProperties?.Remove("simple_query_operators"); } }
+        private List<string> _explicitNullValueSimpleQueryOperators = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Sixtyfour.OpenApiClient.Models.FieldsResponse"/> and sets the default values.
         /// </summary>
@@ -85,12 +102,14 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
+                { "cache_ttl_seconds", n => { CacheTtlSeconds = n.GetIntValue(); } },
                 { "fields", n => { Fields = n.GetCollectionOfObjectValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.FilterFieldCapability>(global::Soenneker.Sixtyfour.OpenApiClient.Models.FilterFieldCapability.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "limits", n => { Limits = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.FilterSearchLimits>(global::Soenneker.Sixtyfour.OpenApiClient.Models.FilterSearchLimits.CreateFromDiscriminatorValue); } },
                 { "max_results", n => { MaxResults = n.GetIntValue(); } },
                 { "nested_paths", n => { NestedPaths = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "simple_query_operators", n => { SimpleQueryOperators = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -100,10 +119,12 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteIntValue("cache_ttl_seconds", CacheTtlSeconds);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.FilterFieldCapability>("fields", Fields);
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.FilterSearchLimits>("limits", Limits);
             writer.WriteIntValue("max_results", MaxResults);
             writer.WriteCollectionOfPrimitiveValues<string>("nested_paths", NestedPaths);
+            writer.WriteCollectionOfPrimitiveValues<string>("simple_query_operators", SimpleQueryOperators);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

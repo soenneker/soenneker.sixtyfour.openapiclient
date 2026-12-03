@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Sixtyfour.OpenApiClient.Models
 {
     /// <summary>
-    /// Fields to research. Map each name to a prompt or a typed field definition.
+    /// Fields to research. May be empty when researching one person with person.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PeopleIntelligenceRequestFieldsProperty : IAdditionalDataHolder, IParsable

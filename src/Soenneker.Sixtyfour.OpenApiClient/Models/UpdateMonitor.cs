@@ -58,7 +58,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <summary>If false, pauses the monitor. If true, resumes it. Omit to leave it unchanged.</summary>
         public bool? IsActive { get => _explicitNullValueIsActive; set { _explicitNullValueIsActive = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_active"); else _explicitNullProperties?.Remove("is_active"); } }
         private bool? _explicitNullValueIsActive = default!;
-        /// <summary>Replaces the stored metadata. Omit to keep the current value.</summary>
+        /// <summary>Replaces your metadata while preserving server-managed Atlas configuration. Omit to keep the current value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Sixtyfour.OpenApiClient.Models.UpdateMonitorMetadataProperty? Metadata { get => _explicitNullValueMetadata; set { _explicitNullValueMetadata = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("metadata"); else _explicitNullProperties?.Remove("metadata"); } }

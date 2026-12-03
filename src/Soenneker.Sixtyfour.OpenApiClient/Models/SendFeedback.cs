@@ -23,6 +23,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             else if (parseNode.GetChildNode("comment") is { } nullNodeComment && nullNodeComment.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Comment = null;
             if (parseNode.GetChildNode("corrections") is null) { _explicitNullValueCorrections = default!; _explicitNullProperties?.Remove("corrections"); }
             else if (parseNode.GetChildNode("corrections") is { } nullNodeCorrections && nullNodeCorrections.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Corrections = null;
+            if (parseNode.GetChildNode("dispatch_id") is null) { _explicitNullValueDispatchId = default!; _explicitNullProperties?.Remove("dispatch_id"); }
+            else if (parseNode.GetChildNode("dispatch_id") is { } nullNodeDispatchId && nullNodeDispatchId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DispatchId = null;
             if (parseNode.GetChildNode("goal") is null) { _explicitNullValueGoal = default!; _explicitNullProperties?.Remove("goal"); }
             else if (parseNode.GetChildNode("goal") is { } nullNodeGoal && nullNodeGoal.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Goal = null;
             if (parseNode.GetChildNode("impact") is null) { _explicitNullValueImpact = default!; _explicitNullProperties?.Remove("impact"); }
@@ -37,6 +39,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             else if (parseNode.GetChildNode("reply_to") is { } nullNodeReplyTo && nullNodeReplyTo.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReplyTo = null;
             if (parseNode.GetChildNode("source") is null) { _explicitNullValueSource = default!; _explicitNullProperties?.Remove("source"); }
             else if (parseNode.GetChildNode("source") is { } nullNodeSource && nullNodeSource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Source = null;
+            if (parseNode.GetChildNode("workflow_row") is null) { _explicitNullValueWorkflowRow = default!; _explicitNullProperties?.Remove("workflow_row"); }
+            else if (parseNode.GetChildNode("workflow_row") is { } nullNodeWorkflowRow && nullNodeWorkflowRow.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WorkflowRow = null;
         }
 
         /// <summary>One of `incorrect_data`, `outdated_data`, `missing_data`, `wrong_match`, `error`, `slow`, `confusing`, `missing_feature`, `billing`, `privacy`, or `other`. Default: none.</summary>
@@ -69,6 +73,16 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public List<global::Soenneker.Sixtyfour.OpenApiClient.Models.Correction> Corrections { get => _explicitNullValueCorrections; set { _explicitNullValueCorrections = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("corrections"); else _explicitNullProperties?.Remove("corrections"); } }
         private List<global::Soenneker.Sixtyfour.OpenApiClient.Models.Correction> _explicitNullValueCorrections = default!;
 #endif
+        /// <summary>The dispatch_id used to start an async People Intelligence or QA Agent job. Resolved within your organization; reads return its job_id.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DispatchId { get => _explicitNullValueDispatchId; set { _explicitNullValueDispatchId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dispatch_id"); else _explicitNullProperties?.Remove("dispatch_id"); } }
+        private string? _explicitNullValueDispatchId = default!;
+#nullable restore
+#else
+        public string DispatchId { get => _explicitNullValueDispatchId; set { _explicitNullValueDispatchId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dispatch_id"); else _explicitNullProperties?.Remove("dispatch_id"); } }
+        private string _explicitNullValueDispatchId = default!;
+#endif
         /// <summary>What you were trying to do. Default: none.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -89,7 +103,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public global::Soenneker.Sixtyfour.OpenApiClient.Models.SendFeedbackImpact Impact { get => _explicitNullValueImpact; set { _explicitNullValueImpact = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("impact"); else _explicitNullProperties?.Remove("impact"); } }
         private global::Soenneker.Sixtyfour.OpenApiClient.Models.SendFeedbackImpact _explicitNullValueImpact = default!;
 #endif
-        /// <summary>The Job this feedback is about. Required with `corrections`. Omit for general feedback.</summary>
+        /// <summary>The Job this feedback is about. Send at most one of job_id, dispatch_id and workflow_row. Corrections require one. Omit for general feedback.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? JobId { get => _explicitNullValueJobId; set { _explicitNullValueJobId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("job_id"); else _explicitNullProperties?.Remove("job_id"); } }
@@ -139,6 +153,16 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public global::Soenneker.Sixtyfour.OpenApiClient.Models.FeedbackRequestSource Source { get => _explicitNullValueSource; set { _explicitNullValueSource = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source"); else _explicitNullProperties?.Remove("source"); } }
         private global::Soenneker.Sixtyfour.OpenApiClient.Models.FeedbackRequestSource _explicitNullValueSource = default!;
 #endif
+        /// <summary>One row of a workflow run, instead of a whole Job.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.SendFeedbackWorkflowRow? WorkflowRow { get => _explicitNullValueWorkflowRow; set { _explicitNullValueWorkflowRow = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("workflow_row"); else _explicitNullProperties?.Remove("workflow_row"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.SendFeedbackWorkflowRow? _explicitNullValueWorkflowRow = default!;
+#nullable restore
+#else
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.SendFeedbackWorkflowRow WorkflowRow { get => _explicitNullValueWorkflowRow; set { _explicitNullValueWorkflowRow = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("workflow_row"); else _explicitNullProperties?.Remove("workflow_row"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.SendFeedbackWorkflowRow _explicitNullValueWorkflowRow = default!;
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -155,11 +179,12 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "category", n => { Category = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.SendFeedbackCategory>(global::Soenneker.Sixtyfour.OpenApiClient.Models.SendFeedbackCategory.CreateFromDiscriminatorValue); } },
                 { "comment", n => { Comment = n.GetStringValue(); } },
                 { "corrections", n => { Corrections = n.GetCollectionOfObjectValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.Correction>(global::Soenneker.Sixtyfour.OpenApiClient.Models.Correction.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "dispatch_id", n => { DispatchId = n.GetStringValue(); } },
                 { "goal", n => { Goal = n.GetStringValue(); } },
                 { "impact", n => { Impact = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.SendFeedbackImpact>(global::Soenneker.Sixtyfour.OpenApiClient.Models.SendFeedbackImpact.CreateFromDiscriminatorValue); } },
                 { "job_id", n => { JobId = n.GetStringValue(); } },
@@ -167,6 +192,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
                 { "rating", n => { Rating = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.SendFeedbackRating>(global::Soenneker.Sixtyfour.OpenApiClient.Models.SendFeedbackRating.CreateFromDiscriminatorValue); } },
                 { "reply_to", n => { ReplyTo = n.GetStringValue(); } },
                 { "source", n => { Source = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.FeedbackRequestSource>(global::Soenneker.Sixtyfour.OpenApiClient.Models.FeedbackRequestSource.CreateFromDiscriminatorValue); } },
+                { "workflow_row", n => { WorkflowRow = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.SendFeedbackWorkflowRow>(global::Soenneker.Sixtyfour.OpenApiClient.Models.SendFeedbackWorkflowRow.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -179,13 +205,15 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.SendFeedbackCategory>("category", Category);
             writer.WriteStringValue("comment", Comment);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.Correction>("corrections", Corrections);
+            writer.WriteStringValue("dispatch_id", DispatchId);
             writer.WriteStringValue("goal", Goal);
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.SendFeedbackImpact>("impact", Impact);
             writer.WriteStringValue("job_id", JobId);
             writer.WriteStringValue("operation", Operation);
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.SendFeedbackRating>("rating", Rating);
             writer.WriteStringValue("reply_to", ReplyTo);
-            writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.FeedbackRequestSource>("source", Source);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.FeedbackRequestSource>("source", Source);
+            writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.SendFeedbackWorkflowRow>("workflow_row", WorkflowRow);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

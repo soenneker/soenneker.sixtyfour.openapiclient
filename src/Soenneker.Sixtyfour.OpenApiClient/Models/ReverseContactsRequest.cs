@@ -19,10 +19,14 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("by") is null) { _explicitNullValueBy = default!; _explicitNullProperties?.Remove("by"); }
             else if (parseNode.GetChildNode("by") is { } nullNodeBy && nullNodeBy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) By = null;
+            if (parseNode.GetChildNode("context") is null) { _explicitNullValueContext = default!; _explicitNullProperties?.Remove("context"); }
+            else if (parseNode.GetChildNode("context") is { } nullNodeContext && nullNodeContext.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Context = null;
             if (parseNode.GetChildNode("custom_id") is null) { _explicitNullValueCustomId = default!; _explicitNullProperties?.Remove("custom_id"); }
             else if (parseNode.GetChildNode("custom_id") is { } nullNodeCustomId && nullNodeCustomId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CustomId = null;
             if (parseNode.GetChildNode("email") is null) { _explicitNullValueEmail = default!; _explicitNullProperties?.Remove("email"); }
             else if (parseNode.GetChildNode("email") is { } nullNodeEmail && nullNodeEmail.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Email = null;
+            if (parseNode.GetChildNode("include_match_status") is null) { _explicitNullValueIncludeMatchStatus = default!; _explicitNullProperties?.Remove("include_match_status"); }
+            else if (parseNode.GetChildNode("include_match_status") is { } nullNodeIncludeMatchStatus && nullNodeIncludeMatchStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeMatchStatus = null;
             if (parseNode.GetChildNode("input_file_id") is null) { _explicitNullValueInputFileId = default!; _explicitNullProperties?.Remove("input_file_id"); }
             else if (parseNode.GetChildNode("input_file_id") is { } nullNodeInputFileId && nullNodeInputFileId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InputFileId = null;
             if (parseNode.GetChildNode("items") is null) { _explicitNullValueItems = default!; _explicitNullProperties?.Remove("items"); }
@@ -47,6 +51,16 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public global::Soenneker.Sixtyfour.OpenApiClient.Models.ReverseContactsRequestBy By { get => _explicitNullValueBy; set { _explicitNullValueBy = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("by"); else _explicitNullProperties?.Remove("by"); } }
         private global::Soenneker.Sixtyfour.OpenApiClient.Models.ReverseContactsRequestBy _explicitNullValueBy = default!;
 #endif
+        /// <summary>Additional person fields retained as input context. Contact and custom_id fields take precedence.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.ReverseContactsRequestContextProperty? Context { get => _explicitNullValueContext; set { _explicitNullValueContext = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("context"); else _explicitNullProperties?.Remove("context"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.ReverseContactsRequestContextProperty? _explicitNullValueContext = default!;
+#nullable restore
+#else
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.ReverseContactsRequestContextProperty Context { get => _explicitNullValueContext; set { _explicitNullValueContext = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("context"); else _explicitNullProperties?.Remove("context"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.ReverseContactsRequestContextProperty _explicitNullValueContext = default!;
+#endif
         /// <summary>Your identifier for matching this record to its result.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,6 +81,9 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public string Email { get => _explicitNullValueEmail; set { _explicitNullValueEmail = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("email"); else _explicitNullProperties?.Remove("email"); } }
         private string _explicitNullValueEmail = default!;
 #endif
+        /// <summary>If true, retains whether all requested lookups matched on each Job item. If false, omits matched. Default: false. A completed lookup without a match is not a failed item.</summary>
+        public bool? IncludeMatchStatus { get => _explicitNullValueIncludeMatchStatus; set { _explicitNullValueIncludeMatchStatus = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_match_status"); else _explicitNullProperties?.Remove("include_match_status"); } }
+        private bool? _explicitNullValueIncludeMatchStatus = default!;
         /// <summary>Uploaded CSV, JSON or NDJSON file with one email or phone per row. Use one contact type per request.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -125,6 +142,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// </summary>
         public ReverseContactsRequest()
         {
+            IncludeMatchStatus = false;
             WaitSeconds = 5;
         }
         /// <summary>
@@ -143,11 +161,13 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
                 { "by", n => { By = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.ReverseContactsRequestBy>(global::Soenneker.Sixtyfour.OpenApiClient.Models.ReverseContactsRequestBy.CreateFromDiscriminatorValue); } },
+                { "context", n => { Context = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.ReverseContactsRequestContextProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.ReverseContactsRequestContextProperty.CreateFromDiscriminatorValue); } },
                 { "custom_id", n => { CustomId = n.GetStringValue(); } },
                 { "email", n => { Email = n.GetStringValue(); } },
+                { "include_match_status", n => { IncludeMatchStatus = n.GetBoolValue(); } },
                 { "input_file_id", n => { InputFileId = n.GetStringValue(); } },
                 { "items", n => { Items = n.GetCollectionOfObjectValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.ReverseItem>(global::Soenneker.Sixtyfour.OpenApiClient.Models.ReverseItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "person", n => { Person = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.ReverseContactsRequestPersonProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.ReverseContactsRequestPersonProperty.CreateFromDiscriminatorValue); } },
@@ -164,8 +184,10 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.ReverseContactsRequestBy>("by", By);
+            writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.ReverseContactsRequestContextProperty>("context", Context);
             writer.WriteStringValue("custom_id", CustomId);
             writer.WriteStringValue("email", Email);
+            writer.WriteBoolValue("include_match_status", IncludeMatchStatus);
             writer.WriteStringValue("input_file_id", InputFileId);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.ReverseItem>("items", Items);
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.ReverseContactsRequestPersonProperty>("person", Person);

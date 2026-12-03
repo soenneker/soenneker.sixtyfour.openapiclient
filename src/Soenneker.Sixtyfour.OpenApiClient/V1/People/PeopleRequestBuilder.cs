@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.Sixtyfour.OpenApiClient.V1.People.AgeVerification;
 using Soenneker.Sixtyfour.OpenApiClient.V1.People.Contacts;
 using Soenneker.Sixtyfour.OpenApiClient.V1.People.Intelligence;
+using Soenneker.Sixtyfour.OpenApiClient.V1.People.LinkedinEnrichment;
 using Soenneker.Sixtyfour.OpenApiClient.V1.People.Search;
 using System.Collections.Generic;
 using System.IO;
@@ -32,6 +33,11 @@ namespace Soenneker.Sixtyfour.OpenApiClient.V1.People
         public global::Soenneker.Sixtyfour.OpenApiClient.V1.People.Intelligence.IntelligenceRequestBuilder Intelligence
         {
             get => new global::Soenneker.Sixtyfour.OpenApiClient.V1.People.Intelligence.IntelligenceRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The linkedinEnrichment property</summary>
+        public global::Soenneker.Sixtyfour.OpenApiClient.V1.People.LinkedinEnrichment.LinkedinEnrichmentRequestBuilder LinkedinEnrichment
+        {
+            get => new global::Soenneker.Sixtyfour.OpenApiClient.V1.People.LinkedinEnrichment.LinkedinEnrichmentRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The search property</summary>
         public global::Soenneker.Sixtyfour.OpenApiClient.V1.People.Search.SearchRequestBuilder Search

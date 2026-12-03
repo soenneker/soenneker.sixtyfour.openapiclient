@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Sixtyfour.OpenApiClient.Models
 {
     /// <summary>
-    /// Your own data to store on the monitor. Returned as sent.
+    /// Your own data to store on the monitor. The atlas_monitor key is reserved for server-managed Atlas configuration.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CreateMonitorMetadataProperty : IAdditionalDataHolder, IParsable

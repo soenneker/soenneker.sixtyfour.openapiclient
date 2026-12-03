@@ -9000,6 +9000,242 @@
         }
       }
     },
+    "/v1/people/linkedin-enrichment": {
+      "post": {
+        "tags": [
+          "Intelligence"
+        ],
+        "summary": "Enrich a LinkedIn Profile",
+        "description": "Extracts selected fields from a person\u0027s LinkedIn profile.",
+        "operationId": "LinkedinIntelligenceV1PeopleLinkedinEnrichmentPost",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Remembers a start so retries return the same Job without another charge. Maximum: 255 characters. A key is unique to one action within your organization. The same key with a different body returns 409 \u0060idempotency_key_reused\u0060. Uploads must match the filename and contents. JSON keys are remembered as long as the Job is available; CSV keys for 24 hours. Without a key, retries start new work.",
+            "schema": {
+              "title": "Idempotency-Key",
+              "maxLength": 255,
+              "minLength": 1,
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Remembers a start so retries return the same Job without another charge. Maximum: 255 characters. A key is unique to one action within your organization. The same key with a different body returns 409 \u0060idempotency_key_reused\u0060. Uploads must match the filename and contents. JSON keys are remembered as long as the Job is available; CSV keys for 24 hours. Without a key, retries start new work."
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LinkedInIntelligenceRequest"
+              },
+              "example": {
+                "linkedin_url": "https://www.linkedin.com/in/example-person",
+                "fields": {
+                  "role": "Current role"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Job still running. Poll it.",
+            "headers": {
+              "Location": {
+                "description": "URL to poll for this job.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds before polling again.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "Idempotent-Replayed": {
+                "description": "True when this submission replays an existing job.",
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                },
+                "example": {
+                  "job_id": "job_3f8b2c1e-9d4a-4c1b-8e2f-6a7b5c4d3e21",
+                  "status": "running",
+                  "created_at": "2026-11-13T10:00:00Z",
+                  "next_poll_after": 5,
+                  "operation": "people.linkedin-enrichment",
+                  "counts": {
+                    "total": 1,
+                    "succeeded": 0,
+                    "failed": 0,
+                    "pending": 1
+                  },
+                  "charge_credits": 0.0
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobValidationError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                },
+                "example": {
+                  "detail": "This Idempotency-Key is already in use. Use a new key for a new request.",
+                  "error_code": "idempotency_key_reused",
+                  "request_id": "enrich_3f8b2c1e-9d4a-4c1b-8e2f-6a7b5c4d3e21",
+                  "retryable": false,
+                  "param": null
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Job finished within the wait window.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                },
+                "example": {
+                  "job_id": "job_3f8b2c1e-9d4a-4c1b-8e2f-6a7b5c4d3e21",
+                  "status": "succeeded",
+                  "created_at": "2026-11-13T10:00:00Z",
+                  "next_poll_after": null,
+                  "operation": "people.linkedin-enrichment",
+                  "counts": {
+                    "total": 1,
+                    "succeeded": 1,
+                    "failed": 0,
+                    "pending": 0
+                  },
+                  "charge_credits": 0.3,
+                  "result": {
+                    "linkedin_url": "https://www.linkedin.com/in/example-person",
+                    "structured_data": {
+                      "role": "Engineering Manager",
+                      "linkedin_url": "https://www.linkedin.com/in/example-person"
+                    },
+                    "confidence_score": 9,
+                    "notes": "Role from the profile.",
+                    "elapsed_seconds": 2.1,
+                    "profile_found": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "metadata": {
+            "tag": "v1"
+          }
+        }
+      }
+    },
     "/v1/people/search/fields": {
       "get": {
         "tags": [
@@ -9020,6 +9256,7 @@
                   "fields": [],
                   "nested_paths": [],
                   "max_results": 1000,
+                  "cache_ttl_seconds": 300,
                   "limits": {
                     "max_query_depth": 8,
                     "max_clause_count": 100,
@@ -9154,6 +9391,7 @@
                   "fields": [],
                   "nested_paths": [],
                   "max_results": 1000,
+                  "cache_ttl_seconds": 300,
                   "limits": {
                     "max_query_depth": 8,
                     "max_clause_count": 100,
@@ -11311,6 +11549,260 @@
                   "request_id": "enrich_3f8b2c1e-9d4a-4c1b-8e2f-6a7b5c4d3e21",
                   "retryable": false,
                   "param": null
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/monitors/atlas-check-price": {
+      "get": {
+        "tags": [
+          "Monitors V1"
+        ],
+        "summary": "Get Atlas Monitor Check Price",
+        "description": "Returns this account\u2019s initial Atlas investigation price and recurring check price in credits. A check costs one fifth of the account\u2019s investigation rate.",
+        "operationId": "AtlasMonitorCheckPriceV1MonitorsAtlasCheckPriceGet",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AtlasMonitorCheckPrice"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobValidationError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/monitors/prepare-atlas": {
+      "post": {
+        "tags": [
+          "Monitors V1"
+        ],
+        "summary": "Prepare Monitor From Atlas",
+        "description": "Saves monitor settings for an existing Atlas investigation without running research. Prefer creating directly with atlas.investigation_id on POST /v1/monitors; preparation remains available for existing clients.",
+        "operationId": "PrepareAtlasMonitorEndpointV1MonitorsPrepareAtlasPost",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrepareAtlasMonitorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AtlasMonitorPreparation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobValidationError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
                 }
               }
             }
@@ -37301,6 +37793,120 @@
           }
         }
       },
+      "AtlasMonitorCheckPrice": {
+        "examples": [
+          {
+            "credits": 50,
+            "investigation_credits": 250
+          }
+        ],
+        "title": "AtlasMonitorCheckPrice",
+        "required": [
+          "credits",
+          "investigation_credits"
+        ],
+        "type": "object",
+        "properties": {
+          "credits": {
+            "title": "Credits",
+            "type": "number"
+          },
+          "investigation_credits": {
+            "title": "Investigation Credits",
+            "type": "number"
+          }
+        }
+      },
+      "AtlasMonitorCitation": {
+        "title": "AtlasMonitorCitation",
+        "required": [
+          "nodes",
+          "files",
+          "sources"
+        ],
+        "type": "object",
+        "properties": {
+          "nodes": {
+            "title": "Nodes",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "files": {
+            "title": "Files",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sources": {
+            "title": "Sources",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "AtlasMonitorPreparation": {
+        "examples": [
+          {
+            "awaiting_research": false,
+            "baseline": {},
+            "citations": {},
+            "investigation_id": "00000000-0000-4000-8000-000000000002",
+            "pages": [],
+            "preparation_id": "00000000-0000-4000-8000-000000000001",
+            "struct": {
+              "ceo": "Current CEO"
+            }
+          }
+        ],
+        "title": "AtlasMonitorPreparation",
+        "required": [
+          "preparation_id",
+          "investigation_id",
+          "struct",
+          "baseline",
+          "citations",
+          "pages",
+          "awaiting_research"
+        ],
+        "type": "object",
+        "properties": {
+          "preparation_id": {
+            "title": "Preparation Id",
+            "type": "string",
+            "format": "uuid"
+          },
+          "investigation_id": {
+            "title": "Investigation Id",
+            "type": "string",
+            "format": "uuid"
+          },
+          "struct": {
+            "$ref": "#/components/schemas/AtlasMonitorPreparationStructProperty"
+          },
+          "baseline": {
+            "$ref": "#/components/schemas/AtlasMonitorPreparationBaselineProperty"
+          },
+          "citations": {
+            "$ref": "#/components/schemas/AtlasMonitorPreparationCitationsProperty"
+          },
+          "pages": {
+            "title": "Pages",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "awaiting_research": {
+            "title": "Awaiting Research",
+            "type": "boolean"
+          }
+        }
+      },
       "AttributionGraph": {
         "title": "AttributionGraph",
         "required": [
@@ -38282,6 +38888,64 @@
           "error": {
             "$ref": "#/components/schemas/CancelledJobError"
           },
+          "feedback": {
+            "title": "Feedback",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Feedback instructions naming this public Job, accepted by POST /v1/feedback."
+          },
+          "output_fields": {
+            "title": "Output Fields",
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Fields belonging to standalone intelligence structured data, including echoed input fields."
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Execution attempt identifier, when available."
+          },
+          "workspace_url": {
+            "title": "Workspace Url",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Browser link to the run workspace, when available."
+          },
+          "contact_types": {
+            "title": "Contact Types",
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/CancelledJobContactTypesItem"
+            },
+            "description": "Contact lookups requested by this Job, in execution order."
+          },
+          "investigation": {
+            "$ref": "#/components/schemas/CancelledJobInvestigation"
+          },
+          "completed_at": {
+            "title": "Completed At",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "UTC time the Job completed, when available.",
+            "format": "date-time"
+          },
           "operation": {
             "description": "Action performed by the Job.",
             "$ref": "#/components/schemas/JobOperation"
@@ -38506,6 +39170,9 @@
               "string"
             ],
             "description": "People to find at each company, such as founders or engineering leaders. Used when find_people is true."
+          },
+          "people_fields": {
+            "$ref": "#/components/schemas/CompanyIntelligenceRequestPeopleFieldsProperty"
           },
           "full_org_chart": {
             "title": "Full Org Chart",
@@ -38785,6 +39452,12 @@
             "type": "boolean",
             "description": "If true, verifies found email addresses. If false, returns the first address with UNKNOWN status. Default: true.",
             "default": true
+          },
+          "include_match_status": {
+            "title": "Include Match Status",
+            "type": "boolean",
+            "description": "If true, retains whether all requested lookups matched on each Job item. If false, omits matched. Default: false. A completed lookup without a match is not a failed item.",
+            "default": false
           },
           "wait_seconds": {
             "title": "Wait Seconds",
@@ -39142,13 +39815,30 @@
             "subject_type": "company",
             "tier": "low",
             "webhook_url": "https://example.com/hooks/sixtyfour"
+          },
+          {
+            "atlas": {
+              "investigation_id": "00000000-0000-4000-8000-000000000002"
+            },
+            "first_check": "next_tick",
+            "frequency": "1d",
+            "name": "Leadership updates",
+            "research_plan": "Watch leadership changes"
+          },
+          {
+            "atlas": {
+              "query": "Research Acme leadership"
+            },
+            "fields": {
+              "ceo": "Current CEO"
+            },
+            "frequency": "1d",
+            "name": "Acme monitor"
           }
         ],
         "title": "CreateMonitor",
         "required": [
-          "name",
-          "key_columns",
-          "fields"
+          "name"
         ],
         "type": "object",
         "properties": {
@@ -39170,13 +39860,12 @@
           },
           "key_columns": {
             "title": "Key Columns",
-            "minItems": 1,
             "type": "array",
             "items": {
               "maxLength": 100000,
               "type": "string"
             },
-            "description": "Columns that identify a row, such as \u0060domain\u0060 or \u0060linkedin_url\u0060. LinkedIn monitors need \u0060[\u0022linkedin_url\u0022]\u0060."
+            "description": "Columns that identify a row, such as \u0060domain\u0060 or \u0060linkedin_url\u0060. Required for rows, files and workflow sources. LinkedIn monitors need \u0060[\u0022linkedin_url\u0022]\u0060. Omit for \u0060atlas\u0060 or \u0060atlas_preparation_id\u0060; Atlas supplies the investigation identity. Default: []."
           },
           "fields": {
             "$ref": "#/components/schemas/CreateMonitorFields"
@@ -39235,6 +39924,18 @@
             "type": "boolean",
             "description": "If true, the monitor runs on its schedule. If false, it is saved paused. Default: true.",
             "default": true
+          },
+          "atlas_preparation_id": {
+            "title": "Atlas Preparation Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Saved preparation from POST /v1/monitors/prepare-atlas. Use without rows or a file.",
+            "format": "uuid"
+          },
+          "atlas": {
+            "$ref": "#/components/schemas/CreateMonitorAtlas"
           },
           "rows": {
             "title": "Rows",
@@ -40104,6 +40805,12 @@
           },
           "format": {
             "$ref": "#/components/schemas/ExportRequestFormat"
+          },
+          "include_failed": {
+            "title": "Include Failed",
+            "type": "boolean",
+            "description": "If true, includes retained results from failed items. If false, includes only successful results. Default: false; items without a retained result are omitted.",
+            "default": false
           }
         },
         "additionalProperties": false
@@ -40284,6 +40991,17 @@
               "string"
             ],
             "description": "The Job this feedback is about. Null for general feedback."
+          },
+          "legacy_job_id": {
+            "title": "Legacy Job Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Original Job ID for clients preserving earlier IDs. Prefer job_id."
+          },
+          "workflow_row": {
+            "$ref": "#/components/schemas/FeedbackReceiptWorkflowRow"
           }
         }
       },
@@ -40359,6 +41077,17 @@
               "string"
             ],
             "description": "The Job this feedback is about. Null for general feedback."
+          },
+          "legacy_job_id": {
+            "title": "Legacy Job Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Original Job ID for clients preserving earlier IDs. Prefer job_id."
+          },
+          "workflow_row": {
+            "$ref": "#/components/schemas/FeedbackReceiptWorkflowRow"
           }
         }
       },
@@ -40521,6 +41250,9 @@
           },
           "filters": {
             "$ref": "#/components/schemas/FieldValuesRequestFiltersProperty"
+          },
+          "simple_filters": {
+            "$ref": "#/components/schemas/FieldValuesRequestSimpleFiltersProperty"
           }
         },
         "additionalProperties": false
@@ -40608,6 +41340,7 @@
           "fields",
           "nested_paths",
           "limits",
+          "cache_ttl_seconds",
           "max_results"
         ],
         "type": "object",
@@ -40631,6 +41364,22 @@
           "limits": {
             "description": "Limits for filter size and complexity.",
             "$ref": "#/components/schemas/FilterSearchLimits"
+          },
+          "simple_query_operators": {
+            "title": "Simple Query Operators",
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Mongo-style operators accepted by simple_filters."
+          },
+          "cache_ttl_seconds": {
+            "title": "Cache Ttl Seconds",
+            "type": "integer",
+            "description": "Seconds this response may be cached."
           },
           "max_results": {
             "title": "Max Results",
@@ -42070,7 +42819,7 @@
           "task_id": {
             "title": "Task Id",
             "type": "string",
-            "description": "Poll with \u0060GET /job-status/{job_id}\u0060."
+            "description": "Poll with \u0060GET /v1/jobs/{job_id}\u0060."
           },
           "status": {
             "title": "Status",
@@ -42248,6 +42997,64 @@
           "error": {
             "$ref": "#/components/schemas/CancelledJobError"
           },
+          "feedback": {
+            "title": "Feedback",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Feedback instructions naming this public Job, accepted by POST /v1/feedback."
+          },
+          "output_fields": {
+            "title": "Output Fields",
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Fields belonging to standalone intelligence structured data, including echoed input fields."
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Execution attempt identifier, when available."
+          },
+          "workspace_url": {
+            "title": "Workspace Url",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Browser link to the run workspace, when available."
+          },
+          "contact_types": {
+            "title": "Contact Types",
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/JobContactTypesItem"
+            },
+            "description": "Contact lookups requested by this Job, in execution order."
+          },
+          "investigation": {
+            "$ref": "#/components/schemas/CancelledJobInvestigation"
+          },
+          "completed_at": {
+            "title": "Completed At",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "UTC time the Job completed, when available.",
+            "format": "date-time"
+          },
           "operation": {
             "description": "Action performed by the Job.",
             "$ref": "#/components/schemas/JobOperation"
@@ -42363,6 +43170,64 @@
           "error": {
             "$ref": "#/components/schemas/CancelledJobError"
           },
+          "feedback": {
+            "title": "Feedback",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Feedback instructions naming this public Job, accepted by POST /v1/feedback."
+          },
+          "output_fields": {
+            "title": "Output Fields",
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Fields belonging to standalone intelligence structured data, including echoed input fields."
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Execution attempt identifier, when available."
+          },
+          "workspace_url": {
+            "title": "Workspace Url",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Browser link to the run workspace, when available."
+          },
+          "contact_types": {
+            "title": "Contact Types",
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/JobHistoryItemContactTypesItem"
+            },
+            "description": "Contact lookups requested by this Job, in execution order."
+          },
+          "investigation": {
+            "$ref": "#/components/schemas/CancelledJobInvestigation"
+          },
+          "completed_at": {
+            "title": "Completed At",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "UTC time the Job completed, when available.",
+            "format": "date-time"
+          },
           "operation": {
             "description": "Action performed by the Job.",
             "$ref": "#/components/schemas/JobOperation"
@@ -42441,6 +43306,14 @@
           "status": {
             "$ref": "#/components/schemas/JobItemStatus"
           },
+          "matched": {
+            "title": "Matched",
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Whether all requested contact lookups matched, when requested. Omitted by default. A completed lookup without a match is not a failed item."
+          },
           "result": {
             "title": "Result",
             "description": "Answer for this record, when available."
@@ -42489,7 +43362,8 @@
           "exports.create",
           "workflows.run",
           "qa-agent.run",
-          "verify-age.run"
+          "verify-age.run",
+          "people.linkedin-enrichment"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -42539,6 +43413,10 @@
             {
               "value": "verify-age.run",
               "name": "VerifyAgeRun"
+            },
+            {
+              "value": "people.linkedin-enrichment",
+              "name": "PeopleLinkedinEnrichment"
             }
           ]
         }
@@ -42824,6 +43702,42 @@
             "description": "Always null. Every field is returned in one page."
           }
         }
+      },
+      "LinkedInIntelligenceRequest": {
+        "examples": [
+          {
+            "fields": {
+              "role": "Current role"
+            },
+            "linkedin_url": "https://www.linkedin.com/in/example-person"
+          }
+        ],
+        "title": "LinkedInIntelligenceRequest",
+        "required": [
+          "linkedin_url"
+        ],
+        "type": "object",
+        "properties": {
+          "linkedin_url": {
+            "title": "Linkedin Url",
+            "maxLength": 2048,
+            "minLength": 1,
+            "type": "string",
+            "description": "Full URL of a person\u0027s LinkedIn profile."
+          },
+          "fields": {
+            "$ref": "#/components/schemas/LinkedInIntelligenceRequestFieldsProperty"
+          },
+          "wait_seconds": {
+            "title": "Wait Seconds",
+            "maximum": 20.0,
+            "minimum": 0.0,
+            "type": "integer",
+            "description": "Seconds to wait for the Job to finish. Default: 5. Range: 0 to 20.",
+            "default": 5
+          }
+        },
+        "additionalProperties": false
       },
       "LinkedInMonitorField": {
         "title": "LinkedInMonitorField",
@@ -44173,6 +45087,12 @@
             },
             "description": "People to research, up to 100,000 records. Use instead of person or input_file_id."
           },
+          "private": {
+            "title": "Private",
+            "type": "boolean",
+            "description": "If true, the run is visible only to you, or to the API key creator. Only with person, and only on teams that allow private runs.",
+            "default": false
+          },
           "credential_policy": {
             "$ref": "#/components/schemas/PeopleIntelligenceRequestCredentialPolicy"
           }
@@ -44344,6 +45264,34 @@
           }
         },
         "description": "\u0060dispatch_id\u0060 and \u0060exclusive_run\u0060 act only on async runs; sent to the sync route, they are ignored."
+      },
+      "PrepareAtlasMonitorRequest": {
+        "title": "PrepareAtlasMonitorRequest",
+        "required": [
+          "investigation_id",
+          "instruction"
+        ],
+        "type": "object",
+        "properties": {
+          "investigation_id": {
+            "title": "Investigation Id",
+            "type": "string",
+            "format": "uuid"
+          },
+          "instruction": {
+            "title": "Instruction",
+            "maxLength": 4000,
+            "minLength": 3,
+            "type": "string"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/PrepareAtlasMonitorRequestMode"
+          },
+          "fields": {
+            "$ref": "#/components/schemas/PrepareAtlasMonitorRequestFields"
+          }
+        },
+        "additionalProperties": false
       },
       "PublicFile": {
         "title": "PublicFile",
@@ -45006,6 +45954,9 @@
         "title": "ReverseContactsRequest",
         "type": "object",
         "properties": {
+          "context": {
+            "$ref": "#/components/schemas/ReverseContactsRequestContextProperty"
+          },
           "custom_id": {
             "title": "Custom Id",
             "maxLength": 200,
@@ -45040,6 +45991,12 @@
           },
           "by": {
             "$ref": "#/components/schemas/ReverseContactsRequestBy"
+          },
+          "include_match_status": {
+            "title": "Include Match Status",
+            "type": "boolean",
+            "description": "If true, retains whether all requested lookups matched on each Job item. If false, omits matched. Default: false. A completed lookup without a match is not a failed item.",
+            "default": false
           },
           "items": {
             "title": "Items",
@@ -45349,6 +46306,9 @@
         "title": "ReverseItem",
         "type": "object",
         "properties": {
+          "context": {
+            "$ref": "#/components/schemas/ReverseItemContextProperty"
+          },
           "custom_id": {
             "title": "Custom Id",
             "maxLength": 200,
@@ -46604,6 +47564,64 @@
           "error": {
             "$ref": "#/components/schemas/CancelledJobError"
           },
+          "feedback": {
+            "title": "Feedback",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Feedback instructions naming this public Job, accepted by POST /v1/feedback."
+          },
+          "output_fields": {
+            "title": "Output Fields",
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Fields belonging to standalone intelligence structured data, including echoed input fields."
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Execution attempt identifier, when available."
+          },
+          "workspace_url": {
+            "title": "Workspace Url",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Browser link to the run workspace, when available."
+          },
+          "contact_types": {
+            "title": "Contact Types",
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/SearchJobContactTypesItem"
+            },
+            "description": "Contact lookups requested by this Job, in execution order."
+          },
+          "investigation": {
+            "$ref": "#/components/schemas/CancelledJobInvestigation"
+          },
+          "completed_at": {
+            "title": "Completed At",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "UTC time the Job completed, when available.",
+            "format": "date-time"
+          },
           "operation": {
             "description": "Action performed by the Job.",
             "$ref": "#/components/schemas/JobOperation"
@@ -46810,6 +47828,15 @@
             },
             "description": "Example people to find similar profiles, up to 1,000 records. Only for people search; use instead of filters, query or search_id."
           },
+          "guidance": {
+            "title": "Guidance",
+            "maxLength": 2000,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Natural-language guidance for finding similar people. Only with seeds."
+          },
           "search_id": {
             "title": "Search Id",
             "maxLength": 200,
@@ -46842,12 +47869,12 @@
           },
           "max_results": {
             "title": "Max Results",
-            "minimum": 1.0,
+            "minimum": 0.0,
             "type": [
               "null",
               "integer"
             ],
-            "description": "Maximum records across all pages. Bulk default: 10. For a paged Search, omission uses the caller\u0027s Search limit.",
+            "description": "Maximum records across all pages. Bulk default: 10. With seeds, use 0 to prepare a saved search without retrieving or charging for rows. For a paged Search, omission uses the caller\u0027s Search limit.",
             "default": 10
           },
           "query_mode": {
@@ -47038,7 +48065,20 @@
               "null",
               "string"
             ],
-            "description": "The Job this feedback is about. Required with \u0060corrections\u0060. Omit for general feedback."
+            "description": "The Job this feedback is about. Send at most one of job_id, dispatch_id and workflow_row. Corrections require one. Omit for general feedback."
+          },
+          "dispatch_id": {
+            "title": "Dispatch Id",
+            "maxLength": 128,
+            "minLength": 8,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The dispatch_id used to start an async People Intelligence or QA Agent job. Resolved within your organization; reads return its job_id."
+          },
+          "workflow_row": {
+            "$ref": "#/components/schemas/SendFeedbackWorkflowRow"
           },
           "goal": {
             "title": "Goal",
@@ -47501,11 +48541,49 @@
             ],
             "description": "An idempotency key you generate. A retry with the same key returns the run already started instead of starting and charging a second one."
           },
+          "agent_trace": {
+            "title": "Agent Trace",
+            "type": "boolean",
+            "description": "Show the run\u0027s agent trace in the investigation. Default: true.",
+            "default": true
+          },
+          "generate_report": {
+            "title": "Generate Report",
+            "type": "boolean",
+            "description": "Generate an intelligence report when research finishes. Default: true.",
+            "default": true
+          },
           "task": {
             "$ref": "#/components/schemas/StartInvestigationRequestTask"
           },
           "lead_info": {
             "$ref": "#/components/schemas/StartInvestigationRequestLeadInfoProperty"
+          },
+          "skills": {
+            "title": "Skills",
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "maxLength": 74,
+              "minLength": 1,
+              "type": "string"
+            },
+            "description": "Skills to apply by name, such as team/my-skill or sixtyfour/my-skill. Not available for org charts."
+          },
+          "connections": {
+            "title": "Connections",
+            "maxItems": 10,
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "maxLength": 63,
+              "type": "string"
+            },
+            "description": "Team connections the run may use. Omit to allow all, or pass an empty list to allow none. Not available for org charts."
           },
           "name": {
             "title": "Name",
@@ -50449,6 +51527,44 @@
           "description": "Failure details when available; omitted otherwise."
         }
       },
+      "CancelledJobInvestigation": {
+        "title": "JobInvestigationReference",
+        "required": [
+          "investigation_id",
+          "workspace_url"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "investigation_id": {
+            "title": "Investigation Id",
+            "type": "string",
+            "description": "Identifier of the Atlas investigation this Job belongs to."
+          },
+          "workspace_url": {
+            "title": "Workspace Url",
+            "maxLength": 2083,
+            "minLength": 1,
+            "type": "string",
+            "description": "Browser link to the investigation workspace.",
+            "x-client-original-format": "uri"
+          }
+        },
+        "description": "Atlas investigation this research run belongs to.",
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/JobInvestigationReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Atlas investigation this research run belongs to."
+        }
+      },
       "CancelledJobCounts": {
         "title": "JobCounts",
         "required": [
@@ -50586,7 +51702,48 @@
             }
           }
         ],
-        "description": "What to watch. For research monitors, an object of field name to a sentence describing what to find. For LinkedIn monitors, a list of keys from \u0060GET /v1/monitors/linkedin-fields\u0060."
+        "description": "What to watch. For research monitors, an object mapping field names to descriptions or typed field schemas. For LinkedIn monitors, a list of keys from \u0060GET /v1/monitors/linkedin-fields\u0060. Required unless using an Atlas source. With \u0060atlas\u0060, omit for written updates or provide fields for structured updates. With \u0060atlas_preparation_id\u0060, omit to use the saved preparation. Default: {}."
+      },
+      "CreateMonitorAtlas": {
+        "title": "AtlasMonitorSource",
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "investigation_id": {
+            "title": "Investigation Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Existing Atlas investigation to monitor. Mutually exclusive with query.",
+            "format": "uuid"
+          },
+          "query": {
+            "title": "Query",
+            "maxLength": 4000,
+            "minLength": 3,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Subject or question for a new Atlas investigation. Monitoring starts after the initial investigation."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Create an Atlas monitor from an investigation_id or a query for a new investigation. No preparation call is needed. fields is optional; omit it for written updates.",
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/AtlasMonitorSource"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Create an Atlas monitor from an investigation_id or a query for a new investigation. No preparation call is needed. fields is optional; omit it for written updates."
+        }
       },
       "FeedbackSourceComposed": {
         "title": "FeedbackSource",
@@ -50642,6 +51799,53 @@
             }
           ],
           "description": "Who wrote it."
+        }
+      },
+      "FeedbackReceiptWorkflowRow": {
+        "title": "WorkflowRow",
+        "required": [
+          "run_id",
+          "block",
+          "row"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "run_id": {
+            "title": "Run Id",
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9._-]\u002B$",
+            "type": "string",
+            "description": "The \u0060job_id\u0060 that \u0060POST /workflows/run\u0060 returned."
+          },
+          "block": {
+            "title": "Block",
+            "minimum": 1.0,
+            "type": "integer",
+            "description": "The results file\u0027s \u0060block_number\u0060."
+          },
+          "row": {
+            "title": "Row",
+            "minimum": 1.0,
+            "type": "integer",
+            "description": "The row\u0027s \u0060_row_id\u0060."
+          }
+        },
+        "additionalProperties": false,
+        "description": "The workflow run, block and row this feedback is about. Omitted for other targets.",
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/WorkflowRow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The workflow run, block and row this feedback is about. Omitted for other targets."
         }
       },
       "FeedbackRequestWorkflowRow": {
@@ -51035,6 +52239,40 @@
           "description": "Pass/fail policy for each person\u0027s \u0060licenses\u0060: a list of objects with \u0060type\u0060, \u0060number\u0060, \u0060issuer\u0060 or \u0060state\u0060, and an optional \u0060name\u0060. Adds \u0060credential_verdict\u0060 and \u0060credential_licenses\u0060 to each result. Not available on the micro tier."
         }
       },
+      "PrepareAtlasMonitorRequestFields": {
+        "patternProperties": {
+          "^[a-z][a-z0-9_]{0,63}$": {
+            "anyOf": [
+              {
+                "maxLength": 1500,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "object"
+              }
+            ]
+          }
+        },
+        "maxProperties": 8,
+        "minProperties": 1,
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Fields",
+        "x-client-original-nullable-union": {
+          "title": "Fields",
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/PrepareAtlasMonitorRequestFieldsAnyOf1Composed"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
       "PutConnectionRequestSignIn": {
         "title": "SignIn",
         "type": [
@@ -51253,14 +52491,27 @@
         ],
         "title": "SearchResult",
         "required": [
-          "count",
-          "output_file_id"
+          "count"
         ],
         "type": [
           "object",
           "null"
         ],
         "properties": {
+          "seed_diagnostics": {
+            "$ref": "#/components/schemas/SearchResultSeedDiagnostics"
+          },
+          "warnings": {
+            "title": "Warnings",
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Seed-resolution warnings when preparing a saved search. Omitted when unavailable."
+          },
           "search_id": {
             "title": "Search Id",
             "type": [
@@ -51276,8 +52527,11 @@
           },
           "output_file_id": {
             "title": "Output File Id",
-            "type": "string",
-            "description": "File containing the result rows, also available through Job items."
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "File containing the result rows, also available through Job items. Absent for seed-only searches (max_results: 0)."
           },
           "items": {
             "title": "Items",
@@ -51441,6 +52695,123 @@
             "type": "string"
           }
         ]
+      },
+      "SearchResultSeedDiagnostics": {
+        "title": "SeedDiagnostics",
+        "required": [
+          "seed_type",
+          "supplied",
+          "parsed",
+          "resolved",
+          "skipped",
+          "analyzed"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "seed_type": {
+            "$ref": "#/components/schemas/SeedDiagnosticsSeedType"
+          },
+          "supplied": {
+            "title": "Supplied",
+            "type": "integer"
+          },
+          "parsed": {
+            "title": "Parsed",
+            "type": "integer"
+          },
+          "resolved": {
+            "title": "Resolved",
+            "type": "integer"
+          },
+          "skipped": {
+            "title": "Skipped",
+            "type": "integer"
+          },
+          "analyzed": {
+            "title": "Analyzed",
+            "type": "integer"
+          },
+          "errors": {
+            "title": "Errors",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "warnings": {
+            "title": "Warnings",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "identity_resolution": {
+            "description": "Seed matching counts.",
+            "$ref": "#/components/schemas/IdentityResolutionDiagnostics"
+          }
+        },
+        "description": "Seed-resolution counts and warnings. Present for seed searches prepared with max_results set to 0.",
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/SeedDiagnostics"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Seed-resolution counts and warnings. Present for seed searches prepared with max_results set to 0."
+        }
+      },
+      "SendFeedbackWorkflowRow": {
+        "title": "WorkflowRow",
+        "required": [
+          "run_id",
+          "block",
+          "row"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "run_id": {
+            "title": "Run Id",
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9._-]\u002B$",
+            "type": "string",
+            "description": "The \u0060job_id\u0060 that \u0060POST /workflows/run\u0060 returned."
+          },
+          "block": {
+            "title": "Block",
+            "minimum": 1.0,
+            "type": "integer",
+            "description": "The results file\u0027s \u0060block_number\u0060."
+          },
+          "row": {
+            "title": "Row",
+            "minimum": 1.0,
+            "type": "integer",
+            "description": "The row\u0027s \u0060_row_id\u0060."
+          }
+        },
+        "additionalProperties": false,
+        "description": "One row of a workflow run, instead of a whole Job.",
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/WorkflowRow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "One row of a workflow run, instead of a whole Job."
+        }
       },
       "StartInvestigationRequestTask": {
         "title": "Task",
@@ -67300,6 +68671,24 @@
         ],
         "description": "Set when the cost is withheld from the caller, who may not see what the investigation\u0027s creator spent: why, as \u0060state\u0060, \u0060reason\u0060 and \u0060message\u0060. \u0060cost_cents\u0060 and \u0060cost_credits\u0060 are then null."
       },
+      "AtlasMonitorPreparationStructProperty": {
+        "title": "Struct",
+        "type": "object"
+      },
+      "AtlasMonitorPreparationBaselineProperty": {
+        "title": "Baseline",
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "AtlasMonitorPreparationCitationsProperty": {
+        "title": "Citations",
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/AtlasMonitorCitation"
+        }
+      },
       "BatchLeadLeadInfoProperty": {
         "title": "Lead Info",
         "minProperties": 1,
@@ -67339,9 +68728,8 @@
       },
       "CompanyIntelligenceRequestFieldsProperty": {
         "title": "Fields",
-        "minProperties": 1,
         "type": "object",
-        "description": "Fields to research. Map each name to a prompt or a typed field definition."
+        "description": "Company fields to research. May be empty, including when only people are requested."
       },
       "CompanyIntelligenceRequestCompanyProperty": {
         "title": "Company",
@@ -67353,6 +68741,14 @@
       },
       "CompanyIntelligenceRequestCompaniesItemProperty": {
         "type": "object"
+      },
+      "CompanyIntelligenceRequestPeopleFieldsProperty": {
+        "title": "People Fields",
+        "type": [
+          "null",
+          "object"
+        ],
+        "description": "Fields to research for each person found when find_people is true. Map each name to a prompt or a typed field definition. Omit to use the default person fields."
       },
       "CompanyIntelligenceResultStructuredDataProperty": {
         "title": "Structured Data",
@@ -67431,7 +68827,7 @@
           "null",
           "object"
         ],
-        "description": "Your own data to store on the monitor. Returned as sent."
+        "description": "Your own data to store on the monitor. The atlas_monitor key is reserved for server-managed Atlas configuration."
       },
       "CreateMonitorRowsItemProperty": {
         "type": "object"
@@ -67522,6 +68918,14 @@
           "object"
         ],
         "description": "Filters to apply before counting values. Omit to count all matching records."
+      },
+      "FieldValuesRequestSimpleFiltersProperty": {
+        "title": "Simple Filters",
+        "type": [
+          "null",
+          "object"
+        ],
+        "description": "Simple search filters to apply before counting values. Use instead of filters."
       },
       "FilterFieldValuesRequestFiltersProperty": {
         "title": "Filters",
@@ -67674,6 +69078,14 @@
         "type": "object",
         "description": "One value per \u0060struct\u0060 field (a default set of fields when you send no \u0060struct\u0060), plus \u0060linkedin_url\u0060. Every field is an empty string when the profile could not be read."
       },
+      "LinkedInIntelligenceRequestFieldsProperty": {
+        "title": "Fields",
+        "type": [
+          "null",
+          "object"
+        ],
+        "description": "Fields to extract from the profile. Omit to use the default fields."
+      },
       "LookalikeSearchStatusResponseFiltersProperty": {
         "title": "Filters",
         "type": [
@@ -67761,9 +69173,8 @@
       },
       "PeopleIntelligenceRequestFieldsProperty": {
         "title": "Fields",
-        "minProperties": 1,
         "type": "object",
-        "description": "Fields to research. Map each name to a prompt or a typed field definition."
+        "description": "Fields to research. May be empty when researching one person with person."
       },
       "PeopleIntelligenceRequestPersonProperty": {
         "title": "Person",
@@ -67797,6 +69208,14 @@
         "type": "object",
         "additionalProperties": {}
       },
+      "ReverseContactsRequestContextProperty": {
+        "title": "Context",
+        "type": [
+          "null",
+          "object"
+        ],
+        "description": "Additional person fields retained as input context. Contact and custom_id fields take precedence."
+      },
       "ReverseContactsRequestPersonProperty": {
         "title": "Person",
         "type": [
@@ -67820,6 +69239,14 @@
         "title": "Lead",
         "type": "object",
         "description": "Single lead with at least an \u0060email\u0060 field to reverse-lookup."
+      },
+      "ReverseItemContextProperty": {
+        "title": "Context",
+        "type": [
+          "null",
+          "object"
+        ],
+        "description": "Additional person fields retained as input context. Contact and custom_id fields take precedence."
       },
       "ReverseLookupBulkResultLeadsItemProperty": {
         "type": "object"
@@ -68006,7 +69433,7 @@
           "null",
           "object"
         ],
-        "description": "Replaces the stored metadata. Omit to keep the current value."
+        "description": "Replaces your metadata while preserving server-managed Atlas configuration. Omit to keep the current value."
       },
       "UpdateMonitorCriteriaProperty": {
         "propertyNames": {
@@ -68361,6 +69788,42 @@
           ]
         }
       },
+      "CancelledJobContactTypesItem": {
+        "enum": [
+          "work_email",
+          "personal_email",
+          "phone",
+          "reverse_email",
+          "reverse_phone"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "CancelledJobContactTypesItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "work_email",
+              "name": "WorkEmail"
+            },
+            {
+              "value": "personal_email",
+              "name": "PersonalEmail"
+            },
+            {
+              "value": "phone",
+              "name": "Phone"
+            },
+            {
+              "value": "reverse_email",
+              "name": "ReverseEmail"
+            },
+            {
+              "value": "reverse_phone",
+              "name": "ReversePhone"
+            }
+          ]
+        }
+      },
       "CompanyAsyncJobStartResponseStatus": {
         "title": "Status",
         "enum": [
@@ -68590,7 +70053,7 @@
           "next_tick"
         ],
         "type": "string",
-        "description": "When to run the first check. now starts it immediately when active; next_tick waits for the schedule. Sentinel checks all rows, including supplied values. Other research tiers initially enrich missing watched values; fully supplied rows wait for the schedule. next_run_times gives exact scheduled times.",
+        "description": "When to run the first check. Existing Atlas investigations default to next_tick; new Atlas queries default to now. now starts it immediately when active; next_tick waits for the schedule. Sentinel checks all rows, including supplied values. Other research tiers initially enrich missing watched values; fully supplied rows wait for the schedule. next_run_times gives exact scheduled times.",
         "x-ms-enum": {
           "name": "CreateMonitorFirstCheck",
           "modelAsString": false,
@@ -68659,6 +70122,7 @@
           "low",
           "medium",
           "high",
+          "xhigh",
           "sentinel"
         ],
         "type": "string",
@@ -68684,6 +70148,10 @@
               "name": "High"
             },
             {
+              "value": "xhigh",
+              "name": "Xhigh"
+            },
+            {
               "value": "sentinel",
               "name": "Sentinel"
             }
@@ -68697,7 +70165,7 @@
           "next_tick"
         ],
         "type": "string",
-        "description": "When to run the first check. now starts it immediately when active; next_tick waits for the schedule. Sentinel checks all rows, including supplied values. Other research tiers initially enrich missing watched values; fully supplied rows wait for the schedule. next_run_times gives exact scheduled times.",
+        "description": "When to run the first check. Existing Atlas investigations default to next_tick; new Atlas queries default to now. now starts it immediately when active; next_tick waits for the schedule. Sentinel checks all rows, including supplied values. Other research tiers initially enrich missing watched values; fully supplied rows wait for the schedule. next_run_times gives exact scheduled times.",
         "x-ms-enum": {
           "name": "CreateMonitorRequestFirstCheck",
           "modelAsString": false,
@@ -69682,6 +71150,42 @@
           ]
         }
       },
+      "JobContactTypesItem": {
+        "enum": [
+          "work_email",
+          "personal_email",
+          "phone",
+          "reverse_email",
+          "reverse_phone"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "JobContactTypesItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "work_email",
+              "name": "WorkEmail"
+            },
+            {
+              "value": "personal_email",
+              "name": "PersonalEmail"
+            },
+            {
+              "value": "phone",
+              "name": "Phone"
+            },
+            {
+              "value": "reverse_email",
+              "name": "ReverseEmail"
+            },
+            {
+              "value": "reverse_phone",
+              "name": "ReversePhone"
+            }
+          ]
+        }
+      },
       "JobHistoryItemStatus": {
         "title": "Status",
         "enum": [
@@ -69716,6 +71220,42 @@
             {
               "value": "canceled",
               "name": "Canceled"
+            }
+          ]
+        }
+      },
+      "JobHistoryItemContactTypesItem": {
+        "enum": [
+          "work_email",
+          "personal_email",
+          "phone",
+          "reverse_email",
+          "reverse_phone"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "JobHistoryItemContactTypesItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "work_email",
+              "name": "WorkEmail"
+            },
+            {
+              "value": "personal_email",
+              "name": "PersonalEmail"
+            },
+            {
+              "value": "phone",
+              "name": "Phone"
+            },
+            {
+              "value": "reverse_email",
+              "name": "ReverseEmail"
+            },
+            {
+              "value": "reverse_phone",
+              "name": "ReversePhone"
             }
           ]
         }
@@ -70164,6 +71704,28 @@
           }
         ]
       },
+      "PrepareAtlasMonitorRequestMode": {
+        "title": "Mode",
+        "enum": [
+          "fields",
+          "developments"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PrepareAtlasMonitorRequestMode",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "fields",
+              "name": "Fields"
+            },
+            {
+              "value": "developments",
+              "name": "Developments"
+            }
+          ]
+        }
+      },
       "PublicListCreatedStatus": {
         "title": "Status",
         "enum": [
@@ -70490,6 +72052,42 @@
             {
               "value": "canceled",
               "name": "Canceled"
+            }
+          ]
+        }
+      },
+      "SearchJobContactTypesItem": {
+        "enum": [
+          "work_email",
+          "personal_email",
+          "phone",
+          "reverse_email",
+          "reverse_phone"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "SearchJobContactTypesItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "work_email",
+              "name": "WorkEmail"
+            },
+            {
+              "value": "personal_email",
+              "name": "PersonalEmail"
+            },
+            {
+              "value": "phone",
+              "name": "Phone"
+            },
+            {
+              "value": "reverse_email",
+              "name": "ReverseEmail"
+            },
+            {
+              "value": "reverse_phone",
+              "name": "ReversePhone"
             }
           ]
         }
@@ -71209,6 +72807,7 @@
               "low",
               "medium",
               "high",
+              "xhigh",
               "sentinel"
             ],
             "type": "string",
@@ -71232,6 +72831,10 @@
                 {
                   "value": "high",
                   "name": "High"
+                },
+                {
+                  "value": "xhigh",
+                  "name": "Xhigh"
                 },
                 {
                   "value": "sentinel",
@@ -71839,6 +73442,32 @@
         }
       }
     },
+    "AtlasMonitorSource": {
+      "title": "AtlasMonitorSource",
+      "type": "object",
+      "properties": {
+        "investigation_id": {
+          "title": "Investigation Id",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Existing Atlas investigation to monitor. Mutually exclusive with query.",
+          "format": "uuid"
+        },
+        "query": {
+          "title": "Query",
+          "maxLength": 4000,
+          "minLength": 3,
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Subject or question for a new Atlas investigation. Monitoring starts after the initial investigation."
+        }
+      },
+      "additionalProperties": false
+    },
     "CancelWorkflowBody": {
       "title": "CancelWorkflowBody",
       "type": "object"
@@ -72026,6 +73655,29 @@
         }
       }
     },
+    "JobInvestigationReference": {
+      "title": "JobInvestigationReference",
+      "required": [
+        "investigation_id",
+        "workspace_url"
+      ],
+      "type": "object",
+      "properties": {
+        "investigation_id": {
+          "title": "Investigation Id",
+          "type": "string",
+          "description": "Identifier of the Atlas investigation this Job belongs to."
+        },
+        "workspace_url": {
+          "title": "Workspace Url",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string",
+          "description": "Browser link to the investigation workspace.",
+          "x-client-original-format": "uri"
+        }
+      }
+    },
     "JsonValue": {},
     "ResourceHandleSource": {
       "title": "ResourceHandleSource",
@@ -72154,11 +73806,24 @@
       ],
       "title": "SearchResult",
       "required": [
-        "count",
-        "output_file_id"
+        "count"
       ],
       "type": "object",
       "properties": {
+        "seed_diagnostics": {
+          "$ref": "#/components/schemas/SearchResultSeedDiagnostics"
+        },
+        "warnings": {
+          "title": "Warnings",
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Seed-resolution warnings when preparing a saved search. Omitted when unavailable."
+        },
         "search_id": {
           "title": "Search Id",
           "type": [
@@ -72174,8 +73839,11 @@
         },
         "output_file_id": {
           "title": "Output File Id",
-          "type": "string",
-          "description": "File containing the result rows, also available through Job items."
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "File containing the result rows, also available through Job items. Absent for seed-only searches (max_results: 0)."
         },
         "items": {
           "title": "Items",
@@ -72511,6 +74179,53 @@
       ],
       "description": "Overall confidence in the result, from 0 (nothing useful found) to 10 (every field filled and cross-checked)."
     },
+    "FeedbackWorkflowRow": {
+      "title": "WorkflowRow",
+      "required": [
+        "run_id",
+        "block",
+        "row"
+      ],
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "run_id": {
+          "title": "Run Id",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9._-]\u002B$",
+          "type": "string",
+          "description": "The \u0060job_id\u0060 that \u0060POST /workflows/run\u0060 returned."
+        },
+        "block": {
+          "title": "Block",
+          "minimum": 1.0,
+          "type": "integer",
+          "description": "The results file\u0027s \u0060block_number\u0060."
+        },
+        "row": {
+          "title": "Row",
+          "minimum": 1.0,
+          "type": "integer",
+          "description": "The row\u0027s \u0060_row_id\u0060."
+        }
+      },
+      "additionalProperties": false,
+      "description": "The workflow run, block and row this feedback is about. Omitted for other targets.",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/WorkflowRow"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "The workflow run, block and row this feedback is about. Omitted for other targets."
+      }
+    },
     "InvestigationDetailCostCents": {
       "title": "Cost Cents",
       "anyOf": [
@@ -72615,6 +74330,44 @@
         "description": "Failure details when available; omitted otherwise."
       }
     },
+    "JobInvestigation": {
+      "title": "JobInvestigationReference",
+      "required": [
+        "investigation_id",
+        "workspace_url"
+      ],
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "investigation_id": {
+          "title": "Investigation Id",
+          "type": "string",
+          "description": "Identifier of the Atlas investigation this Job belongs to."
+        },
+        "workspace_url": {
+          "title": "Workspace Url",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string",
+          "description": "Browser link to the investigation workspace.",
+          "x-client-original-format": "uri"
+        }
+      },
+      "description": "Atlas investigation this research run belongs to.",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/JobInvestigationReference"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Atlas investigation this research run belongs to."
+      }
+    },
     "JobCountsComposed": {
       "title": "JobCounts",
       "required": [
@@ -72698,6 +74451,44 @@
           }
         ],
         "description": "Failure details when available; omitted otherwise."
+      }
+    },
+    "JobHistoryItemInvestigation": {
+      "title": "JobInvestigationReference",
+      "required": [
+        "investigation_id",
+        "workspace_url"
+      ],
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "investigation_id": {
+          "title": "Investigation Id",
+          "type": "string",
+          "description": "Identifier of the Atlas investigation this Job belongs to."
+        },
+        "workspace_url": {
+          "title": "Workspace Url",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string",
+          "description": "Browser link to the investigation workspace.",
+          "x-client-original-format": "uri"
+        }
+      },
+      "description": "Atlas investigation this research run belongs to.",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/JobInvestigationReference"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Atlas investigation this research run belongs to."
       }
     },
     "JobHistoryItemCounts": {
@@ -72819,6 +74610,44 @@
         "description": "Failure details when available; omitted otherwise."
       }
     },
+    "SearchJobInvestigation": {
+      "title": "JobInvestigationReference",
+      "required": [
+        "investigation_id",
+        "workspace_url"
+      ],
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "investigation_id": {
+          "title": "Investigation Id",
+          "type": "string",
+          "description": "Identifier of the Atlas investigation this Job belongs to."
+        },
+        "workspace_url": {
+          "title": "Workspace Url",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string",
+          "description": "Browser link to the investigation workspace.",
+          "x-client-original-format": "uri"
+        }
+      },
+      "description": "Atlas investigation this research run belongs to.",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/JobInvestigationReference"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Atlas investigation this research run belongs to."
+      }
+    },
     "SearchJobCounts": {
       "title": "JobCounts",
       "required": [
@@ -72926,6 +74755,25 @@
         "description": "Who wrote it. Default: none."
       }
     },
+    "PrepareAtlasMonitorRequestFieldsAnyOf1": {
+      "patternProperties": {
+        "^[a-z][a-z0-9_]{0,63}$": {
+          "anyOf": [
+            {
+              "maxLength": 1500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "maxProperties": 8,
+      "minProperties": 1,
+      "type": "object"
+    },
     "AddMonitorRowsRowsItem": {
       "type": "object"
     },
@@ -72958,6 +74806,24 @@
         "object"
       ],
       "description": "Set when the cost is withheld from the caller, who may not see what the investigation\u0027s creator spent: why, as \u0060state\u0060, \u0060reason\u0060 and \u0060message\u0060. \u0060cost_cents\u0060 and \u0060cost_credits\u0060 are then null."
+    },
+    "AtlasMonitorPreparationStruct": {
+      "title": "Struct",
+      "type": "object"
+    },
+    "AtlasMonitorPreparationBaseline": {
+      "title": "Baseline",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "AtlasMonitorPreparationCitations": {
+      "title": "Citations",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/AtlasMonitorCitation"
+      }
     },
     "BatchLeadLeadInfo": {
       "title": "Lead Info",
@@ -72998,9 +74864,8 @@
     },
     "CompanyIntelligenceRequestFields": {
       "title": "Fields",
-      "minProperties": 1,
       "type": "object",
-      "description": "Fields to research. Map each name to a prompt or a typed field definition."
+      "description": "Company fields to research. May be empty, including when only people are requested."
     },
     "CompanyIntelligenceRequestCompany": {
       "title": "Company",
@@ -73012,6 +74877,14 @@
     },
     "CompanyIntelligenceRequestCompaniesItem": {
       "type": "object"
+    },
+    "CompanyIntelligenceRequestPeopleFields": {
+      "title": "People Fields",
+      "type": [
+        "null",
+        "object"
+      ],
+      "description": "Fields to research for each person found when find_people is true. Map each name to a prompt or a typed field definition. Omit to use the default person fields."
     },
     "CompanyIntelligenceResultStructuredData": {
       "title": "Structured Data",
@@ -73090,7 +74963,7 @@
         "null",
         "object"
       ],
-      "description": "Your own data to store on the monitor. Returned as sent."
+      "description": "Your own data to store on the monitor. The atlas_monitor key is reserved for server-managed Atlas configuration."
     },
     "CreateMonitorRowsItem": {
       "type": "object"
@@ -73181,6 +75054,14 @@
         "object"
       ],
       "description": "Filters to apply before counting values. Omit to count all matching records."
+    },
+    "FieldValuesRequestSimpleFilters": {
+      "title": "Simple Filters",
+      "type": [
+        "null",
+        "object"
+      ],
+      "description": "Simple search filters to apply before counting values. Use instead of filters."
     },
     "FilterFieldValuesRequestFilters": {
       "title": "Filters",
@@ -73333,6 +75214,14 @@
       "type": "object",
       "description": "One value per \u0060struct\u0060 field (a default set of fields when you send no \u0060struct\u0060), plus \u0060linkedin_url\u0060. Every field is an empty string when the profile could not be read."
     },
+    "LinkedInIntelligenceRequestFields": {
+      "title": "Fields",
+      "type": [
+        "null",
+        "object"
+      ],
+      "description": "Fields to extract from the profile. Omit to use the default fields."
+    },
     "LookalikeSearchStatusResponseFilters": {
       "title": "Filters",
       "type": [
@@ -73420,9 +75309,8 @@
     },
     "PeopleIntelligenceRequestFields": {
       "title": "Fields",
-      "minProperties": 1,
       "type": "object",
-      "description": "Fields to research. Map each name to a prompt or a typed field definition."
+      "description": "Fields to research. May be empty when researching one person with person."
     },
     "PeopleIntelligenceRequestPerson": {
       "title": "Person",
@@ -73456,6 +75344,14 @@
       "type": "object",
       "additionalProperties": {}
     },
+    "ReverseContactsRequestContext": {
+      "title": "Context",
+      "type": [
+        "null",
+        "object"
+      ],
+      "description": "Additional person fields retained as input context. Contact and custom_id fields take precedence."
+    },
     "ReverseContactsRequestPerson": {
       "title": "Person",
       "type": [
@@ -73479,6 +75375,14 @@
       "title": "Lead",
       "type": "object",
       "description": "Single lead with at least an \u0060email\u0060 field to reverse-lookup."
+    },
+    "ReverseItemContext": {
+      "title": "Context",
+      "type": [
+        "null",
+        "object"
+      ],
+      "description": "Additional person fields retained as input context. Contact and custom_id fields take precedence."
     },
     "ReverseLookupBulkResultLeadsItem": {
       "type": "object"
@@ -73674,7 +75578,7 @@
         "null",
         "object"
       ],
-      "description": "Replaces the stored metadata. Omit to keep the current value."
+      "description": "Replaces your metadata while preserving server-managed Atlas configuration. Omit to keep the current value."
     },
     "UpdateMonitorCriteria": {
       "propertyNames": {
@@ -73959,6 +75863,25 @@
     "GetMediaV1MediaTokenGet200PdfResponseSchema": {
       "type": "string",
       "format": "binary"
+    },
+    "PrepareAtlasMonitorRequestFieldsAnyOf1Composed": {
+      "patternProperties": {
+        "^[a-z][a-z0-9_]{0,63}$": {
+          "anyOf": [
+            {
+              "maxLength": 1500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "maxProperties": 8,
+      "minProperties": 1,
+      "type": "object"
     },
     "JobStatusJobStatusJobIdGet200ResponseOneOf2ResultEnrichmentJobResult": {
       "title": "EnrichmentJobResult",

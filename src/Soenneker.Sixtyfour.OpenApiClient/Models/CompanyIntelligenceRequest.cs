@@ -31,6 +31,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             else if (parseNode.GetChildNode("full_org_chart") is { } nullNodeFullOrgChart && nullNodeFullOrgChart.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FullOrgChart = null;
             if (parseNode.GetChildNode("input_file_id") is null) { _explicitNullValueInputFileId = default!; _explicitNullProperties?.Remove("input_file_id"); }
             else if (parseNode.GetChildNode("input_file_id") is { } nullNodeInputFileId && nullNodeInputFileId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InputFileId = null;
+            if (parseNode.GetChildNode("people_fields") is null) { _explicitNullValuePeopleFields = default!; _explicitNullProperties?.Remove("people_fields"); }
+            else if (parseNode.GetChildNode("people_fields") is { } nullNodePeopleFields && nullNodePeopleFields.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PeopleFields = null;
             if (parseNode.GetChildNode("people_focus_prompt") is null) { _explicitNullValuePeopleFocusPrompt = default!; _explicitNullProperties?.Remove("people_focus_prompt"); }
             else if (parseNode.GetChildNode("people_focus_prompt") is { } nullNodePeopleFocusPrompt && nullNodePeopleFocusPrompt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PeopleFocusPrompt = null;
             if (parseNode.GetChildNode("research_plan") is null) { _explicitNullValueResearchPlan = default!; _explicitNullProperties?.Remove("research_plan"); }
@@ -66,7 +68,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <summary>If true, returns each requested field&apos;s confidence (0-100), justification and source URLs, nested like the request. Default: false.</summary>
         public bool? FieldConfidence { get => _explicitNullValueFieldConfidence; set { _explicitNullValueFieldConfidence = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("field_confidence"); else _explicitNullProperties?.Remove("field_confidence"); } }
         private bool? _explicitNullValueFieldConfidence = default!;
-        /// <summary>Fields to research. Map each name to a prompt or a typed field definition.</summary>
+        /// <summary>Company fields to research. May be empty, including when only people are requested.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Sixtyfour.OpenApiClient.Models.CompanyIntelligenceRequestFieldsProperty? Fields { get => _explicitNullValueFields; set { _explicitNullValueFields = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fields"); else _explicitNullProperties?.Remove("fields"); } }
@@ -91,6 +93,16 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
 #else
         public string InputFileId { get => _explicitNullValueInputFileId; set { _explicitNullValueInputFileId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input_file_id"); else _explicitNullProperties?.Remove("input_file_id"); } }
         private string _explicitNullValueInputFileId = default!;
+#endif
+        /// <summary>Fields to research for each person found when find_people is true. Map each name to a prompt or a typed field definition. Omit to use the default person fields.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.CompanyIntelligenceRequestPeopleFieldsProperty? PeopleFields { get => _explicitNullValuePeopleFields; set { _explicitNullValuePeopleFields = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("people_fields"); else _explicitNullProperties?.Remove("people_fields"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.CompanyIntelligenceRequestPeopleFieldsProperty? _explicitNullValuePeopleFields = default!;
+#nullable restore
+#else
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.CompanyIntelligenceRequestPeopleFieldsProperty PeopleFields { get => _explicitNullValuePeopleFields; set { _explicitNullValuePeopleFields = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("people_fields"); else _explicitNullProperties?.Remove("people_fields"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.CompanyIntelligenceRequestPeopleFieldsProperty _explicitNullValuePeopleFields = default!;
 #endif
         /// <summary>People to find at each company, such as founders or engineering leaders. Used when find_people is true.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -153,7 +165,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(12)
+            return new Dictionary<string, Action<IParseNode>>(13)
             {
                 { "companies", n => { Companies = n.GetCollectionOfObjectValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.CompanyIntelligenceRequestCompaniesItemProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.CompanyIntelligenceRequestCompaniesItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "company", n => { Company = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.CompanyIntelligenceRequestCompanyProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.CompanyIntelligenceRequestCompanyProperty.CreateFromDiscriminatorValue); } },
@@ -162,6 +174,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
                 { "find_people", n => { FindPeople = n.GetBoolValue(); } },
                 { "full_org_chart", n => { FullOrgChart = n.GetBoolValue(); } },
                 { "input_file_id", n => { InputFileId = n.GetStringValue(); } },
+                { "people_fields", n => { PeopleFields = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.CompanyIntelligenceRequestPeopleFieldsProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.CompanyIntelligenceRequestPeopleFieldsProperty.CreateFromDiscriminatorValue); } },
                 { "people_focus_prompt", n => { PeopleFocusPrompt = n.GetStringValue(); } },
                 { "research_plan", n => { ResearchPlan = n.GetStringValue(); } },
                 { "tier", n => { Tier = n.GetEnumValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.CompanyIntelligenceRequestTier>(); } },
@@ -183,6 +196,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             writer.WriteBoolValue("find_people", FindPeople);
             writer.WriteBoolValue("full_org_chart", FullOrgChart);
             writer.WriteStringValue("input_file_id", InputFileId);
+            writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.CompanyIntelligenceRequestPeopleFieldsProperty>("people_fields", PeopleFields);
             writer.WriteStringValue("people_focus_prompt", PeopleFocusPrompt);
             writer.WriteStringValue("research_plan", ResearchPlan);
             writer.WriteEnumValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.CompanyIntelligenceRequestTier>("tier", Tier);

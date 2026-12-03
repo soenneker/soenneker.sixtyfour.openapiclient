@@ -52,6 +52,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             else if (parseNode.GetChildNode("remaining_results") is { } nullNodeRemainingResults && nullNodeRemainingResults.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RemainingResults = null;
             if (parseNode.GetChildNode("search_id") is null) { _explicitNullValueSearchId = default!; _explicitNullProperties?.Remove("search_id"); }
             else if (parseNode.GetChildNode("search_id") is { } nullNodeSearchId && nullNodeSearchId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SearchId = null;
+            if (parseNode.GetChildNode("seed_diagnostics") is null) { _explicitNullValueSeedDiagnostics = default!; _explicitNullProperties?.Remove("seed_diagnostics"); }
+            else if (parseNode.GetChildNode("seed_diagnostics") is { } nullNodeSeedDiagnostics && nullNodeSeedDiagnostics.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SeedDiagnostics = null;
             if (parseNode.GetChildNode("total_available") is null) { _explicitNullValueTotalAvailable = default!; _explicitNullProperties?.Remove("total_available"); }
             else if (parseNode.GetChildNode("total_available") is { } nullNodeTotalAvailable && nullNodeTotalAvailable.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TotalAvailable = null;
             if (parseNode.GetChildNode("total_available_lower_bound") is null) { _explicitNullValueTotalAvailableLowerBound = default!; _explicitNullProperties?.Remove("total_available_lower_bound"); }
@@ -62,6 +64,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             else if (parseNode.GetChildNode("total_results") is { } nullNodeTotalResults && nullNodeTotalResults.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TotalResults = null;
             if (parseNode.GetChildNode("unmet_constraints") is null) { _explicitNullValueUnmetConstraints = default!; _explicitNullProperties?.Remove("unmet_constraints"); }
             else if (parseNode.GetChildNode("unmet_constraints") is { } nullNodeUnmetConstraints && nullNodeUnmetConstraints.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UnmetConstraints = null;
+            if (parseNode.GetChildNode("warnings") is null) { _explicitNullValueWarnings = default!; _explicitNullProperties?.Remove("warnings"); }
+            else if (parseNode.GetChildNode("warnings") is { } nullNodeWarnings && nullNodeWarnings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Warnings = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -118,7 +122,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public string NextCursor { get => _explicitNullValueNextCursor; set { _explicitNullValueNextCursor = value; AdditionalData?.Remove("next_cursor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("next_cursor"); else _explicitNullProperties?.Remove("next_cursor"); } }
         private string _explicitNullValueNextCursor = default!;
 #endif
-        /// <summary>File containing the result rows, also available through Job items.</summary>
+        /// <summary>File containing the result rows, also available through Job items. Absent for seed-only searches (max_results: 0).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? OutputFileId { get => _explicitNullValueOutputFileId; set { _explicitNullValueOutputFileId = value; AdditionalData?.Remove("output_file_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("output_file_id"); else _explicitNullProperties?.Remove("output_file_id"); } }
@@ -180,6 +184,16 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public string SearchId { get => _explicitNullValueSearchId; set { _explicitNullValueSearchId = value; AdditionalData?.Remove("search_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("search_id"); else _explicitNullProperties?.Remove("search_id"); } }
         private string _explicitNullValueSearchId = default!;
 #endif
+        /// <summary>Seed-resolution counts and warnings. Present for seed searches prepared with max_results set to 0.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchResultSeedDiagnostics? SeedDiagnostics { get => _explicitNullValueSeedDiagnostics; set { _explicitNullValueSeedDiagnostics = value; AdditionalData?.Remove("seed_diagnostics"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("seed_diagnostics"); else _explicitNullProperties?.Remove("seed_diagnostics"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchResultSeedDiagnostics? _explicitNullValueSeedDiagnostics = default!;
+#nullable restore
+#else
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchResultSeedDiagnostics SeedDiagnostics { get => _explicitNullValueSeedDiagnostics; set { _explicitNullValueSeedDiagnostics = value; AdditionalData?.Remove("seed_diagnostics"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("seed_diagnostics"); else _explicitNullProperties?.Remove("seed_diagnostics"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchResultSeedDiagnostics _explicitNullValueSeedDiagnostics = default!;
+#endif
         /// <summary>Exact number of matches when known.</summary>
         public int? TotalAvailable { get => _explicitNullValueTotalAvailable; set { _explicitNullValueTotalAvailable = value; AdditionalData?.Remove("total_available"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("total_available"); else _explicitNullProperties?.Remove("total_available"); } }
         private int? _explicitNullValueTotalAvailable = default!;
@@ -201,6 +215,16 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
 #else
         public List<string> UnmetConstraints { get => _explicitNullValueUnmetConstraints; set { _explicitNullValueUnmetConstraints = value; AdditionalData?.Remove("unmet_constraints"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unmet_constraints"); else _explicitNullProperties?.Remove("unmet_constraints"); } }
         private List<string> _explicitNullValueUnmetConstraints = default!;
+#endif
+        /// <summary>Seed-resolution warnings when preparing a saved search. Omitted when unavailable.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Warnings { get => _explicitNullValueWarnings; set { _explicitNullValueWarnings = value; AdditionalData?.Remove("warnings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("warnings"); else _explicitNullProperties?.Remove("warnings"); } }
+        private List<string>? _explicitNullValueWarnings = default!;
+#nullable restore
+#else
+        public List<string> Warnings { get => _explicitNullValueWarnings; set { _explicitNullValueWarnings = value; AdditionalData?.Remove("warnings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("warnings"); else _explicitNullProperties?.Remove("warnings"); } }
+        private List<string> _explicitNullValueWarnings = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchJobResult"/> and sets the default values.
@@ -227,7 +251,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(22)
+            return new Dictionary<string, Action<IParseNode>>(24)
             {
                 { "company_filter_truncated", n => { CompanyFilterTruncated = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchResultCompanyFilterTruncatedProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchResultCompanyFilterTruncatedProperty.CreateFromDiscriminatorValue); } },
                 { "count", n => { Count = n.GetIntValue(); } },
@@ -246,11 +270,13 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
                 { "query_mode", n => { QueryMode = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchResultQueryMode>(global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchResultQueryMode.CreateFromDiscriminatorValue); } },
                 { "remaining_results", n => { RemainingResults = n.GetIntValue(); } },
                 { "search_id", n => { SearchId = n.GetStringValue(); } },
+                { "seed_diagnostics", n => { SeedDiagnostics = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchResultSeedDiagnostics>(global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchResultSeedDiagnostics.CreateFromDiscriminatorValue); } },
                 { "total_available", n => { TotalAvailable = n.GetIntValue(); } },
                 { "total_available_lower_bound", n => { TotalAvailableLowerBound = n.GetIntValue(); } },
                 { "total_pages", n => { TotalPages = n.GetIntValue(); } },
                 { "total_results", n => { TotalResults = n.GetIntValue(); } },
                 { "unmet_constraints", n => { UnmetConstraints = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "warnings", n => { Warnings = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -277,11 +303,13 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchResultQueryMode>("query_mode", QueryMode);
             writer.WriteIntValue("remaining_results", RemainingResults);
             writer.WriteStringValue("search_id", SearchId);
+            writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.SearchResultSeedDiagnostics>("seed_diagnostics", SeedDiagnostics);
             writer.WriteIntValue("total_available", TotalAvailable);
             writer.WriteIntValue("total_available_lower_bound", TotalAvailableLowerBound);
             writer.WriteIntValue("total_pages", TotalPages);
             writer.WriteIntValue("total_results", TotalResults);
             writer.WriteCollectionOfPrimitiveValues<string>("unmet_constraints", UnmetConstraints);
+            writer.WriteCollectionOfPrimitiveValues<string>("warnings", Warnings);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -29,6 +29,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             else if (parseNode.GetChildNode("people") is { } nullNodePeople && nullNodePeople.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) People = null;
             if (parseNode.GetChildNode("person") is null) { _explicitNullValuePerson = default!; _explicitNullProperties?.Remove("person"); }
             else if (parseNode.GetChildNode("person") is { } nullNodePerson && nullNodePerson.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Person = null;
+            if (parseNode.GetChildNode("private") is null) { _explicitNullValuePrivate = default!; _explicitNullProperties?.Remove("private"); }
+            else if (parseNode.GetChildNode("private") is { } nullNodePrivate && nullNodePrivate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Private = null;
             if (parseNode.GetChildNode("research_plan") is null) { _explicitNullValueResearchPlan = default!; _explicitNullProperties?.Remove("research_plan"); }
             else if (parseNode.GetChildNode("research_plan") is { } nullNodeResearchPlan && nullNodeResearchPlan.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ResearchPlan = null;
             if (parseNode.GetChildNode("tier") is null) { _explicitNullValueTier = default!; _explicitNullProperties?.Remove("tier"); }
@@ -52,7 +54,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <summary>If true, returns each requested field&apos;s confidence (0-100), justification and source URLs, nested like the request. Default: false.</summary>
         public bool? FieldConfidence { get => _explicitNullValueFieldConfidence; set { _explicitNullValueFieldConfidence = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("field_confidence"); else _explicitNullProperties?.Remove("field_confidence"); } }
         private bool? _explicitNullValueFieldConfidence = default!;
-        /// <summary>Fields to research. Map each name to a prompt or a typed field definition.</summary>
+        /// <summary>Fields to research. May be empty when researching one person with person.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestFieldsProperty? Fields { get => _explicitNullValueFields; set { _explicitNullValueFields = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fields"); else _explicitNullProperties?.Remove("fields"); } }
@@ -92,6 +94,9 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestPersonProperty Person { get => _explicitNullValuePerson; set { _explicitNullValuePerson = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("person"); else _explicitNullProperties?.Remove("person"); } }
         private global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestPersonProperty _explicitNullValuePerson = default!;
 #endif
+        /// <summary>If true, the run is visible only to you, or to the API key creator. Only with person, and only on teams that allow private runs.</summary>
+        public bool? Private { get => _explicitNullValuePrivate; set { _explicitNullValuePrivate = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("private"); else _explicitNullProperties?.Remove("private"); } }
+        private bool? _explicitNullValuePrivate = default!;
         /// <summary>Additional instructions to guide the research. Omit to use the default research approach.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -123,6 +128,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// </summary>
         public PeopleIntelligenceRequest()
         {
+            Private = false;
             WaitSeconds = 5;
         }
         /// <summary>
@@ -141,7 +147,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
                 { "credential_policy", n => { CredentialPolicy = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestCredentialPolicy>(global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestCredentialPolicy.CreateFromDiscriminatorValue); } },
                 { "field_confidence", n => { FieldConfidence = n.GetBoolValue(); } },
@@ -149,6 +155,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
                 { "input_file_id", n => { InputFileId = n.GetStringValue(); } },
                 { "people", n => { People = n.GetCollectionOfObjectValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestPeopleItemProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestPeopleItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "person", n => { Person = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestPersonProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestPersonProperty.CreateFromDiscriminatorValue); } },
+                { "private", n => { Private = n.GetBoolValue(); } },
                 { "research_plan", n => { ResearchPlan = n.GetStringValue(); } },
                 { "tier", n => { Tier = n.GetEnumValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestTier>(); } },
                 { "wait_seconds", n => { WaitSeconds = n.GetIntValue(); } },
@@ -168,6 +175,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             writer.WriteStringValue("input_file_id", InputFileId);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestPeopleItemProperty>("people", People);
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestPersonProperty>("person", Person);
+            writer.WriteBoolValue("private", Private);
             writer.WriteStringValue("research_plan", ResearchPlan);
             writer.WriteEnumValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestTier>("tier", Tier);
             writer.WriteIntValue("wait_seconds", WaitSeconds);

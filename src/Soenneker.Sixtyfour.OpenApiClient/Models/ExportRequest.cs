@@ -21,6 +21,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             else if (parseNode.GetChildNode("format") is { } nullNodeFormat && nullNodeFormat.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Format = null;
             if (parseNode.GetChildNode("from") is null) { _explicitNullValueFrom = default!; _explicitNullProperties?.Remove("from"); }
             else if (parseNode.GetChildNode("from") is { } nullNodeFrom && nullNodeFrom.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) From = null;
+            if (parseNode.GetChildNode("include_failed") is null) { _explicitNullValueIncludeFailed = default!; _explicitNullProperties?.Remove("include_failed"); }
+            else if (parseNode.GetChildNode("include_failed") is { } nullNodeIncludeFailed && nullNodeIncludeFailed.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeFailed = null;
         }
 
         /// <summary>Download format: csv, json or ndjson.</summary>
@@ -36,6 +38,16 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public global::Soenneker.Sixtyfour.OpenApiClient.Models.ExportSource From { get => _explicitNullValueFrom; set { _explicitNullValueFrom = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("from"); else _explicitNullProperties?.Remove("from"); } }
         private global::Soenneker.Sixtyfour.OpenApiClient.Models.ExportSource _explicitNullValueFrom = default!;
 #endif
+        /// <summary>If true, includes retained results from failed items. If false, includes only successful results. Default: false; items without a retained result are omitted.</summary>
+        public bool? IncludeFailed { get => _explicitNullValueIncludeFailed; set { _explicitNullValueIncludeFailed = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_failed"); else _explicitNullProperties?.Remove("include_failed"); } }
+        private bool? _explicitNullValueIncludeFailed = default!;
+        /// <summary>
+        /// Instantiates a new <see cref="global::Soenneker.Sixtyfour.OpenApiClient.Models.ExportRequest"/> and sets the default values.
+        /// </summary>
+        public ExportRequest()
+        {
+            IncludeFailed = false;
+        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -56,6 +68,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             {
                 { "format", n => { Format = n.GetEnumValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.ExportRequestFormat>(); } },
                 { "from", n => { From = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.ExportSource>(global::Soenneker.Sixtyfour.OpenApiClient.Models.ExportSource.CreateFromDiscriminatorValue); } },
+                { "include_failed", n => { IncludeFailed = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -66,7 +79,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.ExportRequestFormat>("format", Format);
-            writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.ExportSource>("from", From);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.ExportSource>("from", From);
+            writer.WriteBoolValue("include_failed", IncludeFailed);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

@@ -4,8 +4,10 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Sixtyfour.OpenApiClient.Models;
+using Soenneker.Sixtyfour.OpenApiClient.V1.Monitors.AtlasCheckPrice;
 using Soenneker.Sixtyfour.OpenApiClient.V1.Monitors.Item;
 using Soenneker.Sixtyfour.OpenApiClient.V1.Monitors.LinkedinFields;
+using Soenneker.Sixtyfour.OpenApiClient.V1.Monitors.PrepareAtlas;
 using Soenneker.Sixtyfour.OpenApiClient.V1.Monitors.Upload;
 using System.Collections.Generic;
 using System.IO;
@@ -20,10 +22,20 @@ namespace Soenneker.Sixtyfour.OpenApiClient.V1.Monitors
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class MonitorsRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The atlasCheckPrice property</summary>
+        public global::Soenneker.Sixtyfour.OpenApiClient.V1.Monitors.AtlasCheckPrice.AtlasCheckPriceRequestBuilder AtlasCheckPrice
+        {
+            get => new global::Soenneker.Sixtyfour.OpenApiClient.V1.Monitors.AtlasCheckPrice.AtlasCheckPriceRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The linkedinFields property</summary>
         public global::Soenneker.Sixtyfour.OpenApiClient.V1.Monitors.LinkedinFields.LinkedinFieldsRequestBuilder LinkedinFields
         {
             get => new global::Soenneker.Sixtyfour.OpenApiClient.V1.Monitors.LinkedinFields.LinkedinFieldsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The prepareAtlas property</summary>
+        public global::Soenneker.Sixtyfour.OpenApiClient.V1.Monitors.PrepareAtlas.PrepareAtlasRequestBuilder PrepareAtlas
+        {
+            get => new global::Soenneker.Sixtyfour.OpenApiClient.V1.Monitors.PrepareAtlas.PrepareAtlasRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The upload property</summary>
         public global::Soenneker.Sixtyfour.OpenApiClient.V1.Monitors.Upload.UploadRequestBuilder Upload

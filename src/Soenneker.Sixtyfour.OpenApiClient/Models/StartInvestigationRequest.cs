@@ -17,10 +17,16 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("agent_trace") is null) { _explicitNullValueAgentTrace = default!; _explicitNullProperties?.Remove("agent_trace"); }
+            else if (parseNode.GetChildNode("agent_trace") is { } nullNodeAgentTrace && nullNodeAgentTrace.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgentTrace = null;
+            if (parseNode.GetChildNode("connections") is null) { _explicitNullValueConnections = default!; _explicitNullProperties?.Remove("connections"); }
+            else if (parseNode.GetChildNode("connections") is { } nullNodeConnections && nullNodeConnections.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Connections = null;
             if (parseNode.GetChildNode("dispatch_id") is null) { _explicitNullValueDispatchId = default!; _explicitNullProperties?.Remove("dispatch_id"); }
             else if (parseNode.GetChildNode("dispatch_id") is { } nullNodeDispatchId && nullNodeDispatchId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DispatchId = null;
             if (parseNode.GetChildNode("engine") is null) { _explicitNullValueEngine = default!; _explicitNullProperties?.Remove("engine"); }
             else if (parseNode.GetChildNode("engine") is { } nullNodeEngine && nullNodeEngine.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Engine = null;
+            if (parseNode.GetChildNode("generate_report") is null) { _explicitNullValueGenerateReport = default!; _explicitNullProperties?.Remove("generate_report"); }
+            else if (parseNode.GetChildNode("generate_report") is { } nullNodeGenerateReport && nullNodeGenerateReport.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GenerateReport = null;
             if (parseNode.GetChildNode("lead_info") is null) { _explicitNullValueLeadInfo = default!; _explicitNullProperties?.Remove("lead_info"); }
             else if (parseNode.GetChildNode("lead_info") is { } nullNodeLeadInfo && nullNodeLeadInfo.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LeadInfo = null;
             if (parseNode.GetChildNode("max_credits") is null) { _explicitNullValueMaxCredits = default!; _explicitNullProperties?.Remove("max_credits"); }
@@ -35,6 +41,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             else if (parseNode.GetChildNode("relentless") is { } nullNodeRelentless && nullNodeRelentless.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Relentless = null;
             if (parseNode.GetChildNode("research_plan") is null) { _explicitNullValueResearchPlan = default!; _explicitNullProperties?.Remove("research_plan"); }
             else if (parseNode.GetChildNode("research_plan") is { } nullNodeResearchPlan && nullNodeResearchPlan.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ResearchPlan = null;
+            if (parseNode.GetChildNode("skills") is null) { _explicitNullValueSkills = default!; _explicitNullProperties?.Remove("skills"); }
+            else if (parseNode.GetChildNode("skills") is { } nullNodeSkills && nullNodeSkills.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Skills = null;
             if (parseNode.GetChildNode("struct") is null) { _explicitNullValueStruct = default!; _explicitNullProperties?.Remove("struct"); }
             else if (parseNode.GetChildNode("struct") is { } nullNodeStruct && nullNodeStruct.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Struct = null;
             if (parseNode.GetChildNode("task") is null) { _explicitNullValueTask = default!; _explicitNullProperties?.Remove("task"); }
@@ -43,6 +51,19 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Show the run&apos;s agent trace in the investigation. Default: true.</summary>
+        public bool? AgentTrace { get => _explicitNullValueAgentTrace; set { _explicitNullValueAgentTrace = value; AdditionalData?.Remove("agent_trace"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_trace"); else _explicitNullProperties?.Remove("agent_trace"); } }
+        private bool? _explicitNullValueAgentTrace = default!;
+        /// <summary>Team connections the run may use. Omit to allow all, or pass an empty list to allow none. Not available for org charts.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Connections { get => _explicitNullValueConnections; set { _explicitNullValueConnections = value; AdditionalData?.Remove("connections"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connections"); else _explicitNullProperties?.Remove("connections"); } }
+        private List<string>? _explicitNullValueConnections = default!;
+#nullable restore
+#else
+        public List<string> Connections { get => _explicitNullValueConnections; set { _explicitNullValueConnections = value; AdditionalData?.Remove("connections"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connections"); else _explicitNullProperties?.Remove("connections"); } }
+        private List<string> _explicitNullValueConnections = default!;
+#endif
         /// <summary>An idempotency key you generate. A retry with the same key returns the run already started instead of starting and charging a second one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -56,6 +77,9 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <summary>Research engine. `GET /v1/atlas/access` reports which ones this organization may run, and what each costs.</summary>
         public global::Soenneker.Sixtyfour.OpenApiClient.Models.StartInvestigationRequestEngine? Engine { get => _explicitNullValueEngine; set { _explicitNullValueEngine = value; AdditionalData?.Remove("engine"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("engine"); else _explicitNullProperties?.Remove("engine"); } }
         private global::Soenneker.Sixtyfour.OpenApiClient.Models.StartInvestigationRequestEngine? _explicitNullValueEngine = default!;
+        /// <summary>Generate an intelligence report when research finishes. Default: true.</summary>
+        public bool? GenerateReport { get => _explicitNullValueGenerateReport; set { _explicitNullValueGenerateReport = value; AdditionalData?.Remove("generate_report"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("generate_report"); else _explicitNullProperties?.Remove("generate_report"); } }
+        private bool? _explicitNullValueGenerateReport = default!;
         /// <summary>Who to investigate, e.g. {&quot;name&quot;: &quot;Jane Doe&quot;, &quot;company&quot;: &quot;Acme&quot;}.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -98,6 +122,16 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public string ResearchPlan { get => _explicitNullValueResearchPlan; set { _explicitNullValueResearchPlan = value; AdditionalData?.Remove("research_plan"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("research_plan"); else _explicitNullProperties?.Remove("research_plan"); } }
         private string _explicitNullValueResearchPlan = default!;
 #endif
+        /// <summary>Skills to apply by name, such as team/my-skill or sixtyfour/my-skill. Not available for org charts.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Skills { get => _explicitNullValueSkills; set { _explicitNullValueSkills = value; AdditionalData?.Remove("skills"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skills"); else _explicitNullProperties?.Remove("skills"); } }
+        private List<string>? _explicitNullValueSkills = default!;
+#nullable restore
+#else
+        public List<string> Skills { get => _explicitNullValueSkills; set { _explicitNullValueSkills = value; AdditionalData?.Remove("skills"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skills"); else _explicitNullProperties?.Remove("skills"); } }
+        private List<string> _explicitNullValueSkills = default!;
+#endif
         /// <summary>Optional output schema. Atlas researches open-endedly into the workspace either way.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -117,6 +151,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public StartInvestigationRequest()
         {
             AdditionalData = new Dictionary<string, object>();
+            AgentTrace = true;
+            GenerateReport = true;
             Private = false;
             Relentless = true;
         }
@@ -136,10 +172,13 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
+                { "agent_trace", n => { AgentTrace = n.GetBoolValue(); } },
+                { "connections", n => { Connections = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "dispatch_id", n => { DispatchId = n.GetStringValue(); } },
                 { "engine", n => { var parsed = n.GetEnumValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.StartInvestigationRequestEngine>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueEngine = default; _explicitNullProperties?.Remove("engine"); AdditionalData["engine"] = unknown; } else { Engine = parsed; AdditionalData.Remove("engine"); } } },
+                { "generate_report", n => { GenerateReport = n.GetBoolValue(); } },
                 { "lead_info", n => { LeadInfo = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.StartInvestigationRequestLeadInfoProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.StartInvestigationRequestLeadInfoProperty.CreateFromDiscriminatorValue); } },
                 { "max_credits", n => { MaxCredits = n.GetIntValue(); } },
                 { "max_minutes", n => { MaxMinutes = n.GetIntValue(); } },
@@ -147,6 +186,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
                 { "private", n => { Private = n.GetBoolValue(); } },
                 { "relentless", n => { Relentless = n.GetBoolValue(); } },
                 { "research_plan", n => { ResearchPlan = n.GetStringValue(); } },
+                { "skills", n => { Skills = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "struct", n => { Struct = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.StartInvestigationRequestStructProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.StartInvestigationRequestStructProperty.CreateFromDiscriminatorValue); } },
                 { "task", n => { var parsed = n.GetEnumValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.StartInvestigationRequestTaskAnyOf1>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueTask = default; _explicitNullProperties?.Remove("task"); AdditionalData["task"] = unknown; } else { Task = parsed; AdditionalData.Remove("task"); } } },
             };
@@ -158,8 +198,11 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("agent_trace", AgentTrace);
+            writer.WriteCollectionOfPrimitiveValues<string>("connections", Connections);
             writer.WriteStringValue("dispatch_id", DispatchId);
             writer.WriteEnumValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.StartInvestigationRequestEngine>("engine", Engine);
+            writer.WriteBoolValue("generate_report", GenerateReport);
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.StartInvestigationRequestLeadInfoProperty>("lead_info", LeadInfo);
             writer.WriteIntValue("max_credits", MaxCredits);
             writer.WriteIntValue("max_minutes", MaxMinutes);
@@ -167,6 +210,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             writer.WriteBoolValue("private", Private);
             writer.WriteBoolValue("relentless", Relentless);
             writer.WriteStringValue("research_plan", ResearchPlan);
+            writer.WriteCollectionOfPrimitiveValues<string>("skills", Skills);
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.StartInvestigationRequestStructProperty>("struct", Struct);
             writer.WriteEnumValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.StartInvestigationRequestTaskAnyOf1>("task", Task);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
