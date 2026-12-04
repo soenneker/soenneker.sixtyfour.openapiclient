@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Sixtyfour.OpenApiClient.Models;
+using Soenneker.Sixtyfour.OpenApiClient.V1.Monitors.Atlas;
 using Soenneker.Sixtyfour.OpenApiClient.V1.Monitors.AtlasCheckPrice;
 using Soenneker.Sixtyfour.OpenApiClient.V1.Monitors.Item;
 using Soenneker.Sixtyfour.OpenApiClient.V1.Monitors.LinkedinFields;
@@ -22,6 +23,11 @@ namespace Soenneker.Sixtyfour.OpenApiClient.V1.Monitors
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class MonitorsRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The atlas property</summary>
+        public global::Soenneker.Sixtyfour.OpenApiClient.V1.Monitors.Atlas.AtlasRequestBuilder Atlas
+        {
+            get => new global::Soenneker.Sixtyfour.OpenApiClient.V1.Monitors.Atlas.AtlasRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The atlasCheckPrice property</summary>
         public global::Soenneker.Sixtyfour.OpenApiClient.V1.Monitors.AtlasCheckPrice.AtlasCheckPriceRequestBuilder AtlasCheckPrice
         {

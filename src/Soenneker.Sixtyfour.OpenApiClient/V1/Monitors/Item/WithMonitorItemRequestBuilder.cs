@@ -107,7 +107,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.V1.Monitors.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Sixtyfour.OpenApiClient.Models.Monitor>(requestInfo, global::Soenneker.Sixtyfour.OpenApiClient.Models.Monitor.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates a monitor. Fields you omit keep their current value.The watched fields cannot be changed. Create a new monitor to watch different fields.
+        /// Updates a monitor. Fields you omit keep their current value.Atlas monitors accept new watched fields and instructions. Other monitor types keep their watched fields fixed.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Sixtyfour.OpenApiClient.Models.Monitor"/></returns>
         /// <param name="body">The request body</param>
@@ -171,7 +171,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.V1.Monitors.Item
             return requestInfo;
         }
         /// <summary>
-        /// Updates a monitor. Fields you omit keep their current value.The watched fields cannot be changed. Create a new monitor to watch different fields.
+        /// Updates a monitor. Fields you omit keep their current value.Atlas monitors accept new watched fields and instructions. Other monitor types keep their watched fields fixed.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

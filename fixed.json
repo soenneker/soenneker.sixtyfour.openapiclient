@@ -7999,30 +7999,41 @@
                       "index": 0,
                       "custom_id": "lead-1",
                       "input": {
-                        "name": "Hashim Khawaja",
+                        "name": "Saarth Shah",
                         "company": "Sixtyfour",
-                        "title": "Member of Technical Staff"
+                        "custom_id": "lead-1"
+                      },
+                      "status": "succeeded",
+                      "result": {
+                        "name": "Saarth Shah",
+                        "company": "Sixtyfour",
+                        "title": "CEO \u0026 Co-Founder",
+                        "linkedin_url": "https://www.linkedin.com/in/saarthshah",
+                        "enrichment_notes": "Confirmed the current role from the LinkedIn profile.",
+                        "enrichment_references": {
+                          "https://www.linkedin.com/in/saarthshah": "LinkedIn profile with current title"
+                        },
+                        "enrichment_confidence_score": 9,
+                        "custom_id": "lead-1"
+                      },
+                      "error": null
+                    },
+                    {
+                      "index": 1,
+                      "custom_id": null,
+                      "input": {
+                        "name": "Hashim Khawaja",
+                        "company": "Sixtyfour"
                       },
                       "status": "succeeded",
                       "result": {
                         "name": "Hashim Khawaja",
                         "company": "Sixtyfour",
                         "title": "Member of Technical Staff",
-                        "skills": [
-                          "Python",
-                          "Postgres",
-                          "Temporal"
-                        ],
-                        "engineering_focus": "Backend infrastructure",
-                        "technical_profile": {
-                          "primary_language": "Python",
-                          "years_of_experience": 5
-                        },
-                        "enrichment_references": {
-                          "https://www.linkedin.com/in/example": "LinkedIn profile",
-                          "https://github.com/example": "GitHub profile"
-                        },
-                        "enrichment_confidence_score": 9
+                        "linkedin_url": null,
+                        "enrichment_notes": "Found the current title but no confirmed LinkedIn profile.",
+                        "enrichment_references": {},
+                        "enrichment_confidence_score": 8
                       },
                       "error": null
                     }
@@ -8522,33 +8533,13 @@
               },
               "example": {
                 "person": {
-                  "name": "Hashim Khawaja",
-                  "company": "Sixtyfour",
-                  "title": "Member of Technical Staff"
+                  "name": "Saarth Shah",
+                  "company": "Sixtyfour"
                 },
                 "tier": "low",
                 "fields": {
-                  "engineering_focus": "Main areas of engineering work",
-                  "skills": {
-                    "type": "list[str]",
-                    "description": "Three main technical skills"
-                  },
-                  "technical_profile": {
-                    "type": "object",
-                    "description": "Technical background",
-                    "subfields": [
-                      {
-                        "key": "primary_language",
-                        "type": "string",
-                        "description": "Main programming language"
-                      },
-                      {
-                        "key": "years_of_experience",
-                        "type": "int",
-                        "description": "Years of professional experience"
-                      }
-                    ]
-                  }
+                  "title": "Current job title",
+                  "linkedin_url": "LinkedIn profile URL"
                 },
                 "wait_seconds": 20
               }
@@ -8727,23 +8718,18 @@
                     "failed": 0,
                     "pending": 0
                   },
-                  "charge_credits": 0.0,
-                  "result": [
-                    {
-                      "filename": "intelligence.csv",
-                      "content_type": "text/csv",
-                      "row_count": 1,
-                      "download_url": "https://api.sixtyfour.ai/storage/download/EXAMPLE_SIGNED_TOKEN",
-                      "download_expires_in_seconds": 900
+                  "charge_credits": 1,
+                  "result": {
+                    "name": "Saarth Shah",
+                    "company": "Sixtyfour",
+                    "title": "CEO \u0026 Co-Founder",
+                    "linkedin_url": "https://www.linkedin.com/in/saarthshah",
+                    "enrichment_notes": "Confirmed the current role from the LinkedIn profile.",
+                    "enrichment_references": {
+                      "https://www.linkedin.com/in/saarthshah": "LinkedIn profile with current title"
                     },
-                    {
-                      "filename": "intelligence.ndjson",
-                      "content_type": "application/x-ndjson",
-                      "row_count": 1,
-                      "download_url": "https://api.sixtyfour.ai/storage/download/EXAMPLE_SIGNED_TOKEN",
-                      "download_expires_in_seconds": 900
-                    }
-                  ]
+                    "enrichment_confidence_score": 9
+                  }
                 }
               }
             }
@@ -11566,6 +11552,603 @@
         }
       }
     },
+    "/v1/monitors/atlas/updates": {
+      "get": {
+        "tags": [
+          "Monitors V1"
+        ],
+        "summary": "List Atlas monitor updates",
+        "description": "Changes visible to this caller, newest first. Requires Atlas monitoring access. Filter by investigation or folder; follow next_cursor even after an empty page.",
+        "operationId": "UpdatesV1MonitorsAtlasUpdatesGet",
+        "parameters": [
+          {
+            "name": "investigation_id",
+            "in": "query",
+            "schema": {
+              "title": "Investigation Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "folder_id",
+            "in": "query",
+            "schema": {
+              "title": "Folder Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "title": "Cursor",
+              "maxLength": 200,
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "schema": {
+              "title": "Page Size",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AtlasUpdatePage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobValidationError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request capacity is temporarily unavailable. Retry after the delay in Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds before retrying",
+                "schema": {
+                  "type": "string",
+                  "example": "15"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "300 requests per minute per organization, with bursts of up to 15. Retry after the delay in Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds before retrying",
+                "schema": {
+                  "type": "string",
+                  "example": "1"
+                }
+              },
+              "X-RateLimit-Requests": {
+                "description": "Requests replenished per period",
+                "schema": {
+                  "type": "string",
+                  "example": "300"
+                }
+              },
+              "X-RateLimit-Period": {
+                "description": "Replenishment period in seconds",
+                "schema": {
+                  "type": "string",
+                  "example": "60"
+                }
+              },
+              "X-RateLimit-Burst": {
+                "description": "Maximum requests available after idling",
+                "schema": {
+                  "type": "string",
+                  "example": "15"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            },
+            "x-rate-limit": {
+              "requests": 300,
+              "period_seconds": 60,
+              "burst": 15,
+              "scope": "organization"
+            }
+          }
+        }
+      }
+    },
+    "/v1/monitors/atlas/investigations/{investigationId}": {
+      "get": {
+        "tags": [
+          "Monitors V1"
+        ],
+        "summary": "List an investigation\u2019s monitors",
+        "description": "Lists visible monitors attached to this investigation, including their settings and edit permission. Includes paused and stopped monitors; follow next_cursor to continue.",
+        "operationId": "InvestigationMonitorsV1MonitorsAtlasInvestigationsInvestigationIdGet",
+        "parameters": [
+          {
+            "name": "investigationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Investigation Id",
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "title": "Cursor",
+              "maxLength": 200,
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "schema": {
+              "title": "Page Size",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AtlasMonitorPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobValidationError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request capacity is temporarily unavailable. Retry after the delay in Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds before retrying",
+                "schema": {
+                  "type": "string",
+                  "example": "15"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "300 requests per minute per organization, with bursts of up to 15. Retry after the delay in Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds before retrying",
+                "schema": {
+                  "type": "string",
+                  "example": "1"
+                }
+              },
+              "X-RateLimit-Requests": {
+                "description": "Requests replenished per period",
+                "schema": {
+                  "type": "string",
+                  "example": "300"
+                }
+              },
+              "X-RateLimit-Period": {
+                "description": "Replenishment period in seconds",
+                "schema": {
+                  "type": "string",
+                  "example": "60"
+                }
+              },
+              "X-RateLimit-Burst": {
+                "description": "Maximum requests available after idling",
+                "schema": {
+                  "type": "string",
+                  "example": "15"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            },
+            "x-rate-limit": {
+              "requests": 300,
+              "period_seconds": 60,
+              "burst": 15,
+              "scope": "organization"
+            }
+          }
+        }
+      }
+    },
+    "/v1/monitors/atlas/updates/{eventId}/read": {
+      "post": {
+        "tags": [
+          "Monitors V1"
+        ],
+        "summary": "Mark an Atlas update as read",
+        "description": "Marks this exact update as read for the signed-in user. Repeated calls are safe and do not mark later updates as read.",
+        "operationId": "MarkReadV1MonitorsAtlasUpdatesEventIdReadPost",
+        "parameters": [
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Event Id",
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AtlasUpdateRead"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobValidationError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request capacity is temporarily unavailable. Retry after the delay in Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds before retrying",
+                "schema": {
+                  "type": "string",
+                  "example": "15"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "300 requests per minute per organization, with bursts of up to 15. Retry after the delay in Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds before retrying",
+                "schema": {
+                  "type": "string",
+                  "example": "1"
+                }
+              },
+              "X-RateLimit-Requests": {
+                "description": "Requests replenished per period",
+                "schema": {
+                  "type": "string",
+                  "example": "300"
+                }
+              },
+              "X-RateLimit-Period": {
+                "description": "Replenishment period in seconds",
+                "schema": {
+                  "type": "string",
+                  "example": "60"
+                }
+              },
+              "X-RateLimit-Burst": {
+                "description": "Maximum requests available after idling",
+                "schema": {
+                  "type": "string",
+                  "example": "15"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            },
+            "x-rate-limit": {
+              "requests": 300,
+              "period_seconds": 60,
+              "burst": 15,
+              "scope": "organization"
+            }
+          }
+        }
+      }
+    },
     "/v1/monitors/atlas-check-price": {
       "get": {
         "tags": [
@@ -12684,7 +13267,7 @@
           "Monitors V1"
         ],
         "summary": "Update Monitor",
-        "description": "Updates a monitor. Fields you omit keep their current value.\n\nThe watched fields cannot be changed. Create a new monitor to watch different fields.",
+        "description": "Updates a monitor. Fields you omit keep their current value.\n\nAtlas monitors accept new watched fields and instructions. Other monitor types keep their watched fields fixed.",
         "operationId": "UpdateMonitorV1MonitorsMonitorIdPatch",
         "parameters": [
           {
@@ -37793,6 +38376,177 @@
           }
         }
       },
+      "AtlasMonitor": {
+        "examples": [
+          {
+            "active_row_count": 2,
+            "can_edit": true,
+            "created_at": "2025-12-30T18:04:11.482913\u002B00:00",
+            "fields": {
+              "headcount": "Current number of employees",
+              "latest_funding": "Most recent funding round and amount"
+            },
+            "frequency": "1d",
+            "is_active": true,
+            "last_run_at": "2026-01-05T09:00:04\u002B00:00",
+            "metadata": {
+              "crm_list": "enterprise"
+            },
+            "monitor_id": "5b0f6a1c-2d3e-4f70-8a9b-1c2d3e4f5a6b",
+            "name": "Target accounts",
+            "next_run_times": [
+              "2026-01-06T09:00:00\u002B00:00",
+              "2026-01-07T09:00:00\u002B00:00",
+              "2026-01-08T09:00:00\u002B00:00"
+            ],
+            "row_count": 2,
+            "status": "active",
+            "subject_type": "company",
+            "tier": "low",
+            "type": "research",
+            "updated_at": "2026-01-05T09:00:04.118204\u002B00:00",
+            "webhook_event_types": [
+              "monitor.field.changed"
+            ],
+            "webhook_url": "https://example.com/hooks/sixtyfour"
+          }
+        ],
+        "title": "AtlasMonitor",
+        "required": [
+          "monitor_id",
+          "type",
+          "name",
+          "status",
+          "subject_type",
+          "fields",
+          "frequency",
+          "tier",
+          "is_active",
+          "webhook_event_types",
+          "row_count",
+          "active_row_count",
+          "next_run_times",
+          "created_at",
+          "updated_at",
+          "can_edit"
+        ],
+        "type": "object",
+        "properties": {
+          "monitor_id": {
+            "title": "Monitor Id",
+            "type": "string",
+            "description": "Monitor identifier."
+          },
+          "type": {
+            "$ref": "#/components/schemas/AtlasMonitorType"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string",
+            "description": "Name of the monitor."
+          },
+          "status": {
+            "$ref": "#/components/schemas/AtlasMonitorStatus"
+          },
+          "subject_type": {
+            "$ref": "#/components/schemas/AtlasMonitorSubjectType"
+          },
+          "fields": {
+            "$ref": "#/components/schemas/AtlasMonitorFieldsProperty"
+          },
+          "frequency": {
+            "title": "Frequency",
+            "type": "string",
+            "description": "How often the monitor checks its rows."
+          },
+          "tier": {
+            "title": "Tier",
+            "type": "string",
+            "description": "Research depth for each check."
+          },
+          "research_plan": {
+            "title": "Research Plan",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Additional research instructions. Null when none were set."
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean",
+            "description": "If true, the monitor runs on its schedule."
+          },
+          "disabled_reason": {
+            "title": "Disabled Reason",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Why the monitor is not running. Null when it is running."
+          },
+          "webhook_url": {
+            "title": "Webhook Url",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "URL that receives the monitor\u0027s events. Null when none is set."
+          },
+          "webhook_event_types": {
+            "title": "Webhook Event Types",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Events sent to \u0060webhook_url\u0060."
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/AtlasMonitorMetadataProperty"
+          },
+          "row_count": {
+            "title": "Row Count",
+            "type": "integer",
+            "description": "Number of rows in the monitor."
+          },
+          "active_row_count": {
+            "title": "Active Row Count",
+            "type": "integer",
+            "description": "Number of rows that are still checked."
+          },
+          "last_run_at": {
+            "title": "Last Run At",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Start time of the most recent check in UTC. Null before the first check."
+          },
+          "next_run_times": {
+            "title": "Next Run Times",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Up to three upcoming check times in UTC. Empty when not running."
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string",
+            "description": "Creation time in UTC, in ISO 8601 format."
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "string",
+            "description": "Last update time in UTC, in ISO 8601 format."
+          },
+          "can_edit": {
+            "title": "Can Edit",
+            "type": "boolean",
+            "description": "Whether this caller may edit this monitor."
+          }
+        }
+      },
       "AtlasMonitorCheckPrice": {
         "examples": [
           {
@@ -37846,6 +38600,35 @@
             "items": {
               "type": "string"
             }
+          }
+        }
+      },
+      "AtlasMonitorPage": {
+        "examples": [
+          {
+            "items": []
+          }
+        ],
+        "title": "AtlasMonitorPage",
+        "required": [
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "title": "Items",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AtlasMonitor"
+            }
+          },
+          "next_cursor": {
+            "title": "Next Cursor",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Pass as cursor to continue. A page can be empty while next_cursor is set when access or folder filters hide its events."
           }
         }
       },
@@ -37904,6 +38687,152 @@
           "awaiting_research": {
             "title": "Awaiting Research",
             "type": "boolean"
+          }
+        }
+      },
+      "AtlasUpdate": {
+        "examples": [
+          {
+            "created_at": "2026-12-02T12:00:00Z",
+            "current_value": "Alex",
+            "event_group_id": "00000000-0000-4000-8000-000000000002",
+            "event_id": "00000000-0000-4000-8000-000000000001",
+            "field": "ceo",
+            "investigation_id": "00000000-0000-4000-8000-000000000004",
+            "investigation_name": "Acme leadership",
+            "monitor_id": "00000000-0000-4000-8000-000000000003",
+            "previous_value": "Jane",
+            "unread": true
+          }
+        ],
+        "title": "AtlasUpdate",
+        "required": [
+          "event_id",
+          "event_group_id",
+          "monitor_id",
+          "investigation_id",
+          "investigation_name",
+          "created_at"
+        ],
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "title": "Event Id",
+            "type": "string"
+          },
+          "event_group_id": {
+            "title": "Event Group Id",
+            "type": "string"
+          },
+          "monitor_id": {
+            "title": "Monitor Id",
+            "type": "string"
+          },
+          "investigation_id": {
+            "title": "Investigation Id",
+            "type": "string"
+          },
+          "investigation_name": {
+            "title": "Investigation Name",
+            "type": "string"
+          },
+          "folder_id": {
+            "title": "Folder Id",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "field": {
+            "title": "Field",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "previous_value": {
+            "title": "Previous Value",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "current_value": {
+            "title": "Current Value",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "payload": {
+            "$ref": "#/components/schemas/AtlasUpdatePayloadProperty"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "unread": {
+            "title": "Unread",
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Whether this event is unread for the signed-in user. Null for API keys without a user, or when read state is unavailable."
+          }
+        }
+      },
+      "AtlasUpdatePage": {
+        "examples": [
+          {
+            "items": []
+          }
+        ],
+        "title": "AtlasUpdatePage",
+        "required": [
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "title": "Items",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AtlasUpdate"
+            }
+          },
+          "next_cursor": {
+            "title": "Next Cursor",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Pass as cursor to continue. A page can be empty while next_cursor is set when access or folder filters hide its events."
+          }
+        }
+      },
+      "AtlasUpdateRead": {
+        "examples": [
+          {
+            "event_id": "00000000-0000-4000-8000-000000000001",
+            "read": true
+          }
+        ],
+        "title": "AtlasUpdateRead",
+        "required": [
+          "event_id",
+          "read"
+        ],
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "title": "Event Id",
+            "type": "string",
+            "format": "uuid"
+          },
+          "read": {
+            "title": "Read",
+            "type": "boolean",
+            "description": "True when recorded for a signed-in user. False for API keys without user read state."
           }
         }
       },
@@ -44982,13 +45911,13 @@
         "examples": [
           {
             "fields": {
-              "role": "Current title"
+              "title": "Current job title"
             },
             "people": [
               {
                 "company": "Sixtyfour",
                 "custom_id": "lead-1",
-                "name": "Henry Wang"
+                "name": "Saarth Shah"
               }
             ],
             "tier": "low"
@@ -49363,6 +50292,18 @@
         "title": "UpdateMonitor",
         "type": "object",
         "properties": {
+          "research_plan": {
+            "title": "Research Plan",
+            "maxLength": 4000,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Atlas only: replace watch instructions. The next check establishes a fresh baseline; previous updates stay unchanged."
+          },
+          "fields": {
+            "$ref": "#/components/schemas/UpdateMonitorFieldsProperty"
+          },
           "name": {
             "title": "Name",
             "maxLength": 120,
@@ -68671,6 +69612,19 @@
         ],
         "description": "Set when the cost is withheld from the caller, who may not see what the investigation\u0027s creator spent: why, as \u0060state\u0060, \u0060reason\u0060 and \u0060message\u0060. \u0060cost_cents\u0060 and \u0060cost_credits\u0060 are then null."
       },
+      "AtlasMonitorFieldsProperty": {
+        "title": "Fields",
+        "type": "object",
+        "description": "The watched fields."
+      },
+      "AtlasMonitorMetadataProperty": {
+        "title": "Metadata",
+        "type": [
+          "null",
+          "object"
+        ],
+        "description": "Your own data stored on the monitor."
+      },
       "AtlasMonitorPreparationStructProperty": {
         "title": "Struct",
         "type": "object"
@@ -68688,6 +69642,13 @@
         "additionalProperties": {
           "$ref": "#/components/schemas/AtlasMonitorCitation"
         }
+      },
+      "AtlasUpdatePayloadProperty": {
+        "title": "Payload",
+        "type": [
+          "null",
+          "object"
+        ]
       },
       "BatchLeadLeadInfoProperty": {
         "title": "Lead Info",
@@ -69427,6 +70388,14 @@
         "type": "object",
         "description": "The body your receiver gets, in the same shape as a real delivery."
       },
+      "UpdateMonitorFieldsProperty": {
+        "title": "Fields",
+        "type": [
+          "null",
+          "object"
+        ],
+        "description": "Atlas only: replace typed output fields, or send {} for written updates. The next check establishes a fresh baseline."
+      },
       "UpdateMonitorMetadataProperty": {
         "title": "Metadata",
         "type": [
@@ -69716,6 +70685,90 @@
             {
               "value": "scout",
               "name": "Scout"
+            }
+          ]
+        }
+      },
+      "AtlasMonitorType": {
+        "title": "Type",
+        "enum": [
+          "research",
+          "linkedin"
+        ],
+        "type": "string",
+        "description": "\u0060research\u0060 or \u0060linkedin\u0060.",
+        "x-ms-enum": {
+          "name": "AtlasMonitorType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "research",
+              "name": "Research"
+            },
+            {
+              "value": "linkedin",
+              "name": "Linkedin"
+            }
+          ]
+        }
+      },
+      "AtlasMonitorStatus": {
+        "title": "Status",
+        "enum": [
+          "starting",
+          "active",
+          "paused",
+          "failed",
+          "canceled"
+        ],
+        "type": "string",
+        "description": "\u0060starting\u0060 while rows from a file are still being added, \u0060active\u0060 when it runs on schedule, \u0060paused\u0060 when switched off, \u0060failed\u0060 when adding rows failed, \u0060canceled\u0060 when canceled.",
+        "x-ms-enum": {
+          "name": "AtlasMonitorStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "starting",
+              "name": "Starting"
+            },
+            {
+              "value": "active",
+              "name": "Active"
+            },
+            {
+              "value": "paused",
+              "name": "Paused"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            },
+            {
+              "value": "canceled",
+              "name": "Canceled"
+            }
+          ]
+        }
+      },
+      "AtlasMonitorSubjectType": {
+        "title": "Subject Type",
+        "enum": [
+          "company",
+          "person"
+        ],
+        "type": "string",
+        "description": "What each row is.",
+        "x-ms-enum": {
+          "name": "AtlasMonitorSubjectType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "company",
+              "name": "Company"
+            },
+            {
+              "value": "person",
+              "name": "Person"
             }
           ]
         }
@@ -74807,6 +75860,19 @@
       ],
       "description": "Set when the cost is withheld from the caller, who may not see what the investigation\u0027s creator spent: why, as \u0060state\u0060, \u0060reason\u0060 and \u0060message\u0060. \u0060cost_cents\u0060 and \u0060cost_credits\u0060 are then null."
     },
+    "AtlasMonitorFields": {
+      "title": "Fields",
+      "type": "object",
+      "description": "The watched fields."
+    },
+    "AtlasMonitorMetadata": {
+      "title": "Metadata",
+      "type": [
+        "null",
+        "object"
+      ],
+      "description": "Your own data stored on the monitor."
+    },
     "AtlasMonitorPreparationStruct": {
       "title": "Struct",
       "type": "object"
@@ -74824,6 +75890,13 @@
       "additionalProperties": {
         "$ref": "#/components/schemas/AtlasMonitorCitation"
       }
+    },
+    "AtlasUpdatePayload": {
+      "title": "Payload",
+      "type": [
+        "null",
+        "object"
+      ]
     },
     "BatchLeadLeadInfo": {
       "title": "Lead Info",
@@ -75571,6 +76644,14 @@
     "TestEventExampleExample": {
       "title": "Example",
       "type": "object"
+    },
+    "UpdateMonitorFields": {
+      "title": "Fields",
+      "type": [
+        "null",
+        "object"
+      ],
+      "description": "Atlas only: replace typed output fields, or send {} for written updates. The next check establishes a fresh baseline."
     },
     "UpdateMonitorMetadata": {
       "title": "Metadata",
