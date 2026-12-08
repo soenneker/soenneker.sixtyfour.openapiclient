@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Sixtyfour.OpenApiClient.Models
 {
     /// <summary>
-    /// With activity access: arguments, result and reasoning, or a storage_ref for a large payload.
+    /// With activity access: arguments, result and reasoning. All three are null for a large payload; read it from the event payload endpoint.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AgentEventPayloadComposed : IAdditionalDataHolder, IParsable
@@ -62,7 +62,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public string Result { get => _explicitNullValueResult; set { _explicitNullValueResult = value; AdditionalData?.Remove("result"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("result"); else _explicitNullProperties?.Remove("result"); } }
         private string _explicitNullValueResult = default!;
 #endif
-        /// <summary>When present, fetch the full payload from GET /v1/atlas/investigations/{investigation_id}/events/{event_id}/payload using the event&apos;s id. Treat this reference as opaque.</summary>
+        /// <summary>Deprecated. When `args`, `result` and `thinking` are all null, read the full payload from GET /v1/atlas/investigations/{investigation_id}/events/{event_id}/payload using the event&apos;s id.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Sixtyfour.OpenApiClient.Models.AgentEventPayloadStorageRefProperty? StorageRef { get => _explicitNullValueStorageRef; set { _explicitNullValueStorageRef = value; AdditionalData?.Remove("storage_ref"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("storage_ref"); else _explicitNullProperties?.Remove("storage_ref"); } }

@@ -8,8 +8,9 @@ using System;
 namespace Soenneker.Sixtyfour.OpenApiClient.Models
 {
     /// <summary>
-    /// When present, fetch the full payload from GET /v1/atlas/investigations/{investigation_id}/events/{event_id}/payload using the event&apos;s id. Treat this reference as opaque.
+    /// Deprecated. When `args`, `result` and `thinking` are all null, read the full payload from GET /v1/atlas/investigations/{investigation_id}/events/{event_id}/payload using the event&apos;s id.
     /// </summary>
+    [Obsolete("")]
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AgentEventPayloadStorageRefProperty : IAdditionalDataHolder, IParsable
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {

@@ -18115,14 +18115,14 @@
         }
       }
     },
-    "/v1/people/age-verification": {
+    "/v1/verify": {
       "post": {
         "tags": [
           "Intelligence"
         ],
-        "summary": "Verify Age",
-        "description": "Finds a person\u0027s date of birth and age, with the evidence and sources behind them.",
-        "operationId": "VerifyAgeV1PeopleAgeVerificationPost",
+        "summary": "Verify a Business",
+        "description": "Checks the facts you send about a business against public sources and finds the new facts you ask for, with the sources behind every answer.",
+        "operationId": "VerifyV1VerifyPost",
         "parameters": [
           {
             "name": "Idempotency-Key",
@@ -18144,13 +18144,25 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/AgeVerificationRequest"
+                "$ref": "#/components/schemas/VerifyRequest"
               },
               "example": {
-                "person": {
-                  "name": "Vitalik Buterin",
-                  "company": "Ethereum Foundation"
-                }
+                "data": {
+                  "business_name": "Kowalski Transport Sp. z o.o.",
+                  "vat_number": "PL3011701699",
+                  "country_code": "PL"
+                },
+                "verify": [
+                  "business_name",
+                  "vat_number"
+                ],
+                "find": {
+                  "registration_number": {
+                    "description": "Number in the national business register",
+                    "type": "str"
+                  }
+                },
+                "custom_id": "case-8812"
               }
             }
           },
@@ -18189,13 +18201,7 @@
                   "status": "running",
                   "created_at": "2026-11-13T10:00:00Z",
                   "next_poll_after": 5,
-                  "operation": "verify-age.run",
-                  "counts": {
-                    "total": 1,
-                    "succeeded": 0,
-                    "failed": 0,
-                    "pending": 1
-                  },
+                  "operation": "verify.run",
                   "charge_credits": 0.0
                 }
               }
@@ -18320,30 +18326,69 @@
                   "status": "succeeded",
                   "created_at": "2026-11-13T10:00:00Z",
                   "next_poll_after": null,
-                  "operation": "verify-age.run",
+                  "operation": "verify.run",
                   "counts": {
                     "total": 1,
                     "succeeded": 1,
                     "failed": 0,
                     "pending": 0
                   },
-                  "charge_credits": 0.1,
+                  "charge_credits": 50,
                   "result": {
-                    "date_of_birth": {
-                      "day": 31,
-                      "month": 1,
-                      "year": 1994,
-                      "confidence": 96
-                    },
-                    "age": {
-                      "value": 32,
-                      "as_of": "2026-11-13",
-                      "confidence": 96
-                    },
-                    "evidence": "Born 31 January 1994.",
-                    "sources": [
-                      "https://example.com/bio"
-                    ]
+                    "custom_id": "case-8812",
+                    "structured_data": {
+                      "business_name": {
+                        "value": "Kowalski Transport sp\u00F3\u0142ka z ograniczon\u0105 odpowiedzialno\u015Bci\u0105",
+                        "claimed": "Kowalski Transport Sp. z o.o.",
+                        "verified": true,
+                        "coverage": "found",
+                        "reasoning": "The national register lists the company under this name.",
+                        "sources": [
+                          {
+                            "url": "https://ekrs.ms.gov.pl/",
+                            "type": "other",
+                            "name": "ekrs.ms.gov.pl",
+                            "excerpt": null
+                          }
+                        ],
+                        "confidence": 95,
+                        "as_of": null
+                      },
+                      "vat_number": {
+                        "value": "PL3011701699",
+                        "claimed": "PL3011701699",
+                        "verified": true,
+                        "coverage": "found",
+                        "reasoning": "The register lists this VAT number for the company.",
+                        "sources": [
+                          {
+                            "url": "https://ekrs.ms.gov.pl/",
+                            "type": "other",
+                            "name": "ekrs.ms.gov.pl",
+                            "excerpt": null
+                          }
+                        ],
+                        "confidence": 97,
+                        "as_of": null
+                      },
+                      "registration_number": {
+                        "value": "0000123456",
+                        "claimed": null,
+                        "verified": null,
+                        "coverage": "found",
+                        "reasoning": "The register entry shows this KRS number.",
+                        "sources": [
+                          {
+                            "url": "https://ekrs.ms.gov.pl/",
+                            "type": "other",
+                            "name": "ekrs.ms.gov.pl",
+                            "excerpt": null
+                          }
+                        ],
+                        "confidence": 92,
+                        "as_of": null
+                      }
+                    }
                   }
                 }
               }
@@ -34139,7 +34184,7 @@
           "Atlas"
         ],
         "summary": "Agent event stream",
-        "description": "The agents\u0027 sessions and turn summaries, oldest first.\n\nWith activity access, also includes tool events; when an event\u0027s \u0060payload.storage_ref\u0060 is present, read its full\npayload from \u0060GET \u2026/events/{event_id}/payload\u0060. For a live feed, use \u0060GET \u2026/events/stream\u0060.\nOmit \u0060before\u0060 to page forward from the start. Use \u0060before=latest\u0060 to page backward; each window is oldest first.",
+        "description": "The agents\u0027 sessions and turn summaries, oldest first.\n\nWith activity access, also includes tool events; when an event\u0027s \u0060payload.args\u0060, \u0060payload.result\u0060 and\n\u0060payload.thinking\u0060 are all null, read its full payload from \u0060GET \u2026/events/{event_id}/payload\u0060. For a live feed, use \u0060GET \u2026/events/stream\u0060.\nOmit \u0060before\u0060 to page forward from the start. Use \u0060before=latest\u0060 to page backward; each window is oldest first.",
         "operationId": "GetEventsV1AtlasInvestigationsInvestigationIdEventsGet",
         "parameters": [
           {
@@ -34346,7 +34391,7 @@
           "Atlas"
         ],
         "summary": "Full agent event I/O",
-        "description": "One event\u0027s full arguments, result and reasoning. Use the event\u0027s \u0060id\u0060 from \u0060GET \u2026/events\u0060\nwhen \u0060payload.storage_ref\u0060 is present. Requires activity access to the investigation.",
+        "description": "One event\u0027s full arguments, result and reasoning. Use the event\u0027s \u0060id\u0060 from \u0060GET \u2026/events\u0060\nwhen its \u0060payload.args\u0060, \u0060payload.result\u0060 and \u0060payload.thinking\u0060 are all null. Requires activity access to the investigation.",
         "operationId": "GetEventPayloadV1AtlasInvestigationsInvestigationIdEventsEventIdPayloadGet",
         "parameters": [
           {
@@ -35225,251 +35270,6 @@
           }
         },
         "security": []
-      }
-    },
-    "/verify-age": {
-      "post": {
-        "tags": [
-          "Intelligence"
-        ],
-        "summary": "Age Verification",
-        "description": "Start an age verification for a person. Returns a task_id to poll \u0060GET /verify-age/{task_id}\u0060.",
-        "operationId": "VerifyAgeVerifyAgePost",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/VerifyAgeRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AsyncJobStartResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid request.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/VerifyAgeVerifyAgePost400Response"
-                },
-                "example": {
-                  "detail": "Invalid request body",
-                  "code": "bad_request",
-                  "correlation_id": "enrich_3f8b2c1e-9d4a-4c1b-8e2f-6a7b5c4d3e21",
-                  "feedback": "Problem with this response? POST /feedback with comment and operation; include correlation_id in your comment."
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Missing or invalid API key.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/VerifyAgeVerifyAgePost401Response"
-                },
-                "example": {
-                  "detail": "Invalid API key",
-                  "code": "unauthenticated",
-                  "correlation_id": "enrich_3f8b2c1e-9d4a-4c1b-8e2f-6a7b5c4d3e21",
-                  "feedback": "Problem with this response? POST /feedback with comment and operation; include correlation_id in your comment."
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Organization access is locked.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/VerifyAgeVerifyAgePost403Response"
-                },
-                "example": {
-                  "detail": "This organization no longer has access to Sixtyfour. Contact your representative at Sixtyfour.",
-                  "code": "forbidden",
-                  "correlation_id": "enrich_3f8b2c1e-9d4a-4c1b-8e2f-6a7b5c4d3e21",
-                  "feedback": "Problem with this response? POST /feedback with comment and operation; include correlation_id in your comment."
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Request body failed validation.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HttpValidationError"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Unexpected server error. Retry with backoff.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/VerifyAgeVerifyAgePost500Response"
-                },
-                "example": {
-                  "detail": "Internal server error",
-                  "code": "internal_error",
-                  "correlation_id": "enrich_3f8b2c1e-9d4a-4c1b-8e2f-6a7b5c4d3e21",
-                  "feedback": "Problem with this response? POST /feedback with comment and operation; include correlation_id in your comment."
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Temporarily unavailable. Nothing was charged; retry after the \u0060Retry-After\u0060 header.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/VerifyAgeVerifyAgePost503Response"
-                },
-                "example": {
-                  "detail": "Could not verify the API key right now. Retry shortly.",
-                  "code": "unavailable",
-                  "correlation_id": "enrich_3f8b2c1e-9d4a-4c1b-8e2f-6a7b5c4d3e21",
-                  "feedback": "Problem with this response? POST /feedback with comment and operation; include correlation_id in your comment."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/verify-age/{taskId}": {
-      "get": {
-        "tags": [
-          "Intelligence"
-        ],
-        "summary": "Age Verification Status",
-        "description": "Poll an age verification job. Returns \u0060{task_id, status}\u0060 while running or in a\nterminal non-completed state, and the age/DOB envelope once completed.",
-        "operationId": "VerifyAgeStatusVerifyAgeTaskIdGet",
-        "parameters": [
-          {
-            "name": "taskId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "title": "Task Id",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AgeVerificationStatus"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid request.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/VerifyAgeStatusVerifyAgeTaskIdGet400Response"
-                },
-                "example": {
-                  "detail": "Invalid request body",
-                  "code": "bad_request",
-                  "correlation_id": "enrich_3f8b2c1e-9d4a-4c1b-8e2f-6a7b5c4d3e21",
-                  "feedback": "Problem with this response? POST /feedback with comment and operation; include correlation_id in your comment."
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Missing or invalid API key.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/VerifyAgeStatusVerifyAgeTaskIdGet401Response"
-                },
-                "example": {
-                  "detail": "Invalid API key",
-                  "code": "unauthenticated",
-                  "correlation_id": "enrich_3f8b2c1e-9d4a-4c1b-8e2f-6a7b5c4d3e21",
-                  "feedback": "Problem with this response? POST /feedback with comment and operation; include correlation_id in your comment."
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Organization access is locked.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/VerifyAgeStatusVerifyAgeTaskIdGet403Response"
-                },
-                "example": {
-                  "detail": "This organization no longer has access to Sixtyfour. Contact your representative at Sixtyfour.",
-                  "code": "forbidden",
-                  "correlation_id": "enrich_3f8b2c1e-9d4a-4c1b-8e2f-6a7b5c4d3e21",
-                  "feedback": "Problem with this response? POST /feedback with comment and operation; include correlation_id in your comment."
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Request body failed validation.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HttpValidationError"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Unexpected server error. Retry with backoff.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/VerifyAgeStatusVerifyAgeTaskIdGet500Response"
-                },
-                "example": {
-                  "detail": "Internal server error",
-                  "code": "internal_error",
-                  "correlation_id": "enrich_3f8b2c1e-9d4a-4c1b-8e2f-6a7b5c4d3e21",
-                  "feedback": "Problem with this response? POST /feedback with comment and operation; include correlation_id in your comment."
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Temporarily unavailable. Nothing was charged; retry after the \u0060Retry-After\u0060 header.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/VerifyAgeStatusVerifyAgeTaskIdGet503Response"
-                },
-                "example": {
-                  "detail": "Could not verify the API key right now. Retry shortly.",
-                  "code": "unavailable",
-                  "correlation_id": "enrich_3f8b2c1e-9d4a-4c1b-8e2f-6a7b5c4d3e21",
-                  "feedback": "Problem with this response? POST /feedback with comment and operation; include correlation_id in your comment."
-                }
-              }
-            }
-          }
-        }
       }
     },
     "/verify-email": {
@@ -37894,77 +37694,6 @@
         },
         "additionalProperties": false
       },
-      "AgeVerificationRequest": {
-        "examples": [
-          {
-            "person": {
-              "company": "Ethereum Foundation",
-              "name": "Vitalik Buterin"
-            }
-          }
-        ],
-        "title": "AgeVerificationRequest",
-        "required": [
-          "person"
-        ],
-        "type": "object",
-        "properties": {
-          "person": {
-            "$ref": "#/components/schemas/AgeVerificationRequestPersonProperty"
-          },
-          "wait_seconds": {
-            "title": "Wait Seconds",
-            "maximum": 20.0,
-            "minimum": 0.0,
-            "type": "integer",
-            "description": "Seconds to wait for the Job to finish. Default: 5. Range: 0 to 20.",
-            "default": 5
-          }
-        },
-        "additionalProperties": false
-      },
-      "AgeVerificationStatus": {
-        "title": "AgeVerificationStatus",
-        "required": [
-          "task_id",
-          "status"
-        ],
-        "type": "object",
-        "properties": {
-          "task_id": {
-            "title": "Task Id",
-            "type": "string"
-          },
-          "status": {
-            "$ref": "#/components/schemas/AgeVerificationStatusStatus"
-          },
-          "date_of_birth": {
-            "$ref": "#/components/schemas/AgeVerificationStatusDateOfBirth"
-          },
-          "age": {
-            "$ref": "#/components/schemas/AgeVerificationStatusAge"
-          },
-          "evidence": {
-            "title": "Evidence",
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Completed jobs only: how the date of birth was established."
-          },
-          "sources": {
-            "title": "Sources",
-            "type": [
-              "null",
-              "array"
-            ],
-            "items": {
-              "type": "string"
-            },
-            "description": "Completed jobs only: URLs of the sources used."
-          }
-        }
-      },
       "AgentEvent": {
         "title": "AgentEvent",
         "required": [
@@ -38304,28 +38033,6 @@
           }
         },
         "description": "Response for checking agentic search status."
-      },
-      "AsyncJobStartResponse": {
-        "title": "AsyncJobStartResponse",
-        "required": [
-          "task_id",
-          "status"
-        ],
-        "type": "object",
-        "properties": {
-          "task_id": {
-            "title": "Task Id",
-            "type": "string",
-            "description": "Async job ID. Poll GET /job-status/{task_id} for status and results."
-          },
-          "status": {
-            "$ref": "#/components/schemas/RunningStatus"
-          }
-        },
-        "example": {
-          "status": "RUNNING",
-          "task_id": "job_123"
-        }
       },
       "AtlasAccess": {
         "title": "AtlasAccess",
@@ -39976,7 +39683,7 @@
             "description": "Async job ID. Poll GET /job-status/{task_id} for status and results."
           },
           "status": {
-            "$ref": "#/components/schemas/CompanyAsyncJobStartResponseStatus"
+            "$ref": "#/components/schemas/RunningStatus"
           },
           "unrecognized_fields": {
             "title": "Unrecognized Fields",
@@ -41234,7 +40941,9 @@
       "DownloadSignedUrlResponse": {
         "title": "DownloadSignedUrlResponse",
         "required": [
-          "url"
+          "url",
+          "bucket",
+          "path"
         ],
         "type": "object",
         "properties": {
@@ -41242,6 +40951,18 @@
             "title": "Url",
             "type": "string",
             "description": "Signed download URL. A CSV comes back with formula-like cells escaped for spreadsheets; append \u0060?spreadsheet_safe=false\u0060 to get the file exactly as stored."
+          },
+          "bucket": {
+            "title": "Bucket",
+            "type": "string",
+            "description": "Deprecated. Use \u0060url\u0060 instead.",
+            "deprecated": true
+          },
+          "path": {
+            "title": "Path",
+            "type": "string",
+            "description": "Deprecated. Use \u0060url\u0060 instead.",
+            "deprecated": true
           }
         },
         "description": "Response for result download endpoint."
@@ -44292,6 +44013,7 @@
           "workflows.run",
           "qa-agent.run",
           "verify-age.run",
+          "verify.run",
           "people.linkedin-enrichment"
         ],
         "type": "string",
@@ -44342,6 +44064,10 @@
             {
               "value": "verify-age.run",
               "name": "VerifyAgeRun"
+            },
+            {
+              "value": "verify.run",
+              "name": "VerifyRun"
             },
             {
               "value": "people.linkedin-enrichment",
@@ -50988,18 +50714,6 @@
           ]
         }
       },
-      "VerifyAgeRequest": {
-        "title": "VerifyAgeRequest",
-        "required": [
-          "subject"
-        ],
-        "type": "object",
-        "properties": {
-          "subject": {
-            "$ref": "#/components/schemas/VerifyAgeRequestSubjectProperty"
-          }
-        }
-      },
       "VerifyEmailRequest": {
         "examples": [
           {
@@ -51048,6 +50762,82 @@
             "description": "0-100; higher is more likely to be delivered."
           }
         }
+      },
+      "VerifyRequest": {
+        "examples": [
+          {
+            "custom_id": "case-8812",
+            "data": {
+              "business_name": "Kowalski Transport Sp. z o.o.",
+              "country_code": "PL",
+              "vat_number": "PL3011701699"
+            },
+            "find": {
+              "registration_number": {
+                "description": "Number in the national business register",
+                "type": "str"
+              }
+            },
+            "verify": [
+              "business_name",
+              "vat_number"
+            ]
+          }
+        ],
+        "title": "VerifyRequest",
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/VerifyRequestDataProperty"
+          },
+          "verify": {
+            "title": "Verify",
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "maxLength": 100000,
+              "type": "string"
+            },
+            "description": "Names of the fields in data to check. Omit to check every field in data."
+          },
+          "find": {
+            "$ref": "#/components/schemas/VerifyRequestFindProperty"
+          },
+          "custom_id": {
+            "title": "Custom Id",
+            "maxLength": 200,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Your own ID for this record, returned unchanged and never researched."
+          },
+          "wait_seconds": {
+            "title": "Wait Seconds",
+            "maximum": 20.0,
+            "minimum": 0.0,
+            "type": "integer",
+            "description": "Seconds to wait for the Job to finish. Default: 5. Range: 0 to 20.",
+            "default": 5
+          },
+          "webhook_url": {
+            "title": "Webhook Url",
+            "maxLength": 2048,
+            "minLength": 1,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "HTTPS URL to notify when the Job finishes. Omit to use polling.",
+            "x-client-original-format": "uri"
+          }
+        },
+        "additionalProperties": false
       },
       "Workflow": {
         "examples": [
@@ -51573,7 +51363,8 @@
           "storage_bucket": {
             "title": "Storage Bucket",
             "type": "string",
-            "description": "Storage bucket containing the file."
+            "description": "Deprecated. Use \u0060download_url\u0060 instead.",
+            "deprecated": true
           },
           "file_size": {
             "title": "File Size",
@@ -52237,106 +52028,6 @@
           }
         ]
       },
-      "AgeVerificationStatusDateOfBirth": {
-        "title": "DateOfBirth",
-        "required": [
-          "day",
-          "month",
-          "year",
-          "confidence"
-        ],
-        "type": [
-          "object",
-          "null"
-        ],
-        "properties": {
-          "day": {
-            "title": "Day",
-            "type": [
-              "null",
-              "integer"
-            ],
-            "description": "Day of the month, or null when not found."
-          },
-          "month": {
-            "title": "Month",
-            "type": [
-              "null",
-              "integer"
-            ],
-            "description": "Month (1-12), or null when not found."
-          },
-          "year": {
-            "title": "Year",
-            "type": [
-              "null",
-              "integer"
-            ],
-            "description": "Year, or null when not found. Day and month are null whenever the year is."
-          },
-          "confidence": {
-            "title": "Confidence",
-            "type": "integer",
-            "description": "Confidence in the date, from 0 to 100: the lowest of the found parts\u0027 confidences. 0 when none was found."
-          }
-        },
-        "description": "Completed jobs only.",
-        "x-client-original-nullable-union": {
-          "anyOf": [
-            {
-              "$ref": "#/components/schemas/DateOfBirth"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Completed jobs only."
-        }
-      },
-      "AgeVerificationStatusAge": {
-        "title": "Age",
-        "required": [
-          "value",
-          "as_of",
-          "confidence"
-        ],
-        "type": [
-          "object",
-          "null"
-        ],
-        "properties": {
-          "value": {
-            "title": "Value",
-            "type": [
-              "null",
-              "integer"
-            ],
-            "description": "Age in years, or null when not found."
-          },
-          "as_of": {
-            "title": "As Of",
-            "type": "string",
-            "description": "The date the age is given for (YYYY-MM-DD): the day you read the result."
-          },
-          "confidence": {
-            "title": "Confidence",
-            "type": "integer",
-            "description": "Confidence in the age, from 0 to 100."
-          }
-        },
-        "description": "Completed jobs only.",
-        "x-client-original-nullable-union": {
-          "anyOf": [
-            {
-              "$ref": "#/components/schemas/Age"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Completed jobs only."
-        }
-      },
       "AgentEventPayloadComposed": {
         "title": "AgentEventPayload",
         "type": [
@@ -52373,7 +52064,7 @@
             "$ref": "#/components/schemas/AgentEventPayloadStorageRefProperty"
           }
         },
-        "description": "With activity access: arguments, result and reasoning, or a storage_ref for a large payload.",
+        "description": "With activity access: arguments, result and reasoning. All three are null for a large payload; read it from the event payload endpoint.",
         "x-client-original-nullable-union": {
           "anyOf": [
             {
@@ -52383,7 +52074,7 @@
               "type": "null"
             }
           ],
-          "description": "With activity access: arguments, result and reasoning, or a storage_ref for a large payload."
+          "description": "With activity access: arguments, result and reasoning. All three are null for a large payload; read it from the event payload endpoint."
         }
       },
       "AgentSessionCostCents": {
@@ -67458,206 +67149,6 @@
           }
         }
       },
-      "VerifyAgeVerifyAgePost400Response": {
-        "type": "object",
-        "properties": {
-          "detail": {
-            "type": "string"
-          },
-          "feedback": {
-            "type": "string",
-            "description": "How to report a problem with this response."
-          },
-          "code": {
-            "type": "string",
-            "description": "Stable error code, for programs."
-          },
-          "correlation_id": {
-            "type": "string",
-            "description": "This request\u0027s ID, also in \u0060X-Correlation-ID\u0060. Quote it to support."
-          }
-        }
-      },
-      "VerifyAgeVerifyAgePost401Response": {
-        "type": "object",
-        "properties": {
-          "detail": {
-            "type": "string"
-          },
-          "feedback": {
-            "type": "string",
-            "description": "How to report a problem with this response."
-          },
-          "code": {
-            "type": "string",
-            "description": "Stable error code, for programs."
-          },
-          "correlation_id": {
-            "type": "string",
-            "description": "This request\u0027s ID, also in \u0060X-Correlation-ID\u0060. Quote it to support."
-          }
-        }
-      },
-      "VerifyAgeVerifyAgePost403Response": {
-        "type": "object",
-        "properties": {
-          "detail": {
-            "type": "string"
-          },
-          "feedback": {
-            "type": "string",
-            "description": "How to report a problem with this response."
-          },
-          "code": {
-            "type": "string",
-            "description": "Stable error code, for programs."
-          },
-          "correlation_id": {
-            "type": "string",
-            "description": "This request\u0027s ID, also in \u0060X-Correlation-ID\u0060. Quote it to support."
-          }
-        }
-      },
-      "VerifyAgeVerifyAgePost500Response": {
-        "type": "object",
-        "properties": {
-          "detail": {
-            "type": "string"
-          },
-          "feedback": {
-            "type": "string",
-            "description": "How to report a problem with this response."
-          },
-          "code": {
-            "type": "string",
-            "description": "Stable error code, for programs."
-          },
-          "correlation_id": {
-            "type": "string",
-            "description": "This request\u0027s ID, also in \u0060X-Correlation-ID\u0060. Quote it to support."
-          }
-        }
-      },
-      "VerifyAgeVerifyAgePost503Response": {
-        "type": "object",
-        "properties": {
-          "detail": {
-            "type": "string"
-          },
-          "feedback": {
-            "type": "string",
-            "description": "How to report a problem with this response."
-          },
-          "code": {
-            "type": "string",
-            "description": "Stable error code, for programs."
-          },
-          "correlation_id": {
-            "type": "string",
-            "description": "This request\u0027s ID, also in \u0060X-Correlation-ID\u0060. Quote it to support."
-          }
-        }
-      },
-      "VerifyAgeStatusVerifyAgeTaskIdGet400Response": {
-        "type": "object",
-        "properties": {
-          "detail": {
-            "type": "string"
-          },
-          "feedback": {
-            "type": "string",
-            "description": "How to report a problem with this response."
-          },
-          "code": {
-            "type": "string",
-            "description": "Stable error code, for programs."
-          },
-          "correlation_id": {
-            "type": "string",
-            "description": "This request\u0027s ID, also in \u0060X-Correlation-ID\u0060. Quote it to support."
-          }
-        }
-      },
-      "VerifyAgeStatusVerifyAgeTaskIdGet401Response": {
-        "type": "object",
-        "properties": {
-          "detail": {
-            "type": "string"
-          },
-          "feedback": {
-            "type": "string",
-            "description": "How to report a problem with this response."
-          },
-          "code": {
-            "type": "string",
-            "description": "Stable error code, for programs."
-          },
-          "correlation_id": {
-            "type": "string",
-            "description": "This request\u0027s ID, also in \u0060X-Correlation-ID\u0060. Quote it to support."
-          }
-        }
-      },
-      "VerifyAgeStatusVerifyAgeTaskIdGet403Response": {
-        "type": "object",
-        "properties": {
-          "detail": {
-            "type": "string"
-          },
-          "feedback": {
-            "type": "string",
-            "description": "How to report a problem with this response."
-          },
-          "code": {
-            "type": "string",
-            "description": "Stable error code, for programs."
-          },
-          "correlation_id": {
-            "type": "string",
-            "description": "This request\u0027s ID, also in \u0060X-Correlation-ID\u0060. Quote it to support."
-          }
-        }
-      },
-      "VerifyAgeStatusVerifyAgeTaskIdGet500Response": {
-        "type": "object",
-        "properties": {
-          "detail": {
-            "type": "string"
-          },
-          "feedback": {
-            "type": "string",
-            "description": "How to report a problem with this response."
-          },
-          "code": {
-            "type": "string",
-            "description": "Stable error code, for programs."
-          },
-          "correlation_id": {
-            "type": "string",
-            "description": "This request\u0027s ID, also in \u0060X-Correlation-ID\u0060. Quote it to support."
-          }
-        }
-      },
-      "VerifyAgeStatusVerifyAgeTaskIdGet503Response": {
-        "type": "object",
-        "properties": {
-          "detail": {
-            "type": "string"
-          },
-          "feedback": {
-            "type": "string",
-            "description": "How to report a problem with this response."
-          },
-          "code": {
-            "type": "string",
-            "description": "Stable error code, for programs."
-          },
-          "correlation_id": {
-            "type": "string",
-            "description": "This request\u0027s ID, also in \u0060X-Correlation-ID\u0060. Quote it to support."
-          }
-        }
-      },
       "VerifyEmailVerifyEmailPost400Response": {
         "type": "object",
         "properties": {
@@ -69582,12 +69073,6 @@
       "AddMonitorRowsRowsItemProperty": {
         "type": "object"
       },
-      "AgeVerificationRequestPersonProperty": {
-        "title": "Person",
-        "minProperties": 1,
-        "type": "object",
-        "description": "The person to verify. Send what you know, such as \u0060name\u0060, \u0060company\u0060, \u0060linkedin\u0060, \u0060email\u0060 or \u0060location\u0060. More detail gives a better answer."
-      },
       "AgentEventDetailProperty": {
         "title": "Detail",
         "type": [
@@ -69602,7 +69087,8 @@
           "object"
         ],
         "additionalProperties": {},
-        "description": "When present, fetch the full payload from GET /v1/atlas/investigations/{investigation_id}/events/{event_id}/payload using the event\u0027s id. Treat this reference as opaque."
+        "description": "Deprecated. When \u0060args\u0060, \u0060result\u0060 and \u0060thinking\u0060 are all null, read the full payload from GET /v1/atlas/investigations/{investigation_id}/events/{event_id}/payload using the event\u0027s id.",
+        "deprecated": true
       },
       "AgentSessionSpendAccessProperty": {
         "title": "Spend Access",
@@ -70448,10 +69934,19 @@
         "type": "object",
         "description": "The person to look up: any combination of \u0060name\u0060, \u0060email\u0060, \u0060company\u0060, \u0060linkedin\u0060 and other known details."
       },
-      "VerifyAgeRequestSubjectProperty": {
-        "title": "Subject",
+      "VerifyRequestDataProperty": {
+        "propertyNames": {
+          "maxLength": 100000
+        },
+        "title": "Data",
+        "minProperties": 1,
         "type": "object",
-        "description": "The person to verify. Any identifiers you have (name, company, linkedin, email, location, etc.); more is better."
+        "description": "Everything you know about the business. All of it helps find the right one. Fields named as personal ID numbers, bank accounts or passwords, text that labels one (\u0022SSN 123456789\u0022), and US Social Security numbers or IBANs written anywhere are removed before research and never stored."
+      },
+      "VerifyRequestFindProperty": {
+        "title": "Find",
+        "type": "object",
+        "description": "New fields to find. Map each name to a prompt or a typed field definition, as in Company Intelligence."
       },
       "WorkflowBlockSpecsSchemaProperty": {
         "title": "Specs Schema",
@@ -70604,67 +70099,6 @@
       },
       "TeamConnectionsActionsPropertyAdditionalProperties": {
         "type": "object"
-      },
-      "AgeVerificationStatusStatus": {
-        "title": "Status",
-        "enum": [
-          "running",
-          "completed",
-          "failed",
-          "cancelled",
-          "terminated",
-          "timed_out"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "AgeVerificationStatusStatus",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "running",
-              "name": "Running"
-            },
-            {
-              "value": "completed",
-              "name": "Completed"
-            },
-            {
-              "value": "failed",
-              "name": "Failed"
-            },
-            {
-              "value": "cancelled",
-              "name": "Cancelled"
-            },
-            {
-              "value": "terminated",
-              "name": "Terminated"
-            },
-            {
-              "value": "timed_out",
-              "name": "TimedOut"
-            }
-          ]
-        }
-      },
-      "RunningStatus": {
-        "title": "Status",
-        "enum": [
-          "RUNNING"
-        ],
-        "type": "string",
-        "description": "Initial job status.",
-        "x-client-original-const": "RUNNING",
-        "x-ms-enum": {
-          "name": "RunningStatus",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "RUNNING",
-              "name": "Running"
-            }
-          ]
-        }
       },
       "AtlasEngineOptionEngine": {
         "title": "Engine",
@@ -70877,7 +70311,7 @@
           ]
         }
       },
-      "CompanyAsyncJobStartResponseStatus": {
+      "RunningStatus": {
         "title": "Status",
         "enum": [
           "RUNNING"
@@ -70886,7 +70320,7 @@
         "description": "Initial job status.",
         "x-client-original-const": "RUNNING",
         "x-ms-enum": {
-          "name": "CompanyAsyncJobStartResponseStatus",
+          "name": "RunningStatus",
           "modelAsString": false,
           "values": [
             {
@@ -74466,35 +73900,6 @@
     }
   ],
   "x-client-unused-schemas": {
-    "Age": {
-      "title": "Age",
-      "required": [
-        "value",
-        "as_of",
-        "confidence"
-      ],
-      "type": "object",
-      "properties": {
-        "value": {
-          "title": "Value",
-          "type": [
-            "null",
-            "integer"
-          ],
-          "description": "Age in years, or null when not found."
-        },
-        "as_of": {
-          "title": "As Of",
-          "type": "string",
-          "description": "The date the age is given for (YYYY-MM-DD): the day you read the result."
-        },
-        "confidence": {
-          "title": "Confidence",
-          "type": "integer",
-          "description": "Confidence in the age, from 0 to 100."
-        }
-      }
-    },
     "AtlasMonitorSource": {
       "title": "AtlasMonitorSource",
       "type": "object",
@@ -74546,47 +73951,6 @@
         }
       },
       "additionalProperties": false
-    },
-    "DateOfBirth": {
-      "title": "DateOfBirth",
-      "required": [
-        "day",
-        "month",
-        "year",
-        "confidence"
-      ],
-      "type": "object",
-      "properties": {
-        "day": {
-          "title": "Day",
-          "type": [
-            "null",
-            "integer"
-          ],
-          "description": "Day of the month, or null when not found."
-        },
-        "month": {
-          "title": "Month",
-          "type": [
-            "null",
-            "integer"
-          ],
-          "description": "Month (1-12), or null when not found."
-        },
-        "year": {
-          "title": "Year",
-          "type": [
-            "null",
-            "integer"
-          ],
-          "description": "Year, or null when not found. Day and month are null whenever the year is."
-        },
-        "confidence": {
-          "title": "Confidence",
-          "type": "integer",
-          "description": "Confidence in the date, from 0 to 100: the lowest of the found parts\u0027 confidences. 0 when none was found."
-        }
-      }
     },
     "FeedbackSource": {
       "title": "FeedbackSource",
@@ -75830,12 +75194,6 @@
     "AddMonitorRowsRowsItem": {
       "type": "object"
     },
-    "AgeVerificationRequestPerson": {
-      "title": "Person",
-      "minProperties": 1,
-      "type": "object",
-      "description": "The person to verify. Send what you know, such as \u0060name\u0060, \u0060company\u0060, \u0060linkedin\u0060, \u0060email\u0060 or \u0060location\u0060. More detail gives a better answer."
-    },
     "AgentEventDetail": {
       "title": "Detail",
       "type": [
@@ -75850,7 +75208,8 @@
         "object"
       ],
       "additionalProperties": {},
-      "description": "When present, fetch the full payload from GET /v1/atlas/investigations/{investigation_id}/events/{event_id}/payload using the event\u0027s id. Treat this reference as opaque."
+      "description": "Deprecated. When \u0060args\u0060, \u0060result\u0060 and \u0060thinking\u0060 are all null, read the full payload from GET /v1/atlas/investigations/{investigation_id}/events/{event_id}/payload using the event\u0027s id.",
+      "deprecated": true
     },
     "AgentSessionSpendAccess": {
       "title": "Spend Access",
@@ -76705,10 +76064,19 @@
       "type": "object",
       "description": "The person to look up: any combination of \u0060name\u0060, \u0060email\u0060, \u0060company\u0060, \u0060linkedin\u0060 and other known details."
     },
-    "VerifyAgeRequestSubject": {
-      "title": "Subject",
+    "VerifyRequestData": {
+      "propertyNames": {
+        "maxLength": 100000
+      },
+      "title": "Data",
+      "minProperties": 1,
       "type": "object",
-      "description": "The person to verify. Any identifiers you have (name, company, linkedin, email, location, etc.); more is better."
+      "description": "Everything you know about the business. All of it helps find the right one. Fields named as personal ID numbers, bank accounts or passwords, text that labels one (\u0022SSN 123456789\u0022), and US Social Security numbers or IBANs written anywhere are removed before research and never stored."
+    },
+    "VerifyRequestFind": {
+      "title": "Find",
+      "type": "object",
+      "description": "New fields to find. Map each name to a prompt or a typed field definition, as in Company Intelligence."
     },
     "WorkflowBlockSpecsSchema": {
       "title": "Specs Schema",

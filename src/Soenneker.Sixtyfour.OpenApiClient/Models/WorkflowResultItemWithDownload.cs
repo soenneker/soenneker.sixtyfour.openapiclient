@@ -116,7 +116,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <summary>Number of rows in the file.</summary>
         public int? RowCount { get => _explicitNullValueRowCount; set { _explicitNullValueRowCount = value; AdditionalData?.Remove("row_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("row_count"); else _explicitNullProperties?.Remove("row_count"); } }
         private int? _explicitNullValueRowCount = default!;
-        /// <summary>Storage bucket containing the file.</summary>
+        /// <summary>Deprecated. Use `download_url` instead.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? StorageBucket { get => _explicitNullValueStorageBucket; set { _explicitNullValueStorageBucket = value; AdditionalData?.Remove("storage_bucket"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("storage_bucket"); else _explicitNullProperties?.Remove("storage_bucket"); } }

@@ -53,7 +53,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.V1.Atlas.Investigations.Item.Events
         {
         }
         /// <summary>
-        /// The agents&apos; sessions and turn summaries, oldest first.With activity access, also includes tool events; when an event&apos;s `payload.storage_ref` is present, read its fullpayload from `GET …/events/{event_id}/payload`. For a live feed, use `GET …/events/stream`.Omit `before` to page forward from the start. Use `before=latest` to page backward; each window is oldest first.
+        /// The agents&apos; sessions and turn summaries, oldest first.With activity access, also includes tool events; when an event&apos;s `payload.args`, `payload.result` and`payload.thinking` are all null, read its full payload from `GET …/events/{event_id}/payload`. For a live feed, use `GET …/events/stream`.Omit `before` to page forward from the start. Use `before=latest` to page backward; each window is oldest first.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Sixtyfour.OpenApiClient.Models.AgentEventStreamPage"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -92,7 +92,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.V1.Atlas.Investigations.Item.Events
             return await RequestAdapter.SendAsync<global::Soenneker.Sixtyfour.OpenApiClient.Models.AgentEventStreamPage>(requestInfo, global::Soenneker.Sixtyfour.OpenApiClient.Models.AgentEventStreamPage.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The agents&apos; sessions and turn summaries, oldest first.With activity access, also includes tool events; when an event&apos;s `payload.storage_ref` is present, read its fullpayload from `GET …/events/{event_id}/payload`. For a live feed, use `GET …/events/stream`.Omit `before` to page forward from the start. Use `before=latest` to page backward; each window is oldest first.
+        /// The agents&apos; sessions and turn summaries, oldest first.With activity access, also includes tool events; when an event&apos;s `payload.args`, `payload.result` and`payload.thinking` are all null, read its full payload from `GET …/events/{event_id}/payload`. For a live feed, use `GET …/events/stream`.Omit `before` to page forward from the start. Use `before=latest` to page backward; each window is oldest first.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -120,7 +120,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.V1.Atlas.Investigations.Item.Events
             return new global::Soenneker.Sixtyfour.OpenApiClient.V1.Atlas.Investigations.Item.Events.EventsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// The agents&apos; sessions and turn summaries, oldest first.With activity access, also includes tool events; when an event&apos;s `payload.storage_ref` is present, read its fullpayload from `GET …/events/{event_id}/payload`. For a live feed, use `GET …/events/stream`.Omit `before` to page forward from the start. Use `before=latest` to page backward; each window is oldest first.
+        /// The agents&apos; sessions and turn summaries, oldest first.With activity access, also includes tool events; when an event&apos;s `payload.args`, `payload.result` and`payload.thinking` are all null, read its full payload from `GET …/events/{event_id}/payload`. For a live feed, use `GET …/events/stream`.Omit `before` to page forward from the start. Use `before=latest` to page backward; each window is oldest first.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class EventsRequestBuilderGetQueryParameters 

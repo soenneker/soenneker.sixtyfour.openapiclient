@@ -38,7 +38,6 @@ using Soenneker.Sixtyfour.OpenApiClient.Search;
 using Soenneker.Sixtyfour.OpenApiClient.Skills;
 using Soenneker.Sixtyfour.OpenApiClient.Templates;
 using Soenneker.Sixtyfour.OpenApiClient.V1;
-using Soenneker.Sixtyfour.OpenApiClient.VerifyAge;
 using Soenneker.Sixtyfour.OpenApiClient.VerifyEmail;
 using Soenneker.Sixtyfour.OpenApiClient.Webhooks;
 using Soenneker.Sixtyfour.OpenApiClient.Workflows;
@@ -213,11 +212,6 @@ namespace Soenneker.Sixtyfour.OpenApiClient
         public global::Soenneker.Sixtyfour.OpenApiClient.V1.V1RequestBuilder V1
         {
             get => new global::Soenneker.Sixtyfour.OpenApiClient.V1.V1RequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The verifyAge property</summary>
-        public global::Soenneker.Sixtyfour.OpenApiClient.VerifyAge.VerifyAgeRequestBuilder VerifyAge
-        {
-            get => new global::Soenneker.Sixtyfour.OpenApiClient.VerifyAge.VerifyAgeRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The verifyEmail property</summary>
         public global::Soenneker.Sixtyfour.OpenApiClient.VerifyEmail.VerifyEmailRequestBuilder VerifyEmail

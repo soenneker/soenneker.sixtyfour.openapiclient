@@ -34,7 +34,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.V1.Atlas.Investigations.Item.Events.
         {
         }
         /// <summary>
-        /// One event&apos;s full arguments, result and reasoning. Use the event&apos;s `id` from `GET …/events`when `payload.storage_ref` is present. Requires activity access to the investigation.
+        /// One event&apos;s full arguments, result and reasoning. Use the event&apos;s `id` from `GET …/events`when its `payload.args`, `payload.result` and `payload.thinking` are all null. Requires activity access to the investigation.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Sixtyfour.OpenApiClient.Models.AgentEventPayload"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -73,7 +73,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.V1.Atlas.Investigations.Item.Events.
             return await RequestAdapter.SendAsync<global::Soenneker.Sixtyfour.OpenApiClient.Models.AgentEventPayload>(requestInfo, global::Soenneker.Sixtyfour.OpenApiClient.Models.AgentEventPayload.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// One event&apos;s full arguments, result and reasoning. Use the event&apos;s `id` from `GET …/events`when `payload.storage_ref` is present. Requires activity access to the investigation.
+        /// One event&apos;s full arguments, result and reasoning. Use the event&apos;s `id` from `GET …/events`when its `payload.args`, `payload.result` and `payload.thinking` are all null. Requires activity access to the investigation.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
