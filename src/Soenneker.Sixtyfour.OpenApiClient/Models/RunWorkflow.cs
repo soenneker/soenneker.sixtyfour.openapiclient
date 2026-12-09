@@ -19,6 +19,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("input") is null) { _explicitNullValueInput = default!; _explicitNullProperties?.Remove("input"); }
             else if (parseNode.GetChildNode("input") is { } nullNodeInput && nullNodeInput.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Input = null;
+            if (parseNode.GetChildNode("lattice_ids") is null) { _explicitNullValueLatticeIds = default!; _explicitNullProperties?.Remove("lattice_ids"); }
+            else if (parseNode.GetChildNode("lattice_ids") is { } nullNodeLatticeIds && nullNodeLatticeIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LatticeIds = null;
             if (parseNode.GetChildNode("result_formats") is null) { _explicitNullValueResultFormats = default!; _explicitNullProperties?.Remove("result_formats"); }
             else if (parseNode.GetChildNode("result_formats") is { } nullNodeResultFormats && nullNodeResultFormats.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ResultFormats = null;
             if (parseNode.GetChildNode("revision") is null) { _explicitNullValueRevision = default!; _explicitNullProperties?.Remove("revision"); }
@@ -38,6 +40,16 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
 #else
         public List<global::Soenneker.Sixtyfour.OpenApiClient.Models.RunWorkflowInputItemProperty> Input { get => _explicitNullValueInput; set { _explicitNullValueInput = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input"); else _explicitNullProperties?.Remove("input"); } }
         private List<global::Soenneker.Sixtyfour.OpenApiClient.Models.RunWorkflowInputItemProperty> _explicitNullValueInput = default!;
+#endif
+        /// <summary>Lattice graph IDs this run sends its results to. Replaces the workflow&apos;s saved graphs for this run; an empty list sends to none. At most 5.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? LatticeIds { get => _explicitNullValueLatticeIds; set { _explicitNullValueLatticeIds = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lattice_ids"); else _explicitNullProperties?.Remove("lattice_ids"); } }
+        private List<string>? _explicitNullValueLatticeIds = default!;
+#nullable restore
+#else
+        public List<string> LatticeIds { get => _explicitNullValueLatticeIds; set { _explicitNullValueLatticeIds = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lattice_ids"); else _explicitNullProperties?.Remove("lattice_ids"); } }
+        private List<string> _explicitNullValueLatticeIds = default!;
 #endif
         /// <summary>File formats to save results in, such as `csv` or `ndjson`. Default: `csv`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -88,9 +100,10 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "input", n => { Input = n.GetCollectionOfObjectValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.RunWorkflowInputItemProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.RunWorkflowInputItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "lattice_ids", n => { LatticeIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "result_formats", n => { ResultFormats = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "revision", n => { Revision = n.GetIntValue(); } },
                 { "source_overrides", n => { SourceOverrides = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.RunWorkflowSourceOverridesProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.RunWorkflowSourceOverridesProperty.CreateFromDiscriminatorValue); } },
@@ -105,6 +118,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.RunWorkflowInputItemProperty>("input", Input);
+            writer.WriteCollectionOfPrimitiveValues<string>("lattice_ids", LatticeIds);
             writer.WriteCollectionOfPrimitiveValues<string>("result_formats", ResultFormats);
             writer.WriteIntValue("revision", Revision);
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.RunWorkflowSourceOverridesProperty>("source_overrides", SourceOverrides);

@@ -41,7 +41,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             else if (parseNode.GetChildNode("webhook_url") is { } nullNodeWebhookUrl && nullNodeWebhookUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WebhookUrl = null;
         }
 
-        /// <summary>Pass/fail policy for each person&apos;s `licenses`: a list of objects with `type`, `number`, `issuer` or `state`, and an optional `name`. Adds `credential_verdict` and `credential_licenses` to each result. Not available on the micro tier.</summary>
+        /// <summary>Pass/fail policy for each person&apos;s `licenses`: a list of objects with `type`, `number`, `issuer` or `state`, and an optional `name`. Adds `credential_verdict` and `credential_licenses` to each result. Also checks a person&apos;s `email` and `phone`, and with `max_login_distance_miles` their `login_location` (an object with `latitude` and `longitude`), and adds `credential_account_checks`. Not available on the micro tier.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestCredentialPolicy? CredentialPolicy { get => _explicitNullValueCredentialPolicy; set { _explicitNullValueCredentialPolicy = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("credential_policy"); else _explicitNullProperties?.Remove("credential_policy"); } }

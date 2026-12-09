@@ -47455,6 +47455,18 @@
             "type": "integer",
             "description": "Seconds to wait for the Job to finish before responding. Default: 0. Range: 0 to 20.",
             "default": 0
+          },
+          "lattice_ids": {
+            "title": "Lattice Ids",
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "maxLength": 200,
+              "type": "string"
+            },
+            "description": "Lattice graph IDs this run sends its results to. Replaces the workflow\u0027s saved graphs for this run; an empty list sends to none. At most 5."
           }
         },
         "additionalProperties": false
@@ -52855,10 +52867,20 @@
               "revoked",
               "probation"
             ]
+          },
+          "max_login_distance_miles": {
+            "title": "Max Login Distance Miles",
+            "maximum": 12500.0,
+            "minimum": 1.0,
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Miles, from 1 to 12,500. Flags a person whose \u0060login_location\u0060 is farther than this from every US state that issued one of their licenses. Default: login locations are not checked."
           }
         },
         "additionalProperties": false,
-        "description": "Pass/fail policy for each person\u0027s \u0060licenses\u0060: a list of objects with \u0060type\u0060, \u0060number\u0060, \u0060issuer\u0060 or \u0060state\u0060, and an optional \u0060name\u0060. Adds \u0060credential_verdict\u0060 and \u0060credential_licenses\u0060 to each result. Not available on the micro tier.",
+        "description": "Pass/fail policy for each person\u0027s \u0060licenses\u0060: a list of objects with \u0060type\u0060, \u0060number\u0060, \u0060issuer\u0060 or \u0060state\u0060, and an optional \u0060name\u0060. Adds \u0060credential_verdict\u0060 and \u0060credential_licenses\u0060 to each result. Also checks a person\u0027s \u0060email\u0060 and \u0060phone\u0060, and with \u0060max_login_distance_miles\u0060 their \u0060login_location\u0060 (an object with \u0060latitude\u0060 and \u0060longitude\u0060), and adds \u0060credential_account_checks\u0060. Not available on the micro tier.",
         "x-client-original-nullable-union": {
           "anyOf": [
             {
@@ -52868,7 +52890,7 @@
               "type": "null"
             }
           ],
-          "description": "Pass/fail policy for each person\u0027s \u0060licenses\u0060: a list of objects with \u0060type\u0060, \u0060number\u0060, \u0060issuer\u0060 or \u0060state\u0060, and an optional \u0060name\u0060. Adds \u0060credential_verdict\u0060 and \u0060credential_licenses\u0060 to each result. Not available on the micro tier."
+          "description": "Pass/fail policy for each person\u0027s \u0060licenses\u0060: a list of objects with \u0060type\u0060, \u0060number\u0060, \u0060issuer\u0060 or \u0060state\u0060, and an optional \u0060name\u0060. Adds \u0060credential_verdict\u0060 and \u0060credential_licenses\u0060 to each result. Also checks a person\u0027s \u0060email\u0060 and \u0060phone\u0060, and with \u0060max_login_distance_miles\u0060 their \u0060login_location\u0060 (an object with \u0060latitude\u0060 and \u0060longitude\u0060), and adds \u0060credential_account_checks\u0060. Not available on the micro tier."
         }
       },
       "PrepareAtlasMonitorRequestFields": {
@@ -73948,6 +73970,16 @@
             "revoked",
             "probation"
           ]
+        },
+        "max_login_distance_miles": {
+          "title": "Max Login Distance Miles",
+          "maximum": 12500.0,
+          "minimum": 1.0,
+          "type": [
+            "null",
+            "integer"
+          ],
+          "description": "Miles, from 1 to 12,500. Flags a person whose \u0060login_location\u0060 is farther than this from every US state that issued one of their licenses. Default: login locations are not checked."
         }
       },
       "additionalProperties": false

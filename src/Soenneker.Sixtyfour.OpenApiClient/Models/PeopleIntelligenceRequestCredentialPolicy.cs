@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Sixtyfour.OpenApiClient.Models
 {
     /// <summary>
-    /// Pass/fail policy for each person&apos;s `licenses`: a list of objects with `type`, `number`, `issuer` or `state`, and an optional `name`. Adds `credential_verdict` and `credential_licenses` to each result. Not available on the micro tier.
+    /// Pass/fail policy for each person&apos;s `licenses`: a list of objects with `type`, `number`, `issuer` or `state`, and an optional `name`. Adds `credential_verdict` and `credential_licenses` to each result. Also checks a person&apos;s `email` and `phone`, and with `max_login_distance_miles` their `login_location` (an object with `latitude` and `longitude`), and adds `credential_account_checks`. Not available on the micro tier.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PeopleIntelligenceRequestCredentialPolicy : IParsable
@@ -20,6 +20,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("fail_statuses") is null) { _explicitNullValueFailStatuses = default!; _explicitNullProperties?.Remove("fail_statuses"); }
             else if (parseNode.GetChildNode("fail_statuses") is { } nullNodeFailStatuses && nullNodeFailStatuses.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FailStatuses = null;
+            if (parseNode.GetChildNode("max_login_distance_miles") is null) { _explicitNullValueMaxLoginDistanceMiles = default!; _explicitNullProperties?.Remove("max_login_distance_miles"); }
+            else if (parseNode.GetChildNode("max_login_distance_miles") is { } nullNodeMaxLoginDistanceMiles && nullNodeMaxLoginDistanceMiles.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MaxLoginDistanceMiles = null;
         }
 
         /// <summary>License statuses that fail a person. Default: suspended, revoked and probation.</summary>
@@ -32,6 +34,9 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public List<global::Soenneker.Sixtyfour.OpenApiClient.Models.CredentialPolicyFailStatusesItem?> FailStatuses { get => _explicitNullValueFailStatuses; set { _explicitNullValueFailStatuses = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fail_statuses"); else _explicitNullProperties?.Remove("fail_statuses"); } }
         private List<global::Soenneker.Sixtyfour.OpenApiClient.Models.CredentialPolicyFailStatusesItem?> _explicitNullValueFailStatuses = default!;
 #endif
+        /// <summary>Miles, from 1 to 12,500. Flags a person whose `login_location` is farther than this from every US state that issued one of their licenses. Default: login locations are not checked.</summary>
+        public int? MaxLoginDistanceMiles { get => _explicitNullValueMaxLoginDistanceMiles; set { _explicitNullValueMaxLoginDistanceMiles = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_login_distance_miles"); else _explicitNullProperties?.Remove("max_login_distance_miles"); } }
+        private int? _explicitNullValueMaxLoginDistanceMiles = default!;
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -53,6 +58,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "fail_statuses", n => { FailStatuses = n.GetCollectionOfEnumValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.CredentialPolicyFailStatusesItem>()?.AsList(); } },
+                { "max_login_distance_miles", n => { MaxLoginDistanceMiles = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -62,7 +68,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfEnumValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.CredentialPolicyFailStatusesItem>("fail_statuses", FailStatuses);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.CredentialPolicyFailStatusesItem>("fail_statuses", FailStatuses);
+            writer.WriteIntValue("max_login_distance_miles", MaxLoginDistanceMiles);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }
