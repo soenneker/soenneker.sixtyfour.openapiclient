@@ -66,12 +66,12 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <summary>Field values ordered by frequency.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Sixtyfour.OpenApiClient.Models.FilterFieldValuesValue>? Items { get => _explicitNullValueItems; set { _explicitNullValueItems = value; AdditionalData?.Remove("items"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("items"); else _explicitNullProperties?.Remove("items"); } }
-        private List<global::Soenneker.Sixtyfour.OpenApiClient.Models.FilterFieldValuesValue>? _explicitNullValueItems = default!;
+        public List<global::Soenneker.Sixtyfour.OpenApiClient.Models.FieldValuesItem>? Items { get => _explicitNullValueItems; set { _explicitNullValueItems = value; AdditionalData?.Remove("items"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("items"); else _explicitNullProperties?.Remove("items"); } }
+        private List<global::Soenneker.Sixtyfour.OpenApiClient.Models.FieldValuesItem>? _explicitNullValueItems = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Sixtyfour.OpenApiClient.Models.FilterFieldValuesValue> Items { get => _explicitNullValueItems; set { _explicitNullValueItems = value; AdditionalData?.Remove("items"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("items"); else _explicitNullProperties?.Remove("items"); } }
-        private List<global::Soenneker.Sixtyfour.OpenApiClient.Models.FilterFieldValuesValue> _explicitNullValueItems = default!;
+        public List<global::Soenneker.Sixtyfour.OpenApiClient.Models.FieldValuesItem> Items { get => _explicitNullValueItems; set { _explicitNullValueItems = value; AdditionalData?.Remove("items"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("items"); else _explicitNullProperties?.Remove("items"); } }
+        private List<global::Soenneker.Sixtyfour.OpenApiClient.Models.FieldValuesItem> _explicitNullValueItems = default!;
 #endif
         /// <summary>`people` or `company`.</summary>
         public global::Soenneker.Sixtyfour.OpenApiClient.Models.FieldValuesResponseMode? Mode { get => _explicitNullValueMode; set { _explicitNullValueMode = value; AdditionalData?.Remove("mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mode"); else _explicitNullProperties?.Remove("mode"); } }
@@ -146,7 +146,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             {
                 { "canonical_field", n => { CanonicalField = n.GetStringValue(); } },
                 { "field", n => { Field = n.GetStringValue(); } },
-                { "items", n => { Items = n.GetCollectionOfObjectValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.FilterFieldValuesValue>(global::Soenneker.Sixtyfour.OpenApiClient.Models.FilterFieldValuesValue.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "items", n => { Items = n.GetCollectionOfObjectValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.FieldValuesItem>(global::Soenneker.Sixtyfour.OpenApiClient.Models.FieldValuesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "mode", n => { var parsed = n.GetEnumValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.FieldValuesResponseMode>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueMode = default; _explicitNullProperties?.Remove("mode"); AdditionalData["mode"] = unknown; } else { Mode = parsed; AdditionalData.Remove("mode"); } } },
                 { "nested_path", n => { NestedPath = n.GetStringValue(); } },
                 { "preferred_for_exact_match", n => { PreferredForExactMatch = n.GetBoolValue(); } },
@@ -166,7 +166,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("canonical_field", CanonicalField);
             writer.WriteStringValue("field", Field);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.FilterFieldValuesValue>("items", Items);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.FieldValuesItem>("items", Items);
             writer.WriteEnumValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.FieldValuesResponseMode>("mode", Mode);
             writer.WriteStringValue("nested_path", NestedPath);
             writer.WriteBoolValue("preferred_for_exact_match", PreferredForExactMatch);

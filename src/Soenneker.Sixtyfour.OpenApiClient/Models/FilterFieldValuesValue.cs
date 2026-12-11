@@ -49,12 +49,12 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <summary>The value; `null` counts records without one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Sixtyfour.OpenApiClient.Models.FilterFieldValuesValueValue? Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; AdditionalData?.Remove("value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
-        private global::Soenneker.Sixtyfour.OpenApiClient.Models.FilterFieldValuesValueValue? _explicitNullValueValue = default!;
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.FieldValuesItemValue? Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; AdditionalData?.Remove("value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.FieldValuesItemValue? _explicitNullValueValue = default!;
 #nullable restore
 #else
-        public global::Soenneker.Sixtyfour.OpenApiClient.Models.FilterFieldValuesValueValue Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; AdditionalData?.Remove("value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
-        private global::Soenneker.Sixtyfour.OpenApiClient.Models.FilterFieldValuesValueValue _explicitNullValueValue = default!;
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.FieldValuesItemValue Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; AdditionalData?.Remove("value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.FieldValuesItemValue _explicitNullValueValue = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Sixtyfour.OpenApiClient.Models.FilterFieldValuesValue"/> and sets the default values.
@@ -84,7 +84,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
                 { "count", n => { Count = n.GetIntValue(); } },
                 { "filter_snippet", n => { FilterSnippet = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.FilterFieldValuesValueFilterSnippetProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.FilterFieldValuesValueFilterSnippetProperty.CreateFromDiscriminatorValue); } },
                 { "percent_of_scope", n => { PercentOfScope = n.GetDoubleValue(); } },
-                { "value", n => { Value = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.FilterFieldValuesValueValue>(global::Soenneker.Sixtyfour.OpenApiClient.Models.FilterFieldValuesValueValue.CreateFromDiscriminatorValue); } },
+                { "value", n => { Value = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.FieldValuesItemValue>(global::Soenneker.Sixtyfour.OpenApiClient.Models.FieldValuesItemValue.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -97,7 +97,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             writer.WriteIntValue("count", Count);
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.FilterFieldValuesValueFilterSnippetProperty>("filter_snippet", FilterSnippet);
             writer.WriteDoubleValue("percent_of_scope", PercentOfScope);
-            writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.FilterFieldValuesValueValue>("value", Value);
+            writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.FieldValuesItemValue>("value", Value);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

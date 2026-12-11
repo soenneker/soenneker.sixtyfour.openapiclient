@@ -39,6 +39,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             else if (parseNode.GetChildNode("wait_seconds") is { } nullNodeWaitSeconds && nullNodeWaitSeconds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WaitSeconds = null;
             if (parseNode.GetChildNode("webhook_url") is null) { _explicitNullValueWebhookUrl = default!; _explicitNullProperties?.Remove("webhook_url"); }
             else if (parseNode.GetChildNode("webhook_url") is { } nullNodeWebhookUrl && nullNodeWebhookUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WebhookUrl = null;
+            if (parseNode.GetChildNode("workflow_name") is null) { _explicitNullValueWorkflowName = default!; _explicitNullProperties?.Remove("workflow_name"); }
+            else if (parseNode.GetChildNode("workflow_name") is { } nullNodeWorkflowName && nullNodeWorkflowName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WorkflowName = null;
         }
 
         /// <summary>Pass/fail policy for each person&apos;s `licenses`: a list of objects with `type`, `number`, `issuer` or `state`, and an optional `name`. Adds `credential_verdict` and `credential_licenses` to each result. Also checks a person&apos;s `email` and `phone`, and with `max_login_distance_miles` their `login_location` (an object with `latitude` and `longitude`), and adds `credential_account_checks`. Not available on the micro tier.</summary>
@@ -123,6 +125,16 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public string WebhookUrl { get => _explicitNullValueWebhookUrl; set { _explicitNullValueWebhookUrl = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("webhook_url"); else _explicitNullProperties?.Remove("webhook_url"); } }
         private string _explicitNullValueWebhookUrl = default!;
 #endif
+        /// <summary>Name of the backing workflow for non-private runs. Defaults to &quot;Bulk Intelligence&quot;.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? WorkflowName { get => _explicitNullValueWorkflowName; set { _explicitNullValueWorkflowName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("workflow_name"); else _explicitNullProperties?.Remove("workflow_name"); } }
+        private string? _explicitNullValueWorkflowName = default!;
+#nullable restore
+#else
+        public string WorkflowName { get => _explicitNullValueWorkflowName; set { _explicitNullValueWorkflowName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("workflow_name"); else _explicitNullProperties?.Remove("workflow_name"); } }
+        private string _explicitNullValueWorkflowName = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequest"/> and sets the default values.
         /// </summary>
@@ -147,7 +159,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "credential_policy", n => { CredentialPolicy = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestCredentialPolicy>(global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestCredentialPolicy.CreateFromDiscriminatorValue); } },
                 { "field_confidence", n => { FieldConfidence = n.GetBoolValue(); } },
@@ -160,6 +172,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
                 { "tier", n => { Tier = n.GetEnumValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestTier>(); } },
                 { "wait_seconds", n => { WaitSeconds = n.GetIntValue(); } },
                 { "webhook_url", n => { WebhookUrl = n.GetStringValue(); } },
+                { "workflow_name", n => { WorkflowName = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -179,7 +192,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             writer.WriteStringValue("research_plan", ResearchPlan);
             writer.WriteEnumValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestTier>("tier", Tier);
             writer.WriteIntValue("wait_seconds", WaitSeconds);
-            writer.WriteStringValue("webhook_url", WebhookUrl);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteStringValue("webhook_url", WebhookUrl);
+            writer.WriteStringValue("workflow_name", WorkflowName);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

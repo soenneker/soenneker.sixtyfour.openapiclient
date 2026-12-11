@@ -9498,7 +9498,7 @@
           "Search"
         ],
         "summary": "People Field Values",
-        "description": "Lists the most frequent values of one people search field.",
+        "description": "Lists the most frequent values of one people search field, or with query the values that start with the typed text.",
         "operationId": "PeopleFieldValuesV1PeopleSearchFieldValuesPost",
         "requestBody": {
           "content": {
@@ -9644,7 +9644,7 @@
           "Search"
         ],
         "summary": "Company Field Values",
-        "description": "Lists the most frequent values of one company search field.",
+        "description": "Lists the most frequent values of one company search field, or with query the values that start with the typed text.",
         "operationId": "CompanyFieldValuesV1CompaniesSearchFieldValuesPost",
         "requestBody": {
           "content": {
@@ -35413,7 +35413,7 @@
             }
           },
           "429": {
-            "description": "More than 120 requests per minute per organization. Retry after the delay in Retry-After.",
+            "description": "More than 120 requests per minute per organization, unless Sixtyfour has set your organization a different limit. Retry after the delay in Retry-After.",
             "headers": {
               "Retry-After": {
                 "description": "Seconds before retrying",
@@ -39776,6 +39776,15 @@
             ],
             "description": "If true, returns each requested field\u0027s confidence (0-100), justification and source URLs, nested like the request. Default: false."
           },
+          "workflow_name": {
+            "title": "Workflow Name",
+            "maxLength": 200,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name of the backing workflow for non-private runs. Defaults to \u0022Bulk Intelligence\u0022."
+          },
           "company": {
             "$ref": "#/components/schemas/CompanyIntelligenceRequestCompanyProperty"
           },
@@ -41870,11 +41879,44 @@
           }
         }
       },
+      "FieldValuesItem": {
+        "title": "FieldValuesItem",
+        "required": [
+          "count",
+          "percent_of_scope"
+        ],
+        "type": "object",
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/FieldValuesItemValue"
+          },
+          "count": {
+            "title": "Count",
+            "type": "integer",
+            "description": "Document count for this value within the scoped query."
+          },
+          "percent_of_scope": {
+            "title": "Percent Of Scope",
+            "type": "number",
+            "description": "Share (0-1) of scoped documents matching this value."
+          },
+          "filter_snippet": {
+            "$ref": "#/components/schemas/FieldValuesItemFilterSnippetProperty"
+          },
+          "company": {
+            "$ref": "#/components/schemas/FieldValuesItemCompany"
+          }
+        }
+      },
       "FieldValuesRequest": {
         "examples": [
           {
             "field": "industry",
             "max_results": 10
+          },
+          {
+            "field": "industry",
+            "query": "soft"
           }
         ],
         "title": "FieldValuesRequest",
@@ -41903,6 +41945,30 @@
           },
           "simple_filters": {
             "$ref": "#/components/schemas/FieldValuesRequestSimpleFiltersProperty"
+          },
+          "query": {
+            "title": "Query",
+            "maxLength": 250,
+            "minLength": 1,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Typed text: return only values that start with it, ignoring case, most frequent first, counted across all records. Not with filters or simple_filters. Works on the title, company name, school, degree, field of study, industry, location, certification, language and skill fields of people, and the name, industry, technology, investor, keyword and city fields of companies."
+          },
+          "location_expansion_enabled": {
+            "title": "Location Expansion Enabled",
+            "type": "boolean",
+            "description": "With query on locationName or hq_city, also return up to 10 places within location_expansion_radius_miles of the top match, as \u0060\u003Cplace\u003E (~\u003Cmiles\u003Emi)\u0060 with the number of people there. In company search that count is still people, and percent_of_scope is 0. Default: false.",
+            "default": false
+          },
+          "location_expansion_radius_miles": {
+            "title": "Location Expansion Radius Miles",
+            "maximum": 200.0,
+            "minimum": 5.0,
+            "type": "integer",
+            "description": "Radius for location_expansion_enabled. Default: 10. Range: 5 to 200.",
+            "default": 10
           }
         },
         "additionalProperties": false
@@ -41978,7 +42044,7 @@
             "title": "Items",
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/FilterFieldValuesValue"
+              "$ref": "#/components/schemas/FieldValuesItem"
             },
             "description": "Field values ordered by frequency."
           }
@@ -42279,7 +42345,7 @@
         "type": "object",
         "properties": {
           "value": {
-            "$ref": "#/components/schemas/FilterFieldValuesValueValue"
+            "$ref": "#/components/schemas/FieldValuesItemValue"
           },
           "count": {
             "title": "Count",
@@ -45725,6 +45791,15 @@
               "boolean"
             ],
             "description": "If true, returns each requested field\u0027s confidence (0-100), justification and source URLs, nested like the request. Default: false."
+          },
+          "workflow_name": {
+            "title": "Workflow Name",
+            "maxLength": 200,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name of the backing workflow for non-private runs. Defaults to \u0022Bulk Intelligence\u0022."
           },
           "person": {
             "$ref": "#/components/schemas/PeopleIntelligenceRequestPersonProperty"
@@ -52595,7 +52670,7 @@
           "description": "Who wrote it. Default: none."
         }
       },
-      "FilterFieldValuesValueValue": {
+      "FieldValuesItemValue": {
         "title": "Value",
         "anyOf": [
           {
@@ -52612,6 +52687,71 @@
           }
         ],
         "description": "The value; \u0060null\u0060 counts records without one."
+      },
+      "FieldValuesItemCompany": {
+        "title": "FieldValueCompany",
+        "required": [
+          "company_id",
+          "domain",
+          "industry",
+          "location",
+          "employee_count"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "company_id": {
+            "title": "Company Id",
+            "type": "string",
+            "description": "ID of the company with this name."
+          },
+          "domain": {
+            "title": "Domain",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The company\u0027s website domain. Null in people search or when unknown."
+          },
+          "industry": {
+            "title": "Industry",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The company\u0027s industry. Null in people search or when unknown."
+          },
+          "location": {
+            "title": "Location",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The company\u0027s headquarters city and country. Null in people search or when unknown."
+          },
+          "employee_count": {
+            "title": "Employee Count",
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The company\u0027s employee count. Null in people search."
+          }
+        },
+        "description": "With query on a company name field, the company it names. Absent otherwise.",
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/FieldValueCompany"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "With query on a company name field, the company it names. Absent otherwise."
+        }
       },
       "FindEmailBulkResultCostCents": {
         "type": "number",
@@ -69380,6 +69520,14 @@
         ],
         "description": "Per requested field, nested like the request: its confidence (0-100), justification and sources. xHigh also names the research graph nodes the value rests on."
       },
+      "FieldValuesItemFilterSnippetProperty": {
+        "title": "Filter Snippet",
+        "type": [
+          "null",
+          "object"
+        ],
+        "description": "Ready-to-merge filter clause that selects this value."
+      },
       "FieldValuesRequestFiltersProperty": {
         "title": "Filters",
         "type": [
@@ -74025,6 +74173,56 @@
       },
       "additionalProperties": false
     },
+    "FieldValueCompany": {
+      "title": "FieldValueCompany",
+      "required": [
+        "company_id",
+        "domain",
+        "industry",
+        "location",
+        "employee_count"
+      ],
+      "type": "object",
+      "properties": {
+        "company_id": {
+          "title": "Company Id",
+          "type": "string",
+          "description": "ID of the company with this name."
+        },
+        "domain": {
+          "title": "Domain",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "The company\u0027s website domain. Null in people search or when unknown."
+        },
+        "industry": {
+          "title": "Industry",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "The company\u0027s industry. Null in people search or when unknown."
+        },
+        "location": {
+          "title": "Location",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "The company\u0027s headquarters city and country. Null in people search or when unknown."
+        },
+        "employee_count": {
+          "title": "Employee Count",
+          "type": [
+            "null",
+            "integer"
+          ],
+          "description": "The company\u0027s employee count. Null in people search."
+        }
+      }
+    },
     "InlineEntityIdsSource": {
       "title": "InlineEntityIdsSource",
       "required": [
@@ -74674,6 +74872,24 @@
         ],
         "description": "The workflow run, block and row this feedback is about. Omitted for other targets."
       }
+    },
+    "FilterFieldValuesValueValue": {
+      "title": "Value",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The value; \u0060null\u0060 counts records without one."
     },
     "InvestigationDetailCostCents": {
       "title": "Cost Cents",
@@ -75510,6 +75726,14 @@
         "object"
       ],
       "description": "Per requested field, nested like the request: its confidence (0-100), justification and sources. xHigh also names the research graph nodes the value rests on."
+    },
+    "FieldValuesItemFilterSnippet": {
+      "title": "Filter Snippet",
+      "type": [
+        "null",
+        "object"
+      ],
+      "description": "Ready-to-merge filter clause that selects this value."
     },
     "FieldValuesRequestFilters": {
       "title": "Filters",

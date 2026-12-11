@@ -34,7 +34,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.V1.Companies.Search.FieldValues
         {
         }
         /// <summary>
-        /// Lists the most frequent values of one company search field.
+        /// Lists the most frequent values of one company search field, or with query the values that start with the typed text.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Sixtyfour.OpenApiClient.Models.FieldValuesResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -79,7 +79,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.V1.Companies.Search.FieldValues
             return await RequestAdapter.SendAsync<global::Soenneker.Sixtyfour.OpenApiClient.Models.FieldValuesResponse>(requestInfo, global::Soenneker.Sixtyfour.OpenApiClient.Models.FieldValuesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists the most frequent values of one company search field.
+        /// Lists the most frequent values of one company search field, or with query the values that start with the typed text.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
