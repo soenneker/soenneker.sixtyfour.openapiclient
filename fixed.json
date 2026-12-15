@@ -53080,7 +53080,6 @@
             ]
           }
         },
-        "maxProperties": 8,
         "minProperties": 1,
         "type": [
           "object",
@@ -70147,7 +70146,7 @@
         "title": "Data",
         "minProperties": 1,
         "type": "object",
-        "description": "Everything you know about the business. All of it helps find the right one. Fields named as personal ID numbers, bank accounts or passwords, text that labels one (\u0022SSN 123456789\u0022), and US Social Security numbers or IBANs written anywhere are removed before research and never stored."
+        "description": "Everything you know about the business. All of it helps find the right one. Fields named as personal ID numbers, bank accounts or passwords, text that labels one (\u0022SSN 123456789\u0022), and US Social Security numbers or IBANs written anywhere are removed before research and never stored. A US EIN or SSN in verify goes to IRS TIN Matching; only the answer is kept (the number encrypted up to 72 hours if the IRS is down)."
       },
       "VerifyRequestFindProperty": {
         "title": "Find",
@@ -75557,7 +75556,6 @@
           ]
         }
       },
-      "maxProperties": 8,
       "minProperties": 1,
       "type": "object"
     },
@@ -76449,7 +76447,7 @@
       "title": "Data",
       "minProperties": 1,
       "type": "object",
-      "description": "Everything you know about the business. All of it helps find the right one. Fields named as personal ID numbers, bank accounts or passwords, text that labels one (\u0022SSN 123456789\u0022), and US Social Security numbers or IBANs written anywhere are removed before research and never stored."
+      "description": "Everything you know about the business. All of it helps find the right one. Fields named as personal ID numbers, bank accounts or passwords, text that labels one (\u0022SSN 123456789\u0022), and US Social Security numbers or IBANs written anywhere are removed before research and never stored. A US EIN or SSN in verify goes to IRS TIN Matching; only the answer is kept (the number encrypted up to 72 hours if the IRS is down)."
     },
     "VerifyRequestFind": {
       "title": "Find",
@@ -76706,7 +76704,6 @@
           ]
         }
       },
-      "maxProperties": 8,
       "minProperties": 1,
       "type": "object"
     },

@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Sixtyfour.OpenApiClient.Models
 {
     /// <summary>
-    /// Everything you know about the business. All of it helps find the right one. Fields named as personal ID numbers, bank accounts or passwords, text that labels one (&quot;SSN 123456789&quot;), and US Social Security numbers or IBANs written anywhere are removed before research and never stored.
+    /// Everything you know about the business. All of it helps find the right one. Fields named as personal ID numbers, bank accounts or passwords, text that labels one (&quot;SSN 123456789&quot;), and US Social Security numbers or IBANs written anywhere are removed before research and never stored. A US EIN or SSN in verify goes to IRS TIN Matching; only the answer is kept (the number encrypted up to 72 hours if the IRS is down).
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class VerifyRequestDataProperty : IAdditionalDataHolder, IParsable

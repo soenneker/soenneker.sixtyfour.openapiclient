@@ -41,7 +41,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public string CustomId { get => _explicitNullValueCustomId; set { _explicitNullValueCustomId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("custom_id"); else _explicitNullProperties?.Remove("custom_id"); } }
         private string _explicitNullValueCustomId = default!;
 #endif
-        /// <summary>Everything you know about the business. All of it helps find the right one. Fields named as personal ID numbers, bank accounts or passwords, text that labels one (&quot;SSN 123456789&quot;), and US Social Security numbers or IBANs written anywhere are removed before research and never stored.</summary>
+        /// <summary>Everything you know about the business. All of it helps find the right one. Fields named as personal ID numbers, bank accounts or passwords, text that labels one (&quot;SSN 123456789&quot;), and US Social Security numbers or IBANs written anywhere are removed before research and never stored. A US EIN or SSN in verify goes to IRS TIN Matching; only the answer is kept (the number encrypted up to 72 hours if the IRS is down).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Sixtyfour.OpenApiClient.Models.VerifyRequestDataProperty? Data { get => _explicitNullValueData; set { _explicitNullValueData = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
