@@ -70187,7 +70187,8 @@
       },
       "ValidationErrorCtxProperty": {
         "type": "object",
-        "description": "Optional error context."
+        "description": "Optional error context.",
+        "example": {}
       },
       "JobStatusJobStatusJobIdGet404ResponseDetail": {
         "type": "object",
@@ -76488,7 +76489,8 @@
     },
     "ValidationErrorCtx": {
       "type": "object",
-      "description": "Optional error context."
+      "description": "Optional error context.",
+      "example": {}
     },
     "TeamConnectionsActionsAdditionalProperties": {
       "type": "object"
