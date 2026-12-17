@@ -109,7 +109,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public string ResearchPlan { get => _explicitNullValueResearchPlan; set { _explicitNullValueResearchPlan = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("research_plan"); else _explicitNullProperties?.Remove("research_plan"); } }
         private string _explicitNullValueResearchPlan = default!;
 #endif
-        /// <summary>Research depth: micro, low, medium, high or xhigh.</summary>
+        /// <summary>Research depth: micro, low, medium, high, xhigh or scout. Scout is enabled per organization; without it the request is refused with 403.</summary>
         public global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestTier? Tier { get => _explicitNullValueTier; set { _explicitNullValueTier = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tier"); else _explicitNullProperties?.Remove("tier"); } }
         private global::Soenneker.Sixtyfour.OpenApiClient.Models.PeopleIntelligenceRequestTier? _explicitNullValueTier = default!;
         /// <summary>Seconds to wait for the Job to finish. Default: 5. Range: 0 to 20.</summary>

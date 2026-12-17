@@ -50,12 +50,12 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <summary>Value after the change.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? CurrentValue { get => _explicitNullValueCurrentValue; set { _explicitNullValueCurrentValue = value; AdditionalData?.Remove("current_value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("current_value"); else _explicitNullProperties?.Remove("current_value"); } }
-        private string? _explicitNullValueCurrentValue = default!;
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.RowEventCurrentValue? CurrentValue { get => _explicitNullValueCurrentValue; set { _explicitNullValueCurrentValue = value; AdditionalData?.Remove("current_value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("current_value"); else _explicitNullProperties?.Remove("current_value"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.RowEventCurrentValue? _explicitNullValueCurrentValue = default!;
 #nullable restore
 #else
-        public string CurrentValue { get => _explicitNullValueCurrentValue; set { _explicitNullValueCurrentValue = value; AdditionalData?.Remove("current_value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("current_value"); else _explicitNullProperties?.Remove("current_value"); } }
-        private string _explicitNullValueCurrentValue = default!;
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.RowEventCurrentValue CurrentValue { get => _explicitNullValueCurrentValue; set { _explicitNullValueCurrentValue = value; AdditionalData?.Remove("current_value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("current_value"); else _explicitNullProperties?.Remove("current_value"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.RowEventCurrentValue _explicitNullValueCurrentValue = default!;
 #endif
         /// <summary>Identifier shared by the events of one check.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -110,12 +110,12 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <summary>Value before the change.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? PreviousValue { get => _explicitNullValuePreviousValue; set { _explicitNullValuePreviousValue = value; AdditionalData?.Remove("previous_value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previous_value"); else _explicitNullProperties?.Remove("previous_value"); } }
-        private string? _explicitNullValuePreviousValue = default!;
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.RowEventPreviousValue? PreviousValue { get => _explicitNullValuePreviousValue; set { _explicitNullValuePreviousValue = value; AdditionalData?.Remove("previous_value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previous_value"); else _explicitNullProperties?.Remove("previous_value"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.RowEventPreviousValue? _explicitNullValuePreviousValue = default!;
 #nullable restore
 #else
-        public string PreviousValue { get => _explicitNullValuePreviousValue; set { _explicitNullValuePreviousValue = value; AdditionalData?.Remove("previous_value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previous_value"); else _explicitNullProperties?.Remove("previous_value"); } }
-        private string _explicitNullValuePreviousValue = default!;
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.RowEventPreviousValue PreviousValue { get => _explicitNullValuePreviousValue; set { _explicitNullValuePreviousValue = value; AdditionalData?.Remove("previous_value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previous_value"); else _explicitNullProperties?.Remove("previous_value"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.RowEventPreviousValue _explicitNullValuePreviousValue = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Sixtyfour.OpenApiClient.Models.RowEvent"/> and sets the default values.
@@ -143,13 +143,13 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "created_at", n => { CreatedAt = n.GetStringValue(); } },
-                { "current_value", n => { CurrentValue = n.GetStringValue(); } },
+                { "current_value", n => { CurrentValue = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.RowEventCurrentValue>(global::Soenneker.Sixtyfour.OpenApiClient.Models.RowEventCurrentValue.CreateFromDiscriminatorValue); } },
                 { "event_group_id", n => { EventGroupId = n.GetStringValue(); } },
                 { "event_id", n => { EventId = n.GetStringValue(); } },
                 { "event_type", n => { EventType = n.GetStringValue(); } },
                 { "field", n => { Field = n.GetStringValue(); } },
                 { "payload", n => { Payload = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.RowEventPayloadProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.RowEventPayloadProperty.CreateFromDiscriminatorValue); } },
-                { "previous_value", n => { PreviousValue = n.GetStringValue(); } },
+                { "previous_value", n => { PreviousValue = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.RowEventPreviousValue>(global::Soenneker.Sixtyfour.OpenApiClient.Models.RowEventPreviousValue.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -160,13 +160,13 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("created_at", CreatedAt);
-            writer.WriteStringValue("current_value", CurrentValue);
+            writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.RowEventCurrentValue>("current_value", CurrentValue);
             writer.WriteStringValue("event_group_id", EventGroupId);
             writer.WriteStringValue("event_id", EventId);
             writer.WriteStringValue("event_type", EventType);
             writer.WriteStringValue("field", Field);
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.RowEventPayloadProperty>("payload", Payload);
-            writer.WriteStringValue("previous_value", PreviousValue);
+            writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.RowEventPreviousValue>("previous_value", PreviousValue);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

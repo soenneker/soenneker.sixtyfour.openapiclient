@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Sixtyfour.OpenApiClient.Models
 {
-    /// <summary>Research depth: micro, low, medium, high or xhigh.</summary>
+    /// <summary>Research depth: micro, low, medium, high, xhigh or scout. Scout is enabled per organization; without it the request is refused with 403.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum PeopleIntelligenceRequestTier
     {
@@ -26,6 +26,10 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         [EnumMember(Value = "xhigh")]
         #pragma warning disable CS1591
         Xhigh,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "scout")]
+        #pragma warning disable CS1591
+        Scout,
         #pragma warning restore CS1591
     }
 }

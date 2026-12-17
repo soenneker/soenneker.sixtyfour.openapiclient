@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "EE1ECC5E7DBF277C34BF6588EC1AAE36D125D91E49662F3CBA199ABFE0288A633A59328216BF4E14790A7085F3532D41B90A1E9665B1A8E885843285A9213312",
+  "descriptionHash": "3B18B6A4B1933452AFD9D848F2DFB6B0C77D5406CEFCED1FD8CDC3E3680EA1A641F4EFF9BEDE1B6B203819D31A805534CF02A123D84EC5243FF6314F1CE7B808",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "SixtyfourOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Sixtyfour.OpenApiClient",

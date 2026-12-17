@@ -41876,20 +41876,10 @@
         "type": "object",
         "properties": {
           "previous": {
-            "title": "Previous",
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Value before the change."
+            "$ref": "#/components/schemas/FieldChangePrevious"
           },
           "current": {
-            "title": "Current",
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Value after the change."
+            "$ref": "#/components/schemas/FieldChangeCurrent"
           }
         }
       },
@@ -44843,18 +44833,10 @@
             ]
           },
           "previous_value": {
-            "title": "Previous Value",
-            "type": [
-              "null",
-              "string"
-            ]
+            "$ref": "#/components/schemas/MonitorEventResponsePreviousValue"
           },
           "current_value": {
-            "title": "Current Value",
-            "type": [
-              "null",
-              "string"
-            ]
+            "$ref": "#/components/schemas/MonitorEventResponseCurrentValue"
           },
           "payload": {
             "$ref": "#/components/schemas/MonitorEventResponsePayloadProperty"
@@ -44870,18 +44852,10 @@
         "type": "object",
         "properties": {
           "previous": {
-            "title": "Previous",
-            "type": [
-              "null",
-              "string"
-            ]
+            "$ref": "#/components/schemas/MonitorFieldChangePrevious"
           },
           "current": {
-            "title": "Current",
-            "type": [
-              "null",
-              "string"
-            ]
+            "$ref": "#/components/schemas/MonitorFieldChangeCurrent"
           }
         }
       },
@@ -47396,20 +47370,10 @@
             "description": "The field the event is about. Null for events about the whole check."
           },
           "previous_value": {
-            "title": "Previous Value",
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Value before the change."
+            "$ref": "#/components/schemas/RowEventPreviousValue"
           },
           "current_value": {
-            "title": "Current Value",
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Value after the change."
+            "$ref": "#/components/schemas/RowEventCurrentValue"
           },
           "payload": {
             "$ref": "#/components/schemas/RowEventPayloadProperty"
@@ -52708,6 +52672,44 @@
           "description": "Who wrote it. Default: none."
         }
       },
+      "FieldChangePrevious": {
+        "title": "Previous",
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {}
+          },
+          {
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Value before the change."
+      },
+      "FieldChangeCurrent": {
+        "title": "Current",
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {}
+          },
+          {
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Value after the change."
+      },
       "FieldValuesItemValue": {
         "title": "Value",
         "anyOf": [
@@ -53008,6 +53010,78 @@
           ]
         }
       },
+      "MonitorEventResponsePreviousValue": {
+        "title": "Previous Value",
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {}
+          },
+          {
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "MonitorEventResponseCurrentValue": {
+        "title": "Current Value",
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {}
+          },
+          {
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "MonitorFieldChangePrevious": {
+        "title": "Previous",
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {}
+          },
+          {
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "MonitorFieldChangeCurrent": {
+        "title": "Current",
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {}
+          },
+          {
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "MonitorValidationErrorItemLocItem": {
         "anyOf": [
           {
@@ -53241,6 +53315,44 @@
           }
         ],
         "description": "Age from public records, as the source reported it: a number or a string."
+      },
+      "RowEventPreviousValue": {
+        "title": "Previous Value",
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {}
+          },
+          {
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Value before the change."
+      },
+      "RowEventCurrentValue": {
+        "title": "Current Value",
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {}
+          },
+          {
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Value after the change."
       },
       "RunWorkflowBodyWebhookPayload": {
         "title": "Webhook Payload",
@@ -72328,10 +72440,11 @@
           "low",
           "medium",
           "high",
-          "xhigh"
+          "xhigh",
+          "scout"
         ],
         "type": "string",
-        "description": "Research depth: micro, low, medium, high or xhigh.",
+        "description": "Research depth: micro, low, medium, high, xhigh or scout. Scout is enabled per organization; without it the request is refused with 403.",
         "x-ms-enum": {
           "name": "PeopleIntelligenceRequestTier",
           "modelAsString": false,
@@ -72355,6 +72468,10 @@
             {
               "value": "xhigh",
               "name": "Xhigh"
+            },
+            {
+              "value": "scout",
+              "name": "Scout"
             }
           ]
         }
