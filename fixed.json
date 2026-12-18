@@ -18387,6 +18387,31 @@
                         ],
                         "confidence": 92,
                         "as_of": null
+                      },
+                      "beneficial_owners": {
+                        "value": [
+                          {
+                            "name": "Anna Nowak",
+                            "ownership": "100%",
+                            "control": "shares",
+                            "held_through": "Nowak Holding Sp. z o.o.",
+                            "country": "Poland"
+                          }
+                        ],
+                        "claimed": null,
+                        "verified": null,
+                        "coverage": "found",
+                        "reasoning": "The register lists Nowak Holding Sp. z o.o. as sole shareholder, and the beneficial ownership register (CRBR) names Anna Nowak as its owner.",
+                        "sources": [
+                          {
+                            "url": "https://ekrs.ms.gov.pl/",
+                            "type": "other",
+                            "name": "ekrs.ms.gov.pl",
+                            "excerpt": null
+                          }
+                        ],
+                        "confidence": 88,
+                        "as_of": null
                       }
                     }
                   }
@@ -50408,13 +50433,26 @@
           "definition": {
             "$ref": "#/components/schemas/UpdateWorkflowDefinition"
           },
+          "block_edits": {
+            "title": "Block Edits",
+            "maxItems": 100,
+            "minItems": 1,
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/WorkflowBlockEdit"
+            },
+            "description": "Changes to individual block settings, applied in order in one save. Use instead of \u0060definition\u0060. An unfinished draft or invalid result prevents the entire update."
+          },
           "locked": {
             "title": "Locked",
             "type": [
               "null",
               "boolean"
             ],
-            "description": "If true, the workflow cannot be edited until it is unlocked. Omit to leave it unchanged."
+            "description": "If true, prevents changes to blocks and edges. If false, unlocks the workflow. Omit to leave the lock unchanged."
           },
           "revision": {
             "title": "Revision",
@@ -50423,7 +50461,7 @@
               "null",
               "integer"
             ],
-            "description": "\u0060revision\u0060 from your last read. Required when you send \u0060name\u0060, \u0060description\u0060 or \u0060definition\u0060. The update is refused with 409 if the workflow changed since."
+            "description": "\u0060revision\u0060 from your last read. Required when you send \u0060name\u0060, \u0060description\u0060, \u0060definition\u0060 or \u0060block_edits\u0060. The update is refused with 409 if the workflow changed since."
           }
         },
         "additionalProperties": false
@@ -50889,6 +50927,9 @@
           "find": {
             "$ref": "#/components/schemas/VerifyRequestFindProperty"
           },
+          "strength": {
+            "$ref": "#/components/schemas/VerifyRequestStrength"
+          },
           "custom_id": {
             "title": "Custom Id",
             "maxLength": 200,
@@ -50993,7 +51034,7 @@
           "locked": {
             "title": "Locked",
             "type": "boolean",
-            "description": "If true, the workflow cannot be edited."
+            "description": "If true, blocks and edges are locked. The name and description can still change."
           },
           "block_count": {
             "title": "Block Count",
@@ -51070,6 +51111,43 @@
             "$ref": "#/components/schemas/WorkflowBlockSpecsSchemaProperty"
           }
         }
+      },
+      "WorkflowBlockEdit": {
+        "title": "WorkflowBlockEdit",
+        "required": [
+          "block_id",
+          "path",
+          "op"
+        ],
+        "type": "object",
+        "properties": {
+          "block_id": {
+            "title": "Block Id",
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string",
+            "description": "Exact block ID from the saved workflow."
+          },
+          "path": {
+            "title": "Path",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "maxLength": 100000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "description": "Object keys under \u0060specs\u0060, in order. For example, \u0060[\u0027return_fields\u0027, \u0027industry\u0027, \u0027description\u0027]\u0060. Parent objects must exist."
+          },
+          "op": {
+            "$ref": "#/components/schemas/WorkflowBlockEditOp"
+          },
+          "value": {
+            "title": "Value",
+            "description": "New JSON value for add or replace. Omit for remove."
+          }
+        },
+        "additionalProperties": false
       },
       "WorkflowBlockPage": {
         "title": "WorkflowBlockPage",
@@ -51732,7 +51810,7 @@
           "locked": {
             "title": "Locked",
             "type": "boolean",
-            "description": "If true, the workflow cannot be edited."
+            "description": "If true, blocks and edges are locked. The name and description can still change."
           },
           "block_count": {
             "title": "Block Count",
@@ -73753,6 +73831,57 @@
             {
               "value": "UNKNOWN",
               "name": "Unknown"
+            }
+          ]
+        }
+      },
+      "VerifyRequestStrength": {
+        "title": "Strength",
+        "enum": [
+          "high",
+          "xhigh"
+        ],
+        "type": "string",
+        "description": "Research depth. \u0060high\u0060 (default, 50 credits a record) checks the record with Company Intelligence\u0027s high tier. \u0060xhigh\u0060 (150 credits a record) runs a deep Atlas investigation of the business, about 8 minutes, on request for organizations with xHigh company research.",
+        "x-ms-enum": {
+          "name": "VerifyRequestStrength",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "high",
+              "name": "High"
+            },
+            {
+              "value": "xhigh",
+              "name": "Xhigh"
+            }
+          ]
+        }
+      },
+      "WorkflowBlockEditOp": {
+        "title": "Op",
+        "enum": [
+          "add",
+          "replace",
+          "remove"
+        ],
+        "type": "string",
+        "description": "Add a missing key, replace an existing value or remove an existing key.",
+        "x-ms-enum": {
+          "name": "WorkflowBlockEditOp",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "add",
+              "name": "Add"
+            },
+            {
+              "value": "replace",
+              "name": "Replace"
+            },
+            {
+              "value": "remove",
+              "name": "Remove"
             }
           ]
         }

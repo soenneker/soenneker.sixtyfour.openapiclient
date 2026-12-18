@@ -23,6 +23,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             else if (parseNode.GetChildNode("data") is { } nullNodeData && nullNodeData.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Data = null;
             if (parseNode.GetChildNode("find") is null) { _explicitNullValueFind = default!; _explicitNullProperties?.Remove("find"); }
             else if (parseNode.GetChildNode("find") is { } nullNodeFind && nullNodeFind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Find = null;
+            if (parseNode.GetChildNode("strength") is null) { _explicitNullValueStrength = default!; _explicitNullProperties?.Remove("strength"); }
+            else if (parseNode.GetChildNode("strength") is { } nullNodeStrength && nullNodeStrength.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Strength = null;
             if (parseNode.GetChildNode("verify") is null) { _explicitNullValueVerify = default!; _explicitNullProperties?.Remove("verify"); }
             else if (parseNode.GetChildNode("verify") is { } nullNodeVerify && nullNodeVerify.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Verify = null;
             if (parseNode.GetChildNode("wait_seconds") is null) { _explicitNullValueWaitSeconds = default!; _explicitNullProperties?.Remove("wait_seconds"); }
@@ -61,6 +63,9 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public global::Soenneker.Sixtyfour.OpenApiClient.Models.VerifyRequestFindProperty Find { get => _explicitNullValueFind; set { _explicitNullValueFind = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("find"); else _explicitNullProperties?.Remove("find"); } }
         private global::Soenneker.Sixtyfour.OpenApiClient.Models.VerifyRequestFindProperty _explicitNullValueFind = default!;
 #endif
+        /// <summary>Research depth. `high` (default, 50 credits a record) checks the record with Company Intelligence&apos;s high tier. `xhigh` (150 credits a record) runs a deep Atlas investigation of the business, about 8 minutes, on request for organizations with xHigh company research.</summary>
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.VerifyRequestStrength? Strength { get => _explicitNullValueStrength; set { _explicitNullValueStrength = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("strength"); else _explicitNullProperties?.Remove("strength"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.VerifyRequestStrength? _explicitNullValueStrength = default!;
         /// <summary>Names of the fields in data to check. Omit to check every field in data.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -107,11 +112,12 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "custom_id", n => { CustomId = n.GetStringValue(); } },
                 { "data", n => { Data = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.VerifyRequestDataProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.VerifyRequestDataProperty.CreateFromDiscriminatorValue); } },
                 { "find", n => { Find = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.VerifyRequestFindProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.VerifyRequestFindProperty.CreateFromDiscriminatorValue); } },
+                { "strength", n => { Strength = n.GetEnumValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.VerifyRequestStrength>(); } },
                 { "verify", n => { Verify = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "wait_seconds", n => { WaitSeconds = n.GetIntValue(); } },
                 { "webhook_url", n => { WebhookUrl = n.GetStringValue(); } },
@@ -127,6 +133,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             writer.WriteStringValue("custom_id", CustomId);
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.VerifyRequestDataProperty>("data", Data);
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.VerifyRequestFindProperty>("find", Find);
+            writer.WriteEnumValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.VerifyRequestStrength>("strength", Strength);
             writer.WriteCollectionOfPrimitiveValues<string>("verify", Verify);
             writer.WriteIntValue("wait_seconds", WaitSeconds);
             writer.WriteStringValue("webhook_url", WebhookUrl);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

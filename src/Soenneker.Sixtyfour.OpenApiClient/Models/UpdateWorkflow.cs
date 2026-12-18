@@ -17,6 +17,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("block_edits") is null) { _explicitNullValueBlockEdits = default!; _explicitNullProperties?.Remove("block_edits"); }
+            else if (parseNode.GetChildNode("block_edits") is { } nullNodeBlockEdits && nullNodeBlockEdits.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BlockEdits = null;
             if (parseNode.GetChildNode("definition") is null) { _explicitNullValueDefinition = default!; _explicitNullProperties?.Remove("definition"); }
             else if (parseNode.GetChildNode("definition") is { } nullNodeDefinition && nullNodeDefinition.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Definition = null;
             if (parseNode.GetChildNode("description") is null) { _explicitNullValueDescription = default!; _explicitNullProperties?.Remove("description"); }
@@ -29,6 +31,16 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             else if (parseNode.GetChildNode("revision") is { } nullNodeRevision && nullNodeRevision.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Revision = null;
         }
 
+        /// <summary>Changes to individual block settings, applied in order in one save. Use instead of `definition`. An unfinished draft or invalid result prevents the entire update.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Sixtyfour.OpenApiClient.Models.WorkflowBlockEdit>? BlockEdits { get => _explicitNullValueBlockEdits; set { _explicitNullValueBlockEdits = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("block_edits"); else _explicitNullProperties?.Remove("block_edits"); } }
+        private List<global::Soenneker.Sixtyfour.OpenApiClient.Models.WorkflowBlockEdit>? _explicitNullValueBlockEdits = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Sixtyfour.OpenApiClient.Models.WorkflowBlockEdit> BlockEdits { get => _explicitNullValueBlockEdits; set { _explicitNullValueBlockEdits = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("block_edits"); else _explicitNullProperties?.Remove("block_edits"); } }
+        private List<global::Soenneker.Sixtyfour.OpenApiClient.Models.WorkflowBlockEdit> _explicitNullValueBlockEdits = default!;
+#endif
         /// <summary>New blocks and edges, replacing the current ones. Omit to keep them.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -49,7 +61,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public string Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }
         private string _explicitNullValueDescription = default!;
 #endif
-        /// <summary>If true, the workflow cannot be edited until it is unlocked. Omit to leave it unchanged.</summary>
+        /// <summary>If true, prevents changes to blocks and edges. If false, unlocks the workflow. Omit to leave the lock unchanged.</summary>
         public bool? Locked { get => _explicitNullValueLocked; set { _explicitNullValueLocked = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locked"); else _explicitNullProperties?.Remove("locked"); } }
         private bool? _explicitNullValueLocked = default!;
         /// <summary>New name. Omit to keep the current one.</summary>
@@ -62,7 +74,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
-        /// <summary>`revision` from your last read. Required when you send `name`, `description` or `definition`. The update is refused with 409 if the workflow changed since.</summary>
+        /// <summary>`revision` from your last read. Required when you send `name`, `description`, `definition` or `block_edits`. The update is refused with 409 if the workflow changed since.</summary>
         public int? Revision { get => _explicitNullValueRevision; set { _explicitNullValueRevision = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("revision"); else _explicitNullProperties?.Remove("revision"); } }
         private int? _explicitNullValueRevision = default!;
         /// <summary>
@@ -81,8 +93,9 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
+                { "block_edits", n => { BlockEdits = n.GetCollectionOfObjectValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.WorkflowBlockEdit>(global::Soenneker.Sixtyfour.OpenApiClient.Models.WorkflowBlockEdit.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "definition", n => { Definition = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.UpdateWorkflowDefinition>(global::Soenneker.Sixtyfour.OpenApiClient.Models.UpdateWorkflowDefinition.CreateFromDiscriminatorValue); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "locked", n => { Locked = n.GetBoolValue(); } },
@@ -97,6 +110,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Sixtyfour.OpenApiClient.Models.WorkflowBlockEdit>("block_edits", BlockEdits);
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.UpdateWorkflowDefinition>("definition", Definition);
             writer.WriteStringValue("description", Description);
             writer.WriteBoolValue("locked", Locked);

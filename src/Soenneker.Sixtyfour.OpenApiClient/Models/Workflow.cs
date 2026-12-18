@@ -76,7 +76,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <summary>Start time of the most recent run in UTC. Null when it has never run.</summary>
         public DateTimeOffset? LastRunAt { get => _explicitNullValueLastRunAt; set { _explicitNullValueLastRunAt = value; AdditionalData?.Remove("last_run_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("last_run_at"); else _explicitNullProperties?.Remove("last_run_at"); } }
         private DateTimeOffset? _explicitNullValueLastRunAt = default!;
-        /// <summary>If true, the workflow cannot be edited.</summary>
+        /// <summary>If true, blocks and edges are locked. The name and description can still change.</summary>
         public bool? Locked { get => _explicitNullValueLocked; set { _explicitNullValueLocked = value; AdditionalData?.Remove("locked"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locked"); else _explicitNullProperties?.Remove("locked"); } }
         private bool? _explicitNullValueLocked = default!;
         /// <summary>Name of the workflow.</summary>
