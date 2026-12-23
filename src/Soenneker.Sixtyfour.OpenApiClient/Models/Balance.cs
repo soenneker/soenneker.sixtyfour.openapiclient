@@ -17,12 +17,24 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("api_key_limit") is null) { _explicitNullValueApiKeyLimit = default!; _explicitNullProperties?.Remove("api_key_limit"); }
+            else if (parseNode.GetChildNode("api_key_limit") is { } nullNodeApiKeyLimit && nullNodeApiKeyLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ApiKeyLimit = null;
             if (parseNode.GetChildNode("credits") is null) { _explicitNullValueCredits = default!; _explicitNullProperties?.Remove("credits"); }
             else if (parseNode.GetChildNode("credits") is { } nullNodeCredits && nullNodeCredits.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Credits = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The credit limit of the API key you called with. Null when it has none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.BalanceApiKeyLimit? ApiKeyLimit { get => _explicitNullValueApiKeyLimit; set { _explicitNullValueApiKeyLimit = value; AdditionalData?.Remove("api_key_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("api_key_limit"); else _explicitNullProperties?.Remove("api_key_limit"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.BalanceApiKeyLimit? _explicitNullValueApiKeyLimit = default!;
+#nullable restore
+#else
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.BalanceApiKeyLimit ApiKeyLimit { get => _explicitNullValueApiKeyLimit; set { _explicitNullValueApiKeyLimit = value; AdditionalData?.Remove("api_key_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("api_key_limit"); else _explicitNullProperties?.Remove("api_key_limit"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.BalanceApiKeyLimit _explicitNullValueApiKeyLimit = default!;
+#endif
         /// <summary>Credits your organization can spend now.</summary>
         public double? Credits { get => _explicitNullValueCredits; set { _explicitNullValueCredits = value; AdditionalData?.Remove("credits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("credits"); else _explicitNullProperties?.Remove("credits"); } }
         private double? _explicitNullValueCredits = default!;
@@ -51,6 +63,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "api_key_limit", n => { ApiKeyLimit = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.BalanceApiKeyLimit>(global::Soenneker.Sixtyfour.OpenApiClient.Models.BalanceApiKeyLimit.CreateFromDiscriminatorValue); } },
                 { "credits", n => { Credits = n.GetDoubleValue(); } },
             };
         }
@@ -61,6 +74,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.BalanceApiKeyLimit>("api_key_limit", ApiKeyLimit);
             writer.WriteDoubleValue("credits", Credits);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

@@ -7508,7 +7508,7 @@
           "Jobs"
         ],
         "summary": "Create Job Download Links",
-        "description": "Creates private download links valid for up to ten minutes for the highest result block\u0027s downloadable CSV and NDJSON files. Requires a signed-in person with export access to the Job. API keys and organization machine clients cannot mint these links; download the Job\u0027s existing \u0060download_url\u0060 with your own API key instead. Uses the file-download rate limit.",
+        "description": "Creates browser links for the final CSV and NDJSON files of a workflow run or the CSV, JSON or NDJSON file of an export. Links expire after ten minutes. Open them while signed in to the same Sixtyfour account, organization and team. Sixtyfour checks export access when you request a link and again when you download. API keys and organization machine clients cannot mint these links; download the Job\u0027s existing \u0060download_url\u0060 with your own API key instead. Uses the file-download rate limit.",
         "operationId": "CreateJobDownloadLinksV1JobsJobIdDownloadLinksPost",
         "parameters": [
           {
@@ -7523,7 +7523,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Private, non-cacheable links for the Job\u0027s final CSV and NDJSON result files.",
+            "description": "Private, non-cacheable links for the Job\u0027s final result files.",
             "headers": {
               "Cache-Control": {
                 "description": "Prevents caching of the response.",
@@ -7544,7 +7544,7 @@
                       "filename": "results.csv",
                       "content_type": "text/csv",
                       "row_count": 42,
-                      "url": "https://api.sixtyfour.ai/v1/jobs/result-files/download#\u003Cshort-lived-link\u003E",
+                      "url": "https://app.sixtyfour.ai/api/jobs/result-files/download#\u003Cshort-lived-link\u003E",
                       "expires_at": "2026-11-22T20:10:00Z"
                     }
                   ]
@@ -20213,7 +20213,7 @@
           "Account"
         ],
         "summary": "Get Balance",
-        "description": "Returns your organization\u0027s credit balance. Free.",
+        "description": "Returns your organization\u0027s credit balance, and what is left of your API key\u0027s credit limit. Free.",
         "operationId": "GetBalanceV1BalanceGet",
         "responses": {
           "200": {
@@ -38636,12 +38636,19 @@
       "Balance": {
         "examples": [
           {
+            "api_key_limit": {
+              "limit_credits": 500,
+              "remaining_credits": 380,
+              "reset": "never",
+              "spent_credits": 120
+            },
             "credits": 1842.5
           }
         ],
         "title": "Balance",
         "required": [
-          "credits"
+          "credits",
+          "api_key_limit"
         ],
         "type": "object",
         "properties": {
@@ -38649,6 +38656,9 @@
             "title": "Credits",
             "type": "number",
             "description": "Credits your organization can spend now."
+          },
+          "api_key_limit": {
+            "$ref": "#/components/schemas/BalanceApiKeyLimit"
           }
         }
       },
@@ -41353,6 +41363,9 @@
             ],
             "description": "Deprecated compatibility field. Use the response envelope\u0027s \u0060investigation.id\u0060.",
             "deprecated": true
+          },
+          "identity_review": {
+            "$ref": "#/components/schemas/EnrichmentJobResultIdentityReviewProperty"
           }
         }
       },
@@ -43863,7 +43876,7 @@
           "content_type": {
             "title": "Content Type",
             "type": "string",
-            "description": "MIME type of the CSV or NDJSON result file."
+            "description": "MIME type of the CSV, JSON or NDJSON result file."
           },
           "row_count": {
             "title": "Row Count",
@@ -43873,7 +43886,7 @@
           "url": {
             "title": "Url",
             "type": "string",
-            "description": "Private link for this one file. Open in a browser, or POST its fragment as a ticket form field to the URL before the #."
+            "description": "Open in a browser signed in to the same account, organization and team that requested the link. Requires current export access."
           },
           "expires_at": {
             "title": "Expires At",
@@ -43896,7 +43909,7 @@
             "items": {
               "$ref": "#/components/schemas/JobDownloadLinkFile"
             },
-            "description": "Download links for the highest result block, in result order."
+            "description": "Links for the export file or the final workflow block\u0027s files, in result order."
           }
         }
       },
@@ -52275,6 +52288,51 @@
         ],
         "description": "Deprecated. Use \u0060cost_credits\u0060. The same amount in tenths of a credit.",
         "deprecated": true
+      },
+      "BalanceApiKeyLimit": {
+        "title": "ApiKeyLimit",
+        "required": [
+          "limit_credits",
+          "spent_credits",
+          "remaining_credits",
+          "reset"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "limit_credits": {
+            "title": "Limit Credits",
+            "type": "number",
+            "description": "Credits this API key may spend."
+          },
+          "spent_credits": {
+            "title": "Spent Credits",
+            "type": "number",
+            "description": "Credits this API key has spent or holds for running work."
+          },
+          "remaining_credits": {
+            "title": "Remaining Credits",
+            "type": "number",
+            "description": "Credits left before this API key can start no more paid work."
+          },
+          "reset": {
+            "$ref": "#/components/schemas/ApiKeyLimitReset"
+          }
+        },
+        "description": "The credit limit of the API key you called with. Null when it has none.",
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ApiKeyLimit"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The credit limit of the API key you called with. Null when it has none."
+        }
       },
       "BatchInvestigationsItemsItem": {
         "anyOf": [
@@ -69786,6 +69844,14 @@
         ],
         "description": "Per requested field, nested like the request: its confidence (0-100), justification and sources. xHigh also names the research graph nodes the value rests on."
       },
+      "EnrichmentJobResultIdentityReviewProperty": {
+        "title": "Identity Review",
+        "type": [
+          "null",
+          "object"
+        ],
+        "description": "High identity review with status reviewed, disputed or unavailable and a fields map of disputed answers."
+      },
       "FieldValuesItemFilterSnippetProperty": {
         "title": "Filter Snippet",
         "type": [
@@ -70536,6 +70602,29 @@
       },
       "TeamConnectionsActionsPropertyAdditionalProperties": {
         "type": "object"
+      },
+      "ApiKeyLimitReset": {
+        "title": "Reset",
+        "enum": [
+          "never",
+          "monthly"
+        ],
+        "type": "string",
+        "description": "\u0060never\u0060 counts everything the key has spent. \u0060monthly\u0060 starts again on the 1st of each month, UTC.",
+        "x-ms-enum": {
+          "name": "ApiKeyLimitReset",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "never",
+              "name": "Never"
+            },
+            {
+              "value": "monthly",
+              "name": "Monthly"
+            }
+          ]
+        }
       },
       "AtlasEngineOptionEngine": {
         "title": "Engine",
@@ -74435,6 +74524,36 @@
     }
   ],
   "x-client-unused-schemas": {
+    "ApiKeyLimit": {
+      "title": "ApiKeyLimit",
+      "required": [
+        "limit_credits",
+        "spent_credits",
+        "remaining_credits",
+        "reset"
+      ],
+      "type": "object",
+      "properties": {
+        "limit_credits": {
+          "title": "Limit Credits",
+          "type": "number",
+          "description": "Credits this API key may spend."
+        },
+        "spent_credits": {
+          "title": "Spent Credits",
+          "type": "number",
+          "description": "Credits this API key has spent or holds for running work."
+        },
+        "remaining_credits": {
+          "title": "Remaining Credits",
+          "type": "number",
+          "description": "Credits left before this API key can start no more paid work."
+        },
+        "reset": {
+          "$ref": "#/components/schemas/ApiKeyLimitReset"
+        }
+      }
+    },
     "AtlasMonitorSource": {
       "title": "AtlasMonitorSource",
       "type": "object",
@@ -76135,6 +76254,14 @@
       ],
       "description": "Per requested field, nested like the request: its confidence (0-100), justification and sources. xHigh also names the research graph nodes the value rests on."
     },
+    "EnrichmentJobResultIdentityReview": {
+      "title": "Identity Review",
+      "type": [
+        "null",
+        "object"
+      ],
+      "description": "High identity review with status reviewed, disputed or unavailable and a fields map of disputed answers."
+    },
     "FieldValuesItemFilterSnippet": {
       "title": "Filter Snippet",
       "type": [
@@ -77040,6 +77167,9 @@
           ],
           "description": "Deprecated compatibility field. Use the response envelope\u0027s \u0060investigation.id\u0060.",
           "deprecated": true
+        },
+        "identity_review": {
+          "$ref": "#/components/schemas/JobStatusJobStatusJobIdGet200ResponseOneOf2ResultEnrichmentJobResultIdentityReview"
         }
       }
     },
@@ -77101,6 +77231,14 @@
         "object"
       ],
       "description": "Per requested field, nested like the request: its confidence (0-100), justification and sources. xHigh also names the research graph nodes the value rests on."
+    },
+    "JobStatusJobStatusJobIdGet200ResponseOneOf2ResultEnrichmentJobResultIdentityReview": {
+      "title": "Identity Review",
+      "type": [
+        "null",
+        "object"
+      ],
+      "description": "High identity review with status reviewed, disputed or unavailable and a fields map of disputed answers."
     }
   }
 }

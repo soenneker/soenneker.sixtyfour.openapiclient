@@ -34,7 +34,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.V1.Jobs.Item.DownloadLinks
         {
         }
         /// <summary>
-        /// Creates private download links valid for up to ten minutes for the highest result block&apos;s downloadable CSV and NDJSON files. Requires a signed-in person with export access to the Job. API keys and organization machine clients cannot mint these links; download the Job&apos;s existing `download_url` with your own API key instead. Uses the file-download rate limit.
+        /// Creates browser links for the final CSV and NDJSON files of a workflow run or the CSV, JSON or NDJSON file of an export. Links expire after ten minutes. Open them while signed in to the same Sixtyfour account, organization and team. Sixtyfour checks export access when you request a link and again when you download. API keys and organization machine clients cannot mint these links; download the Job&apos;s existing `download_url` with your own API key instead. Uses the file-download rate limit.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Sixtyfour.OpenApiClient.Models.JobDownloadLinks"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -77,7 +77,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.V1.Jobs.Item.DownloadLinks
             return await RequestAdapter.SendAsync<global::Soenneker.Sixtyfour.OpenApiClient.Models.JobDownloadLinks>(requestInfo, global::Soenneker.Sixtyfour.OpenApiClient.Models.JobDownloadLinks.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates private download links valid for up to ten minutes for the highest result block&apos;s downloadable CSV and NDJSON files. Requires a signed-in person with export access to the Job. API keys and organization machine clients cannot mint these links; download the Job&apos;s existing `download_url` with your own API key instead. Uses the file-download rate limit.
+        /// Creates browser links for the final CSV and NDJSON files of a workflow run or the CSV, JSON or NDJSON file of an export. Links expire after ten minutes. Open them while signed in to the same Sixtyfour account, organization and team. Sixtyfour checks export access when you request a link and again when you download. API keys and organization machine clients cannot mint these links; download the Job&apos;s existing `download_url` with your own API key instead. Uses the file-download rate limit.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -23,6 +23,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             else if (parseNode.GetChildNode("field_confidence") is { } nullNodeFieldConfidence && nullNodeFieldConfidence.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FieldConfidence = null;
             if (parseNode.GetChildNode("findings") is null) { _explicitNullValueFindings = default!; _explicitNullProperties?.Remove("findings"); }
             else if (parseNode.GetChildNode("findings") is { } nullNodeFindings && nullNodeFindings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Findings = null;
+            if (parseNode.GetChildNode("identity_review") is null) { _explicitNullValueIdentityReview = default!; _explicitNullProperties?.Remove("identity_review"); }
+            else if (parseNode.GetChildNode("identity_review") is { } nullNodeIdentityReview && nullNodeIdentityReview.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IdentityReview = null;
             if (parseNode.GetChildNode("investigation_id") is null) { _explicitNullValueInvestigationId = default!; _explicitNullProperties?.Remove("investigation_id"); }
             else if (parseNode.GetChildNode("investigation_id") is { } nullNodeInvestigationId && nullNodeInvestigationId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InvestigationId = null;
             if (parseNode.GetChildNode("notes") is null) { _explicitNullValueNotes = default!; _explicitNullProperties?.Remove("notes"); }
@@ -64,6 +66,16 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
 #else
         public UntypedNode Findings { get => _explicitNullValueFindings; set { _explicitNullValueFindings = value; AdditionalData?.Remove("findings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("findings"); else _explicitNullProperties?.Remove("findings"); } }
         private UntypedNode _explicitNullValueFindings = default!;
+#endif
+        /// <summary>High identity review with status reviewed, disputed or unavailable and a fields map of disputed answers.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.EnrichmentJobResultIdentityReviewProperty? IdentityReview { get => _explicitNullValueIdentityReview; set { _explicitNullValueIdentityReview = value; AdditionalData?.Remove("identity_review"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("identity_review"); else _explicitNullProperties?.Remove("identity_review"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.EnrichmentJobResultIdentityReviewProperty? _explicitNullValueIdentityReview = default!;
+#nullable restore
+#else
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.EnrichmentJobResultIdentityReviewProperty IdentityReview { get => _explicitNullValueIdentityReview; set { _explicitNullValueIdentityReview = value; AdditionalData?.Remove("identity_review"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("identity_review"); else _explicitNullProperties?.Remove("identity_review"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.EnrichmentJobResultIdentityReviewProperty _explicitNullValueIdentityReview = default!;
 #endif
         /// <summary>Deprecated compatibility field. Use the response envelope&apos;s `investigation.id`.</summary>
         [Obsolete("")]
@@ -129,11 +141,12 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "confidence_score", n => { ConfidenceScore = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.CompanyIntelligenceResultConfidenceScore>(global::Soenneker.Sixtyfour.OpenApiClient.Models.CompanyIntelligenceResultConfidenceScore.CreateFromDiscriminatorValue); } },
                 { "field_confidence", n => { FieldConfidence = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.EnrichmentJobResultFieldConfidenceProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.EnrichmentJobResultFieldConfidenceProperty.CreateFromDiscriminatorValue); } },
                 { "findings", n => { Findings = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "identity_review", n => { IdentityReview = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.EnrichmentJobResultIdentityReviewProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.EnrichmentJobResultIdentityReviewProperty.CreateFromDiscriminatorValue); } },
                 { "investigation_id", n => { InvestigationId = n.GetStringValue(); } },
                 { "notes", n => { Notes = n.GetStringValue(); } },
                 { "references", n => { References = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.EnrichmentJobResultReferencesProperty>(global::Soenneker.Sixtyfour.OpenApiClient.Models.EnrichmentJobResultReferencesProperty.CreateFromDiscriminatorValue); } },
@@ -150,6 +163,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.CompanyIntelligenceResultConfidenceScore>("confidence_score", ConfidenceScore);
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.EnrichmentJobResultFieldConfidenceProperty>("field_confidence", FieldConfidence);
             writer.WriteObjectValue<UntypedNode>("findings", Findings);
+            writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.EnrichmentJobResultIdentityReviewProperty>("identity_review", IdentityReview);
             writer.WriteStringValue("investigation_id", InvestigationId);
             writer.WriteStringValue("notes", Notes);
             writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.EnrichmentJobResultReferencesProperty>("references", References);

@@ -34,7 +34,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.V1.Balance
         {
         }
         /// <summary>
-        /// Returns your organization&apos;s credit balance. Free.
+        /// Returns your organization&apos;s credit balance, and what is left of your API key&apos;s credit limit. Free.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Sixtyfour.OpenApiClient.Models.Balance"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -77,7 +77,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.V1.Balance
             return await RequestAdapter.SendAsync<global::Soenneker.Sixtyfour.OpenApiClient.Models.Balance>(requestInfo, global::Soenneker.Sixtyfour.OpenApiClient.Models.Balance.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns your organization&apos;s credit balance. Free.
+        /// Returns your organization&apos;s credit balance, and what is left of your API key&apos;s credit limit. Free.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
