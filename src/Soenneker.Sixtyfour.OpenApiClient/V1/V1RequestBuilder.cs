@@ -25,6 +25,7 @@ using Soenneker.Sixtyfour.OpenApiClient.V1.ReversePhone;
 using Soenneker.Sixtyfour.OpenApiClient.V1.Schedules;
 using Soenneker.Sixtyfour.OpenApiClient.V1.Skills;
 using Soenneker.Sixtyfour.OpenApiClient.V1.Templates;
+using Soenneker.Sixtyfour.OpenApiClient.V1.Usage;
 using Soenneker.Sixtyfour.OpenApiClient.V1.Verify;
 using Soenneker.Sixtyfour.OpenApiClient.V1.Webhooks;
 using Soenneker.Sixtyfour.OpenApiClient.V1.Workflows;
@@ -160,6 +161,11 @@ namespace Soenneker.Sixtyfour.OpenApiClient.V1
         public global::Soenneker.Sixtyfour.OpenApiClient.V1.Templates.TemplatesRequestBuilder Templates
         {
             get => new global::Soenneker.Sixtyfour.OpenApiClient.V1.Templates.TemplatesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The usage property</summary>
+        public global::Soenneker.Sixtyfour.OpenApiClient.V1.Usage.UsageRequestBuilder Usage
+        {
+            get => new global::Soenneker.Sixtyfour.OpenApiClient.V1.Usage.UsageRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The verify property</summary>
         public global::Soenneker.Sixtyfour.OpenApiClient.V1.Verify.VerifyRequestBuilder Verify

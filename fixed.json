@@ -20329,6 +20329,447 @@
         }
       }
     },
+    "/v1/usage": {
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "Get Usage",
+        "description": "Returns the credits spent with API keys, by day, product, charge label or API key, as the Usage page counts them. Free.\n\nBy default only the calling key\u0027s spend. The window is at most 90 days; times without an offset are UTC.",
+        "operationId": "GetUsageV1UsageGet",
+        "parameters": [
+          {
+            "name": "start_at",
+            "in": "query",
+            "description": "Start of the window, ISO 8601. Defaults to 30 days before \u0060end_at\u0060.",
+            "schema": {
+              "title": "Start At",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Start of the window, ISO 8601. Defaults to 30 days before \u0060end_at\u0060.",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "end_at",
+            "in": "query",
+            "description": "End of the window, ISO 8601, exclusive. Defaults to now.",
+            "schema": {
+              "title": "End At",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "End of the window, ISO 8601, exclusive. Defaults to now.",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "group_by",
+            "in": "query",
+            "description": "Group totals by UTC \u0060day\u0060, \u0060product\u0060, charge \u0060label\u0060 or \u0060api_key\u0060.",
+            "schema": {
+              "$ref": "#/components/schemas/GetUsageV1UsageGetGroupByParameter"
+            }
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "description": "\u0060api_key\u0060 (default) reads only the calling key. \u0060organization\u0060 reads every API key in your organization; it needs a key created by an organization admin or owner who still holds that role.",
+            "schema": {
+              "$ref": "#/components/schemas/GetUsageV1UsageGetScopeParameter"
+            }
+          },
+          {
+            "name": "api_key_id",
+            "in": "query",
+            "description": "With \u0060scope=organization\u0060, only this API key\u0027s spend.",
+            "schema": {
+              "title": "Api Key Id",
+              "type": [
+                "null",
+                "integer"
+              ],
+              "description": "With \u0060scope=organization\u0060, only this API key\u0027s spend."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Usage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobValidationError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "More than 60 requests per minute per organization. Retry after the delay in Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds before retrying",
+                "schema": {
+                  "type": "string",
+                  "example": "1"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            },
+            "x-rate-limit": {
+              "requests": 60,
+              "period_seconds": 60,
+              "scope": "organization"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/usage/calls": {
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "List Usage Calls",
+        "description": "Lists the calls made with API keys, newest first: endpoint, outcome and credits, with the request and response on request. Free.\n\nBy default only the calling key\u0027s calls. The window is at most 90 days; times without an offset are UTC.\nStatus checks (\u0060/job-status\u0060) are not listed.",
+        "operationId": "ListUsageCallsV1UsageCallsGet",
+        "parameters": [
+          {
+            "name": "start_at",
+            "in": "query",
+            "description": "Start of the window, ISO 8601. Defaults to 30 days before \u0060end_at\u0060.",
+            "schema": {
+              "title": "Start At",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Start of the window, ISO 8601. Defaults to 30 days before \u0060end_at\u0060.",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "end_at",
+            "in": "query",
+            "description": "End of the window, ISO 8601, exclusive. Defaults to now.",
+            "schema": {
+              "title": "End At",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "End of the window, ISO 8601, exclusive. Defaults to now.",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "description": "\u0060api_key\u0060 (default) reads only the calling key. \u0060organization\u0060 reads every API key in your organization; it needs a key created by an organization admin or owner who still holds that role.",
+            "schema": {
+              "$ref": "#/components/schemas/ListUsageCallsV1UsageCallsGetScopeParameter"
+            }
+          },
+          {
+            "name": "api_key_id",
+            "in": "query",
+            "description": "With \u0060scope=organization\u0060, only this API key\u0027s calls.",
+            "schema": {
+              "title": "Api Key Id",
+              "type": [
+                "null",
+                "integer"
+              ],
+              "description": "With \u0060scope=organization\u0060, only this API key\u0027s calls."
+            }
+          },
+          {
+            "name": "include_input",
+            "in": "query",
+            "description": "Include each call\u0027s stored request. It can hold the names, emails and other details you sent.",
+            "schema": {
+              "title": "Include Input",
+              "type": "boolean",
+              "description": "Include each call\u0027s stored request. It can hold the names, emails and other details you sent.",
+              "default": false
+            }
+          },
+          {
+            "name": "include_output",
+            "in": "query",
+            "description": "Include each call\u0027s stored response.",
+            "schema": {
+              "title": "Include Output",
+              "type": "boolean",
+              "description": "Include each call\u0027s stored response.",
+              "default": false
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Calls per page.",
+            "schema": {
+              "title": "Page Size",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "description": "Calls per page.",
+              "default": 50
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "\u0060next_cursor\u0060 from the previous page, with the same other parameters.",
+            "schema": {
+              "title": "Cursor",
+              "maxLength": 2048,
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "\u0060next_cursor\u0060 from the previous page, with the same other parameters."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsageCalls"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobValidationError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "More than 60 requests per minute per organization. Retry after the delay in Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds before retrying",
+                "schema": {
+                  "type": "string",
+                  "example": "1"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicJobError"
+                }
+              }
+            },
+            "x-rate-limit": {
+              "requests": 60,
+              "period_seconds": 60,
+              "scope": "organization"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      }
+    },
     "/v1/templates": {
       "get": {
         "tags": [
@@ -50550,6 +50991,297 @@
           }
         }
       },
+      "Usage": {
+        "examples": [
+          {
+            "charges": 31,
+            "credits": 42.5,
+            "end_at": "2026-12-17T00:00:00Z",
+            "group_by": "api_key",
+            "groups": [
+              {
+                "api_key_id": 812,
+                "api_key_name": "prod-enrichment",
+                "charges": 20,
+                "credits": 30.0,
+                "key": "812"
+              },
+              {
+                "api_key_id": 815,
+                "api_key_name": "staging",
+                "charges": 11,
+                "credits": 12.5,
+                "key": "815"
+              }
+            ],
+            "scope": "organization",
+            "start_at": "2026-11-17T00:00:00Z"
+          }
+        ],
+        "title": "Usage",
+        "required": [
+          "start_at",
+          "end_at",
+          "scope",
+          "group_by",
+          "credits",
+          "charges",
+          "groups"
+        ],
+        "type": "object",
+        "properties": {
+          "start_at": {
+            "title": "Start At",
+            "type": "string",
+            "description": "Start of the window, inclusive.",
+            "format": "date-time"
+          },
+          "end_at": {
+            "title": "End At",
+            "type": "string",
+            "description": "End of the window, exclusive.",
+            "format": "date-time"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/UsageScope"
+          },
+          "group_by": {
+            "$ref": "#/components/schemas/UsageGroupBy"
+          },
+          "credits": {
+            "title": "Credits",
+            "type": "number",
+            "description": "Credits spent with API keys in the window, including credits held for runs still in progress. A released hold drops out. Spend made in the app without an API key is not included."
+          },
+          "charges": {
+            "title": "Charges",
+            "type": "integer",
+            "description": "Number of charges and holds in the window."
+          },
+          "groups": {
+            "title": "Groups",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UsageGroup"
+            },
+            "description": "Totals per line: by day oldest first, otherwise largest first."
+          }
+        }
+      },
+      "UsageCall": {
+        "title": "UsageCall",
+        "required": [
+          "call_id",
+          "called_at",
+          "api_key_id",
+          "api_key_name",
+          "endpoint",
+          "status",
+          "http_status_code",
+          "credits",
+          "duration_ms",
+          "omitted"
+        ],
+        "type": "object",
+        "properties": {
+          "call_id": {
+            "title": "Call Id",
+            "type": "integer",
+            "description": "The call\u0027s ID."
+          },
+          "called_at": {
+            "title": "Called At",
+            "type": "string",
+            "description": "When the call was made, UTC.",
+            "format": "date-time"
+          },
+          "api_key_id": {
+            "title": "Api Key Id",
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The API key that made the call."
+          },
+          "api_key_name": {
+            "title": "Api Key Name",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The key\u0027s name. A revoked key keeps its name."
+          },
+          "endpoint": {
+            "title": "Endpoint",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The endpoint called, such as \u0060/enrich-lead\u0060 or \u0060/v1/jobs\u0060."
+          },
+          "status": {
+            "title": "Status",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The call\u0027s outcome as recorded: \u0060success\u0060, \u0060error\u0060 or \u0060pending\u0060."
+          },
+          "http_status_code": {
+            "title": "Http Status Code",
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The HTTP status the call returned, when recorded."
+          },
+          "credits": {
+            "title": "Credits",
+            "type": "number",
+            "description": "Credits recorded for the call, as the Usage page\u0027s API logs show them. A Job\u0027s later per-row charges are in \u0060GET /v1/usage\u0060."
+          },
+          "duration_ms": {
+            "title": "Duration Ms",
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "How long the call took, in milliseconds, when recorded."
+          },
+          "error_message": {
+            "title": "Error Message",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Why the call failed, when it did."
+          },
+          "input": {
+            "title": "Input",
+            "description": "With \u0060include_input=true\u0060, the request as stored. Absent otherwise."
+          },
+          "output": {
+            "title": "Output",
+            "description": "With \u0060include_output=true\u0060, the response as stored. Absent otherwise."
+          },
+          "omitted": {
+            "title": "Omitted",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "\u0060input\u0060 or \u0060output\u0060 when it was asked for but is larger than 64 KB, so it is returned as null."
+          }
+        }
+      },
+      "UsageCalls": {
+        "examples": [
+          {
+            "end_at": "2026-12-17T00:00:00Z",
+            "items": [
+              {
+                "api_key_id": 812,
+                "api_key_name": "prod-enrichment",
+                "call_id": 98123,
+                "called_at": "2026-12-16T18:04:11Z",
+                "credits": 1.0,
+                "duration_ms": 2140,
+                "endpoint": "/find-email",
+                "http_status_code": 200,
+                "omitted": [],
+                "status": "success"
+              }
+            ],
+            "next_cursor": "eyJwIjogIi4uLiJ9",
+            "scope": "api_key",
+            "start_at": "2026-11-17T00:00:00Z"
+          }
+        ],
+        "title": "UsageCalls",
+        "required": [
+          "scope",
+          "start_at",
+          "end_at",
+          "items",
+          "next_cursor"
+        ],
+        "type": "object",
+        "properties": {
+          "scope": {
+            "$ref": "#/components/schemas/UsageCallsScope"
+          },
+          "start_at": {
+            "title": "Start At",
+            "type": "string",
+            "description": "Start of the window, inclusive.",
+            "format": "date-time"
+          },
+          "end_at": {
+            "title": "End At",
+            "type": "string",
+            "description": "End of the window, exclusive.",
+            "format": "date-time"
+          },
+          "items": {
+            "title": "Items",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UsageCall"
+            },
+            "description": "Calls in this page, newest first."
+          },
+          "next_cursor": {
+            "title": "Next Cursor",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Pass as cursor to read the next page. Null when no more results remain."
+          }
+        }
+      },
+      "UsageGroup": {
+        "title": "UsageGroup",
+        "required": [
+          "key",
+          "credits",
+          "charges"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string",
+            "description": "The UTC day (YYYY-MM-DD), product, charge label or API key id this line totals."
+          },
+          "credits": {
+            "title": "Credits",
+            "type": "number",
+            "description": "Credits spent, including credits held for runs still in progress."
+          },
+          "charges": {
+            "title": "Charges",
+            "type": "integer",
+            "description": "Number of charges and holds."
+          },
+          "api_key_id": {
+            "title": "Api Key Id",
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "With \u0060group_by=api_key\u0060, the API key this line totals. Otherwise null."
+          },
+          "api_key_name": {
+            "title": "Api Key Name",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "With \u0060group_by=api_key\u0060, the key\u0027s name, which a revoked key keeps. Null otherwise."
+          }
+        }
+      },
       "V1EnrichLeadInfo": {
         "examples": [
           {
@@ -73866,6 +74598,85 @@
           }
         ]
       },
+      "UsageScope": {
+        "title": "Scope",
+        "enum": [
+          "api_key",
+          "organization"
+        ],
+        "type": "string",
+        "description": "Whose spend this is: the calling key\u0027s, or every API key\u0027s in your organization.",
+        "x-ms-enum": {
+          "name": "UsageScope",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "api_key",
+              "name": "ApiKey"
+            },
+            {
+              "value": "organization",
+              "name": "Organization"
+            }
+          ]
+        }
+      },
+      "UsageGroupBy": {
+        "title": "Group By",
+        "enum": [
+          "day",
+          "product",
+          "label",
+          "api_key"
+        ],
+        "type": "string",
+        "description": "What each line in \u0060groups\u0060 totals.",
+        "x-ms-enum": {
+          "name": "UsageGroupBy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "day",
+              "name": "Day"
+            },
+            {
+              "value": "product",
+              "name": "Product"
+            },
+            {
+              "value": "label",
+              "name": "Label"
+            },
+            {
+              "value": "api_key",
+              "name": "ApiKey"
+            }
+          ]
+        }
+      },
+      "UsageCallsScope": {
+        "title": "Scope",
+        "enum": [
+          "api_key",
+          "organization"
+        ],
+        "type": "string",
+        "description": "Whose calls these are: the calling key\u0027s, or every API key\u0027s in your organization.",
+        "x-ms-enum": {
+          "name": "UsageCallsScope",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "api_key",
+              "name": "ApiKey"
+            },
+            {
+              "value": "organization",
+              "name": "Organization"
+            }
+          ]
+        }
+      },
       "V1EnrichLeadInfoTier": {
         "title": "Tier",
         "description": "Research depth and price. See [Credits \u0026 Pricing](/guides/credits-and-pricing). Default: \u0060low\u0060.",
@@ -74198,6 +75009,85 @@
             "type": "null"
           }
         ]
+      },
+      "GetUsageV1UsageGetGroupByParameter": {
+        "title": "Group By",
+        "enum": [
+          "day",
+          "product",
+          "label",
+          "api_key"
+        ],
+        "type": "string",
+        "description": "Group totals by UTC \u0060day\u0060, \u0060product\u0060, charge \u0060label\u0060 or \u0060api_key\u0060.",
+        "x-ms-enum": {
+          "name": "GetUsageV1UsageGetGroupByParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "day",
+              "name": "Day"
+            },
+            {
+              "value": "product",
+              "name": "Product"
+            },
+            {
+              "value": "label",
+              "name": "Label"
+            },
+            {
+              "value": "api_key",
+              "name": "ApiKey"
+            }
+          ]
+        }
+      },
+      "GetUsageV1UsageGetScopeParameter": {
+        "title": "Scope",
+        "enum": [
+          "api_key",
+          "organization"
+        ],
+        "type": "string",
+        "description": "\u0060api_key\u0060 (default) reads only the calling key. \u0060organization\u0060 reads every API key in your organization; it needs a key created by an organization admin or owner who still holds that role.",
+        "x-ms-enum": {
+          "name": "GetUsageV1UsageGetScopeParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "api_key",
+              "name": "ApiKey"
+            },
+            {
+              "value": "organization",
+              "name": "Organization"
+            }
+          ]
+        }
+      },
+      "ListUsageCallsV1UsageCallsGetScopeParameter": {
+        "title": "Scope",
+        "enum": [
+          "api_key",
+          "organization"
+        ],
+        "type": "string",
+        "description": "\u0060api_key\u0060 (default) reads only the calling key. \u0060organization\u0060 reads every API key in your organization; it needs a key created by an organization admin or owner who still holds that role.",
+        "x-ms-enum": {
+          "name": "ListUsageCallsV1UsageCallsGetScopeParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "api_key",
+              "name": "ApiKey"
+            },
+            {
+              "value": "organization",
+              "name": "Organization"
+            }
+          ]
+        }
       },
       "ListInvestigationsV1AtlasInvestigationsGetSharedParameter": {
         "title": "Shared",
