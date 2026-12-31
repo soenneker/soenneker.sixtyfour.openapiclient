@@ -11428,7 +11428,7 @@
         },
         "responses": {
           "200": {
-            "description": "Email verification verdict and confidence score.",
+            "description": "Email verification verdict, confidence score and optional sign-up screen.",
             "content": {
               "application/json": {
                 "schema": {
@@ -35443,7 +35443,7 @@
           "Media"
         ],
         "summary": "Fetch an image or PDF returned by an enrichment",
-        "description": "Serve one image or PDF referenced by an enrichment result.\n\nUnguessable, and kept until the investigation that saved the image, or\nits organization, is permanently deleted; embed or link directly.\nOrganizations with customer-managed encryption must send their API key.",
+        "description": "Serve one image or PDF referenced by an enrichment result.\n\nUnguessable, and kept until the investigation that saved the image, or\nits organization, is permanently deleted; embed or link directly.\nOrganizations with customer-managed encryption must send an API key that\ncan read an investigation or run using the file.",
         "operationId": "GetMediaV1MediaTokenGet",
         "parameters": [
           {
@@ -35791,7 +35791,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/VerifyEmailRequest"
+                "$ref": "#/components/schemas/LegacyVerifyEmailRequest"
               }
             }
           },
@@ -44825,6 +44825,27 @@
           }
         }
       },
+      "LegacyVerifyEmailRequest": {
+        "examples": [
+          {
+            "email": "saarth.work@example.com"
+          }
+        ],
+        "title": "LegacyVerifyEmailRequest",
+        "required": [
+          "email"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "title": "Email",
+            "maxLength": 320,
+            "minLength": 3,
+            "type": "string",
+            "description": "The email address to check."
+          }
+        }
+      },
       "LinkedInEnrichRequest": {
         "title": "LinkedInEnrichRequest",
         "required": [
@@ -46911,6 +46932,9 @@
               "integer"
             ],
             "description": "Likelihood that the address can receive mail, from 0 to 100. Higher is better. Null when unavailable."
+          },
+          "osint": {
+            "$ref": "#/components/schemas/PublicVerifyEmailResponseOsint"
           }
         }
       },
@@ -51623,6 +51647,12 @@
             "minLength": 3,
             "type": "string",
             "description": "The email address to check."
+          },
+          "osint": {
+            "title": "Osint",
+            "type": "boolean",
+            "description": "If true, include a sign-up decision based on deliverability and disposable-domain checks. If false or omitted, check deliverability only.",
+            "default": false
           }
         }
       },
@@ -54079,6 +54109,41 @@
               "type": "null"
             }
           ]
+        }
+      },
+      "PublicVerifyEmailResponseOsint": {
+        "title": "EmailScreening",
+        "required": [
+          "decision",
+          "risk_flags"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "decision": {
+            "$ref": "#/components/schemas/EmailScreeningDecision"
+          },
+          "risk_flags": {
+            "title": "Risk Flags",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EmailScreeningRiskFlagsItem"
+            }
+          }
+        },
+        "description": "Optional email screen. Only an undeliverable address or a confirmed disposable domain triggers rejection.",
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/EmailScreening"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional email screen. Only an undeliverable address or a confirmed disposable domain triggers rejection."
         }
       },
       "PutConnectionRequestSignIn": {
@@ -71979,6 +72044,54 @@
           ]
         }
       },
+      "EmailScreeningDecision": {
+        "title": "Decision",
+        "enum": [
+          "approve",
+          "review",
+          "reject"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "EmailScreeningDecision",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "approve",
+              "name": "Approve"
+            },
+            {
+              "value": "review",
+              "name": "Review"
+            },
+            {
+              "value": "reject",
+              "name": "Reject"
+            }
+          ]
+        }
+      },
+      "EmailScreeningRiskFlagsItem": {
+        "enum": [
+          "undeliverable_email",
+          "disposable_email"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "EmailScreeningRiskFlagsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "undeliverable_email",
+              "name": "UndeliverableEmail"
+            },
+            {
+              "value": "disposable_email",
+              "name": "DisposableEmail"
+            }
+          ]
+        }
+      },
       "EnrichCompanyInfoTier": {
         "title": "Tier",
         "description": "Research depth and price. See [Credits \u0026 Pricing](/guides/credits-and-pricing). Default: \u0060low\u0060.",
@@ -75505,6 +75618,26 @@
         }
       },
       "additionalProperties": false
+    },
+    "EmailScreening": {
+      "title": "EmailScreening",
+      "required": [
+        "decision",
+        "risk_flags"
+      ],
+      "type": "object",
+      "properties": {
+        "decision": {
+          "$ref": "#/components/schemas/EmailScreeningDecision"
+        },
+        "risk_flags": {
+          "title": "Risk Flags",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/EmailScreeningRiskFlagsItem"
+          }
+        }
+      }
     },
     "FeedbackSource": {
       "title": "FeedbackSource",

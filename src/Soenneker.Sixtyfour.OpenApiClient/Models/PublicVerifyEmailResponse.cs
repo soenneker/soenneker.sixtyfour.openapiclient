@@ -19,6 +19,8 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("email") is null) { _explicitNullValueEmail = default!; _explicitNullProperties?.Remove("email"); }
             else if (parseNode.GetChildNode("email") is { } nullNodeEmail && nullNodeEmail.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Email = null;
+            if (parseNode.GetChildNode("osint") is null) { _explicitNullValueOsint = default!; _explicitNullProperties?.Remove("osint"); }
+            else if (parseNode.GetChildNode("osint") is { } nullNodeOsint && nullNodeOsint.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Osint = null;
             if (parseNode.GetChildNode("score") is null) { _explicitNullValueScore = default!; _explicitNullProperties?.Remove("score"); }
             else if (parseNode.GetChildNode("score") is { } nullNodeScore && nullNodeScore.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Score = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
@@ -36,6 +38,16 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
 #else
         public string Email { get => _explicitNullValueEmail; set { _explicitNullValueEmail = value; AdditionalData?.Remove("email"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("email"); else _explicitNullProperties?.Remove("email"); } }
         private string _explicitNullValueEmail = default!;
+#endif
+        /// <summary>Optional email screen. Only an undeliverable address or a confirmed disposable domain triggers rejection.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.PublicVerifyEmailResponseOsint? Osint { get => _explicitNullValueOsint; set { _explicitNullValueOsint = value; AdditionalData?.Remove("osint"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("osint"); else _explicitNullProperties?.Remove("osint"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.PublicVerifyEmailResponseOsint? _explicitNullValueOsint = default!;
+#nullable restore
+#else
+        public global::Soenneker.Sixtyfour.OpenApiClient.Models.PublicVerifyEmailResponseOsint Osint { get => _explicitNullValueOsint; set { _explicitNullValueOsint = value; AdditionalData?.Remove("osint"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("osint"); else _explicitNullProperties?.Remove("osint"); } }
+        private global::Soenneker.Sixtyfour.OpenApiClient.Models.PublicVerifyEmailResponseOsint _explicitNullValueOsint = default!;
 #endif
         /// <summary>Likelihood that the address can receive mail, from 0 to 100. Higher is better. Null when unavailable.</summary>
         public int? Score { get => _explicitNullValueScore; set { _explicitNullValueScore = value; AdditionalData?.Remove("score"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("score"); else _explicitNullProperties?.Remove("score"); } }
@@ -66,9 +78,10 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "email", n => { Email = n.GetStringValue(); } },
+                { "osint", n => { Osint = n.GetObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.PublicVerifyEmailResponseOsint>(global::Soenneker.Sixtyfour.OpenApiClient.Models.PublicVerifyEmailResponseOsint.CreateFromDiscriminatorValue); } },
                 { "score", n => { Score = n.GetIntValue(); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.PublicVerifyEmailResponseStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
             };
@@ -81,6 +94,7 @@ namespace Soenneker.Sixtyfour.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("email", Email);
+            writer.WriteObjectValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.PublicVerifyEmailResponseOsint>("osint", Osint);
             writer.WriteIntValue("score", Score);
             writer.WriteEnumValue<global::Soenneker.Sixtyfour.OpenApiClient.Models.PublicVerifyEmailResponseStatus>("status", Status);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
